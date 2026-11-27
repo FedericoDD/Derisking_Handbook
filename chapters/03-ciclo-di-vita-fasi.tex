@@ -1,0 +1,1006 @@
+% =============================================================================
+%  Ciclo di vita e fasi di progetto
+%  Proprietario: gruppo [02+03]. Vedi notes/registro.md per concetti, fonti e label.
+%  Fonti usate: nasa-seh-2016 (§2.4-2.5, §3.0-3.11, §6.7, App. B),
+%  ecss-m-st-10c (§4.1, §4.4, §5.1.2, §5.4),
+%  pmbok-7 (§2.3, §3.7, Guida sez. 3; citazioni brevi, registro A2.2).
+%  Ogni affermazione e' registrata in notes/g1-verifica.md.
+% =============================================================================
+\chapter{Ciclo di vita e fasi di progetto}
+\label{cap:ciclo-di-vita-fasi}
+
+\chapterintro{Un programma critico non si governa tutto in una volta. \gls{nasa} ed
+\gls{ecss} lo dividono in fasi separate da punti di decisione. In questo capitolo
+descriviamo i due cicli di vita con la terminologia di ciascuna istituzione e li mettiamo a
+confronto in una tabella di corrispondenza indicativa. Accanto a loro presentiamo il modo in
+cui il \gls{pmbok} sceglie l'approccio di sviluppo e il ciclo di vita, valido per progetti
+di ogni settore. Chiudiamo con l'adattamento (\emph{tailoring}) del ciclo al progetto
+secondo le tre fonti. Per ogni passaggio indichiamo se è descrittivo, una raccomandazione o
+un requisito normativo.}
+
+% -----------------------------------------------------------------------------
+\section{Perché dividere il progetto in fasi}
+\label{sec:ciclo-perche}
+
+Il NASA SEH spiega lo scopo della suddivisione in fasi con due argomenti
+\cite[§3.0, p.~17]{nasa-seh-2016}:
+\begin{itemize}
+  \item suddividere il ciclo di vita \enquote{organizes the entire process into more
+        manageable pieces};
+  \item il ciclo di vita dovrebbe dare ai responsabili \enquote{incremental visibility}
+        sull'avanzamento, in momenti compatibili con la gestione e con il ciclo di
+        bilancio.
+\end{itemize}
+
+La norma ECSS-M-ST-10C dice una cosa simile in forma descrittiva: ogni fase si chiude con
+una o più revisioni di progetto, \enquote{the outcome of which determines readiness of the
+project to move forward to the next phase} \cite[§4.4.1, p.~20]{ecss-m-st-10c}.
+
+\begin{perchinizia}[fasi e cancelli]
+  Una fase è un tratto di lavoro con uno scopo preciso. Alla fine di ogni fase c'è un
+  \emph{cancello}: una revisione e una decisione. Se le prove raccolte bastano, si passa
+  alla fase successiva; se non bastano, si torna indietro a colmare le lacune, oppure ci si
+  ferma. Il NASA SEH chiama questi cancelli \emph{Key Decision Point}
+  (\cref{sec:ciclo-kdp}); la norma ECSS parla di revisione di fine fase
+  (\cref{sec:ciclo-fasi-ecss}).
+\end{perchinizia}
+
+% -----------------------------------------------------------------------------
+\section{Il ciclo di vita NASA}
+\label{sec:ciclo-fasi-nasa}
+\index{Ciclo di vita!NASA}
+
+\subsection{Formulazione e realizzazione}
+\label{sec:ciclo-nasa-formulazione}
+
+Il NASA SEH riprende il ciclo di vita dalla direttiva NPR~7120.5, che divide la vita di un
+progetto in due grandi parti: \emph{Formulation} e \emph{Implementation}
+\cite[§3.0, p.~18]{nasa-seh-2016}. La direttiva non è nella cartella delle fonti: qui ne
+riportiamo solo ciò che dice il NASA SEH (\cref{app:C}).
+
+\begin{definizione}{Fase di formulazione \eng{Formulation Phase}}{NASA SEH, App.~B, p.~182~\cite[App.~B, p.~182]{nasa-seh-2016}}
+  \label{def:ciclo-formulation}
+  \testooriginale{The first part of the NASA management life cycle defined in NPR 7120.5
+  where system requirements are baselined, feasible concepts are determined, a system
+  definition is baselined for the selected concept(s), and preparation is made for
+  progressing to the Implementation Phase.}
+  \traduzione La prima parte del ciclo di vita gestionale della NASA, definito nella NPR
+  7120.5, in cui si fissano i requisiti di sistema, si determinano i concetti fattibili, si
+  fissa una definizione del sistema per il concetto o i concetti scelti e ci si prepara al
+  passaggio alla fase di realizzazione.
+\end{definizione}
+
+\begin{definizione}{Fase di realizzazione \eng{Implementation Phase}}{NASA SEH, App.~B, p.~183~\cite[App.~B, p.~183]{nasa-seh-2016}}
+  \label{def:ciclo-implementation}
+  \testooriginale{The part of the NASA management life cycle defined in NPR 7120.5 where
+  the detailed design of system products is completed and the products to be deployed are
+  fabricated, assembled, integrated, and tested and the products are deployed to their
+  customers or users for their assigned use or mission.}
+  \traduzione La parte del ciclo di vita gestionale della NASA, definito nella NPR 7120.5,
+  in cui si completa il progetto di dettaglio dei prodotti del sistema; i prodotti da
+  mettere in servizio vengono fabbricati, assemblati, integrati e provati, e poi
+  consegnati ai clienti o agli utenti per l'uso o la missione assegnati.
+\end{definizione}
+
+\subsection{Le sette fasi}
+\label{sec:ciclo-nasa-sette}
+
+Per i progetti di volo spaziale le due parti si dividono in sette fasi
+\cite[§3.0, p.~18]{nasa-seh-2016}. La \cref{tab:ciclo-fasi-nasa} ne riporta i nomi e lo
+scopo, sintetizzato dalla Tab.~2.2-1 del NASA SEH \cite[§2.2, Tab.~2.2-1,
+p.~9]{nasa-seh-2016}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Le fasi del ciclo di vita di un progetto NASA. Nomi da \cite[§3.0,
+           p.~18; §3.3--3.9, pp.~21--31]{nasa-seh-2016}; scopo sintetizzato da
+           \cite[Tab.~2.2-1, p.~9]{nasa-seh-2016}.}
+  \label{tab:ciclo-fasi-nasa}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.17\textwidth}L{0.27\textwidth}Y@{}}
+    \toprule
+    \theadrow \thd{Parte} & \thd{Fase (nome originale)} & \thd{Scopo (sintesi)} \\
+    \midrule
+    \emph{Pre-Formulation} & Pre-Phase A: \emph{Concept Studies} & Produrre un ampio
+      ventaglio di idee e alternative di missione; valutare la fattibilità di prestazioni,
+      costi e tempi; individuare i bisogni tecnologici. \\
+    \emph{Formulation} & Phase A: \emph{Concept and Technology Development} & Determinare
+      fattibilità e desiderabilità del nuovo sistema; sviluppare il concetto finale di
+      missione, i requisiti di sistema e gli sviluppi tecnologici necessari. \\
+    \emph{Formulation} & Phase B: \emph{Preliminary Design and Technology Completion} &
+      Definire il progetto con dettaglio sufficiente per una prima \emph{baseline};
+      generare un progetto preliminare per ciascun prodotto finale. \\
+    \emph{Implementation} & Phase C: \emph{Final Design and Fabrication} & Completare il
+      progetto di dettaglio, fabbricare l'hardware e scrivere il software. \\
+    \emph{Implementation} & Phase D: \emph{System Assembly, Integration and Test,
+      Launch} & Assemblare e integrare il sistema acquisendo fiducia che soddisfi i
+      requisiti; lanciare e preparare le operazioni. \\
+    \emph{Implementation} & Phase E: \emph{Operations and Sustainment} & Condurre la
+      missione per il bisogno identificato all'inizio e mantenerne il supporto. \\
+    \emph{Implementation} & Phase F: \emph{Closeout} & Attuare il piano di dismissione e
+      analizzare i dati e i campioni restituiti. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Il nome della Fase~D ha due varianti nello stesso documento: \enquote{System Assembly,
+Integration and Test, Launch} nel testo \cite[§3.7, p.~29]{nasa-seh-2016} e
+\enquote{System Assembly, Integration \& Test, Launch \& Checkout} nella Fig.~3.0-1
+\cite[p.~18]{nasa-seh-2016}. Nel seguito usiamo il nome del testo.
+
+\subsection{Pre-Fase A: studi di concetto}
+\label{sec:ciclo-nasa-prea}
+
+Lo scopo della Pre-Fase~A è \enquote{to produce a broad spectrum of ideas and alternatives
+for missions from which new programs/projects can be selected}
+\cite[§3.3, p.~21]{nasa-seh-2016}. Alcuni tratti sono importanti per chi pianifica:
+\begin{itemize}
+  \item il lavoro può comprendere \enquote{focused examinations on high-risk or high
+        technology development areas} \cite[§3.3, p.~21]{nasa-seh-2016};
+  \item l'accento è sulla fattibilità, non sull'ottimo: \enquote{The emphasis is on
+        establishing feasibility and desirability rather than optimality}. Le analisi sono
+        limitate in profondità e numero di opzioni, ma ogni opzione andrebbe valutata per
+        le sue implicazioni sull'intero ciclo di vita \cite[§3.3, p.~23]{nasa-seh-2016};
+  \item gli studi \enquote{may extend for several years} \cite[§3.3, p.~23]{nasa-seh-2016};
+  \item il gruppo prepara opzioni di riduzione della missione \eng{descope options}, cioè
+        che cosa il sistema può ancora fare se mancano le risorse per la missione
+        completa \cite[§3.3, p.~23]{nasa-seh-2016}.
+\end{itemize}
+
+Fra le attività tipiche il riquadro della Pre-Fase~A elenca: individuare i primi rischi
+tecnici; preparare e fissare un piano di sviluppo tecnologico; stimare in ordine di
+grandezza costo, tempi e rischi del ciclo di vita; proporre strategie di valutazione e
+maturazione delle tecnologie \cite[§3.3, riquadro, p.~22]{nasa-seh-2016}. La revisione di
+chiusura è la \gls{mcr} (NASA) \cite[p.~22]{nasa-seh-2016}.
+
+\subsection{Fase A: sviluppo del concetto e della tecnologia}
+\label{sec:ciclo-nasa-a}
+
+Lo scopo della Fase~A, nel riquadro del NASA SEH, è \enquote{to determine the feasibility
+and desirability of a suggested new system and establish an initial baseline
+compatibility with NASA's strategic plans} \cite[§3.4, riquadro, p.~24]{nasa-seh-2016}.
+Rispetto alla Pre-Fase~A \enquote{Activities become formal, and the emphasis shifts toward
+optimizing the concept design} \cite[§3.4, p.~23]{nasa-seh-2016}. I rischi tecnici sono
+identificati con più dettaglio e \enquote{technology development needs become focused}
+\cite[§3.4, p.~25]{nasa-seh-2016}. In questa fase si fissa il piano di gestione
+dell'ingegneria dei sistemi (SEMP, \emph{Systems Engineering Management Plan})
+\cite[§3.4, p.~25]{nasa-seh-2016}.
+
+Fra le attività tipiche ci sono lo sviluppo di \emph{breadboard}, unità ingegneristiche o
+modelli per individuare e ridurre i concetti ad alto rischio, e l'esecuzione e
+l'archiviazione degli studi di \emph{trade-off} \cite[§3.4, riquadro, p.~24]{nasa-seh-2016}.
+Le revisioni della Fase~A sono la \gls{srr} e la \gls{mdr}/\gls{sdr}
+\cite[§3.4, riquadro, p.~25]{nasa-seh-2016}.
+\richiamo{sec:trade-nasa}{La frase del NASA SEH sugli studi di \emph{trade-off} che devono
+precedere le decisioni di progetto è trattata nel capitolo sui trade-off.}
+\richiamo{sec:modelli-nasa}{I tipi di hardware NASA (\emph{breadboard}, unità
+ingegneristiche) sono trattati nel capitolo sulla filosofia dei modelli.}
+
+\subsection{Fase B: progetto preliminare e completamento della tecnologia}
+\label{sec:ciclo-nasa-b}
+
+Lo scopo della Fase~B è che il gruppo di progetto completi \enquote{the technology
+development, engineering prototyping, heritage hardware and software assessments, and
+other risk-mitigation activities identified in the project Formulation Agreement (FA) and
+the preliminary design} \cite[§3.5, p.~25]{nasa-seh-2016}. Alla fine della Fase~B arriva
+l'impegno:
+
+\begin{quote}
+  \enquote{It is at the conclusion of this phase that the project and the Agency commit to
+  accomplishing the project's objectives for a given cost and schedule.}
+  \cite[§3.5, p.~25]{nasa-seh-2016}
+\end{quote}
+
+Per i progetti con costo del ciclo di vita superiore a 250 milioni di dollari questo
+impegno è preso con il Congresso e con l'Office of Management and Budget e si chiama
+\emph{Agency Baseline Commitment} (ABC) \cite[§3.5, p.~25]{nasa-seh-2016}. I requisiti
+tecnici \enquote{should be sufficiently detailed to establish firm schedule and cost
+estimates for the project} \cite[§3.5, p.~27]{nasa-seh-2016}. La Fase~B si chiude con
+la \gls{pdr}; da quel momento \enquote{almost all changes to the baseline are expected to
+represent successive refinements, not fundamental changes}
+\cite[§3.5, p.~27]{nasa-seh-2016}.
+
+\subsection{Fasi C--F}
+\label{sec:ciclo-nasa-cf}
+
+Le fasi successive riguardano la realizzazione. In Fase~C si completano il progetto di
+dettaglio e la fabbricazione; vengono costruite e provate unità di prova ingegneristiche
+più simili all'hardware reale \enquote{to establish confidence that the design will
+function in the expected environments} \cite[§3.6, p.~27]{nasa-seh-2016}. La Fase~D
+termina con un sistema \enquote{that has been shown to be capable of accomplishing the
+purpose for which it was created} \cite[§3.7, p.~31]{nasa-seh-2016}. In Fase~E il sistema
+può evolvere solo senza grandi cambiamenti di architettura: cambiamenti di quella portata
+sono nuovi bisogni e \enquote{the project life cycle starts over}
+\cite[§3.8, p.~31]{nasa-seh-2016}. La Fase~F attua la dismissione
+\cite[§3.9, p.~31]{nasa-seh-2016}.
+
+% -----------------------------------------------------------------------------
+\section{Key Decision Point e decisioni go/no-go}
+\label{sec:ciclo-kdp}
+\index{Key Decision Point}
+
+Le fasi NASA sono separate dai \gls{kdp}.
+
+\begin{definizione}{Key Decision Point \eng{Key Decision Point}}{NASA SEH, App.~B, p.~184~\cite[App.~B, p.~184]{nasa-seh-2016}}
+  \label{def:ciclo-kdp}
+  \testooriginale{The event at which the decision authority determines the readiness of a
+  program/project to progress to the next phase of the life cycle (or to the next KDP).}
+  \traduzione L'evento in cui l'autorità decisionale stabilisce se un programma o progetto
+  è pronto a passare alla fase successiva del ciclo di vita (o al KDP successivo).
+\end{definizione}
+
+L'autorità decisionale \eng{Decision Authority} è \enquote{The individual authorized by
+the Agency to make important decisions for programs and projects under his or her
+authority} \cite[App.~B, p.~179]{nasa-seh-2016}. Il §3.0 aggiunge che i confini fra le
+fasi sono definiti in modo da offrire \enquote{natural points for \enquote{go} or
+\enquote{no-go} decisions} \cite[§3.0, p.~17]{nasa-seh-2016}. Il passaggio non è sempre
+netto \cite[§3.0, p.~17]{nasa-seh-2016}:
+\begin{itemize}
+  \item la decisione di procedere può avere condizioni: \enquote{Decisions to proceed may
+        be qualified by liens that should be removed within an agreed-to time period};
+  \item chi non supera un KDP \enquote{may be allowed to try again later after addressing
+        deficiencies that precluded passing the KDP, or it may be terminated}.
+\end{itemize}
+
+Nella Fig.~3.0-1 i KDP dei progetti sono indicati con le lettere da A a F
+\cite[Fig.~3.0-1, p.~18]{nasa-seh-2016}. Due passaggi del NASA SEH mostrano che il KDP
+che porta la lettera di una fase ne precede l'inizio: la \gls{mdr}/\gls{sdr} si tiene
+\enquote{prior to KDP B and the start of preliminary design}
+\cite[§6.7, Tab.~6.7-1, p.~161]{nasa-seh-2016}; le stime di costo e tempo aggiornate in
+Fase~B diventano l'ABC \enquote{at KDP C} \cite[§3.5, riquadro, p.~26]{nasa-seh-2016}.
+La \cref{fig:ciclo-kdp-nasa} ridisegna la Fig.~3.0-1 e la decisione a ogni KDP.
+
+\input{figures/03-kdp-nasa}
+
+Le note della Fig.~3.0-1 lasciano margini di flessibilità sulle revisioni
+\cite[Fig.~3.0-1, note, p.~18]{nasa-seh-2016}:
+\begin{itemize}
+  \item \enquote{Flexibility is allowed as to the timing, number, and content of reviews as
+        long as the equivalent information is provided at each KDP and the approach is
+        fully documented in the Project Plan};
+  \item \enquote{For robotic missions, the SRR and the MDR may be combined};
+  \item la \gls{prr-nasa} \enquote{is needed only when there are multiple copies of
+        systems}.
+\end{itemize}
+
+\begin{concettochiave}{Il KDP misura la prontezza, non il calendario}
+  La definizione di KDP parla di \emph{readiness}: l'autorità decisionale non chiede se è
+  passato il tempo previsto, ma se il progetto è pronto per la fase successiva
+  \cite[App.~B, p.~184]{nasa-seh-2016}. Le note della Fig.~3.0-1 ammettono flessibilità su
+  tempi, numero e contenuto delle revisioni, a patto che a ogni KDP arrivi
+  l'informazione equivalente \cite[p.~18]{nasa-seh-2016}. Per chi pianifica, nella lettura
+  degli autori, la data di un KDP è un obiettivo, mentre il contenuto (che cosa si deve
+  sapere a quel punto) è il vincolo.
+\end{concettochiave}
+
+% -----------------------------------------------------------------------------
+\section{Le revisioni NASA del ciclo di vita}
+\label{sec:ciclo-revisioni-nasa}
+\index{Revisioni di progetto!NASA}
+
+La Tab.~6.7-1 del NASA SEH riassume scopo, collocazione ed esito delle revisioni di un
+progetto di volo spaziale \cite[§6.7, Tab.~6.7-1, pp.~161--163]{nasa-seh-2016}. La
+\cref{tab:ciclo-revisioni-nasa} riporta quelle che vanno dall'inizio alla fine della
+progettazione. I criteri di ingresso e di successo sono rinviati alla direttiva
+NPR~7123.1, che non è nella cartella.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Revisioni NASA fino all'integrazione: sintesi della Tab.~6.7-1
+           \cite[§6.7, pp.~161--162]{nasa-seh-2016}.}
+  \label{tab:ciclo-revisioni-nasa}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.17\textwidth}YL{0.2\textwidth}@{}}
+    \toprule
+    \theadrow \thd{Revisione} & \thd{Scopo (sintesi)} & \thd{Collocazione} \\
+    \midrule
+    \gls{mcr} & Conferma il bisogno della missione e valuta obiettivi e concetto proposti.
+      & prima della Fase~A \\
+    \gls{srr} (NASA) & Valuta i requisiti funzionali e di prestazione del sistema e il
+      piano preliminare; il successo \enquote{freezes program/project requirements}. &
+      durante la Fase~A, prima della SDR o MDR \\
+    \gls{mdr}/\gls{sdr} & Valuta se l'architettura proposta risponde ai requisiti e se i
+      requisiti sono allocati a tutti gli elementi funzionali. & Fase~A, prima del KDP~B
+      \\
+    \gls{pdr} (NASA) & Dimostra che il progetto preliminare soddisfa i requisiti con
+      rischio accettabile ed entro i vincoli di costo e tempo; approva la
+      \emph{design-to baseline}. & verso la fine della Fase~B, ultima revisione della
+      formulazione \\
+    \gls{cdr} (NASA) & Dimostra che la maturità del progetto permette di procedere con
+      fabbricazione, assemblaggio, integrazione e prova; approva la \emph{build-to
+      baseline}. & Fase~C \\
+    \gls{prr-nasa} & Per progetti con più esemplari (più di tre, o come deciso dal
+      progetto): verifica la prontezza a produrre. & Fase~C \\
+    System Integration Review (SIR) & Verifica che segmenti, componenti e sottosistemi
+      siano nei tempi per l'integrazione nel sistema, e così strutture, personale e
+      procedure di integrazione. & fine della Fase~C, prima della Fase~D \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\richiamo{sec:avanz-revisioni}{L'uso delle revisioni come misura dell'avanzamento è
+trattato nel capitolo sulla misura dell'avanzamento.}
+
+% -----------------------------------------------------------------------------
+\section{Perché le prime fasi contano di più}
+\label{sec:ciclo-costi}
+\index{Costo del ciclo di vita}
+
+Il NASA SEH osserva che gli effetti più forti dell'ingegneria dei sistemi si ottengono
+all'inizio: \enquote{the most dramatic impacts of the analysis and optimization
+activities associated with systems engineering are obtained in the early stages}
+\cite[§3.0, p.~17]{nasa-seh-2016}. Il §2.5 lo spiega con i costi:
+
+\begin{quote}
+  \enquote{the life cycle costs of a program or project tend to get \enquote{locked in}
+  early in design and development.} \cite[§2.5, p.~12]{nasa-seh-2016}
+\end{quote}
+
+Secondo il testo, durante il progetto può essere speso solo il 15\% circa dei costi, ma il
+progetto stesso impegna circa il 75\% dei costi del ciclo di vita, perché il modo in cui il
+sistema è progettato determina quanto costerà provarlo, produrlo, integrarlo, gestirlo e
+mantenerlo \cite[§2.5, p.~12]{nasa-seh-2016}. Il NASA SEH avverte che \enquote{The numbers
+will vary from project to project, but the general shape of the curves and the message
+they send will be similar} \cite[§2.5, p.~12]{nasa-seh-2016}. Aggiunge che il costo di
+modificare il progetto cresce con l'avanzare del ciclo di vita e che, se si aspetta la
+verifica per fare prove o analisi, i problemi trovati avranno un impatto di costo
+significativo \cite[§2.5, p.~12]{nasa-seh-2016}.
+
+\begin{attenzione}[da dove viene la figura]
+  I numeri citati sono illustrati nella Fig.~2.5-1, che il NASA SEH non ha prodotto. Il
+  testo dice che la figura è \enquote{obtained from the Defense Acquisition University}
+  \cite[§2.5, p.~12]{nasa-seh-2016}; la didascalia della figura riporta invece
+  \enquote{Adapted from INCOSE-TP-2003-002-04, 2015} \cite[Fig.~2.5-1,
+  p.~13]{nasa-seh-2016}. Nessuna delle due fonti originali è nella cartella: i numeri vanno
+  citati come riportati dal NASA SEH, con il suo avvertimento sulla loro variabilità.
+\end{attenzione}
+
+Lo stesso concetto torna alla fine della Fase~B: \enquote{significant design changes at
+and beyond Phase B become increasingly expensive} \cite[§3.5, p.~27]{nasa-seh-2016}. E
+torna per la validazione, che conviene fare soprattutto nella Pre-Fase~A e nella Fase~A,
+quando le correzioni di direzione costano ancora poco \cite[§2.4, p.~11]{nasa-seh-2016}.
+\richiamo{sec:compl-validazione}{La validazione nell'ambiente previsto è trattata nel
+capitolo sulla complessità e l'incertezza.}
+
+% -----------------------------------------------------------------------------
+\section{Il ciclo di vita ECSS}
+\label{sec:ciclo-fasi-ecss}
+\index{Ciclo di vita!ECSS}
+
+\subsection{Le sette fasi e il loro scopo}
+\label{sec:ciclo-ecss-fasi}
+
+Secondo la norma ECSS-M-ST-10C il ciclo di vita dei progetti spaziali \enquote{is typically
+divided into 7 phases} \cite[§4.4.1, p.~19]{ecss-m-st-10c}: Fase~0, A, B, C, D, E e F.
+La clausola~4 della norma, che contiene le fasi e le revisioni, è \emph{descrittiva}: usa
+il presente indicativo e non contiene \enquote{shall}. I requisiti sulle fasi sono nella
+clausola~5 (\cref{sec:ciclo-ecss-requisiti}).
+
+Due osservazioni della norma sono utili per chi pianifica sotto pressione di tempo:
+\begin{itemize}
+  \item \enquote{Depending on the specific circumstances of a project and the acceptance of
+        involved risk, activities can overlap project phases}
+        \cite[§4.4.1, p.~19]{ecss-m-st-10c}: la sovrapposizione delle fasi è legata
+        all'accettazione del rischio;
+  \item le Fasi 0, A e B sono dedicate soprattutto ai requisiti e ai concetti di sistema,
+        all'identificazione di attività e risorse, \enquote{the initial assessments of
+        technical and programmatic risk} e all'avvio delle attività di pre-sviluppo
+        \cite[§4.4.1, p.~20]{ecss-m-st-10c}.
+\end{itemize}
+
+La \cref{tab:ciclo-fasi-ecss} riassume fasi, compiti principali e revisioni.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fasi e revisioni ECSS (descrittivo, clausola~4). Nomi delle fasi da
+           \cite[§4.4.1, p.~19]{ecss-m-st-10c}; compiti e revisioni da
+           \cite[§4.4.3.2--4.4.3.8, pp.~21--27]{ecss-m-st-10c}.}
+  \label{tab:ciclo-fasi-ecss}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.2\textwidth}YL{0.22\textwidth}@{}}
+    \toprule
+    \theadrow \thd{Fase (nome originale)} & \thd{Compiti principali (selezione)} &
+      \thd{Revisioni} \\
+    \midrule
+    0 -- \emph{Mission analysis/needs identification} & Elaborare la \emph{mission
+      statement}; specifica tecnica preliminare; concetti di missione possibili;
+      valutazione preliminare del rischio. & \gls{mdr-ecss} a fine fase \\
+    A -- \emph{Feasibility} & Piani preliminari; concetti e architetture confrontati con
+      i bisogni per determinare incertezza e rischi; identificare le tecnologie critiche e
+      proporre attività di pre-sviluppo; proporre concetti e soluzioni, compresa la
+      filosofia dei modelli. & \gls{prr} a fine fase \\
+    B -- \emph{Preliminary Definition} & Schedula principale e costo a finire di
+      riferimento; studi di \emph{trade-off}; definizione preliminare del progetto;
+      programma di verifica e filosofia dei modelli; pre-sviluppo delle tecnologie
+      critiche; avvio degli ordini a lungo termine. & \gls{srr} (durante), \gls{pdr} (a
+      fine fase) \\
+    C -- \emph{Detailed Definition} & Progetto di dettaglio a tutti i livelli; produzione
+      e prove di sviluppo degli elementi critici e dei modelli ingegneristici. &
+      \gls{cdr} a fine fase \\
+    D -- \emph{Qualification and Production} & Prove di qualifica; fabbricazione,
+      assemblaggio e prova dell'hardware e del software di volo. & \gls{qr}
+      (durante); \gls{ar} e ORR (a fine fase) \\
+    E -- \emph{Utilization} & Preparazione del lancio, operazioni iniziali, verifica in
+      orbita, operazioni. & FRR, LRR, CRR, ELR \\
+    F -- \emph{Disposal} & Attuare il piano di dismissione. & \gls{mcr-ecss} a fine fase
+      \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Anche nella norma ECSS i nomi hanno varianti: la Fase~E è \enquote{Utilization} nell'elenco
+di §4.4.1 \cite[p.~19]{ecss-m-st-10c} e \enquote{Operations/utilization} nel titolo di
+§4.4.3.7 \cite[p.~26]{ecss-m-st-10c}.
+
+\subsection{Fase A e Fase B in dettaglio}
+\label{sec:ciclo-ecss-ab}
+
+Per chi deve ridurre il rischio prima dell'impegno, le Fasi~A e B della norma sono le più
+importanti. Fra i compiti principali della Fase~A \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}:
+\begin{itemize}
+  \item \enquote{Elaborate possible system and operations concepts and system architectures
+        and compare these against the identified needs, to determine levels of
+        uncertainty and risks};
+  \item \enquote{Identify critical technologies and propose pre-development activities};
+  \item proporre concetti e soluzioni tecniche \enquote{including model philosophy and
+        verification approach, to be further elaborated during Phase B}.
+\end{itemize}
+La \gls{prr} conferma la fattibilità tecnica e programmatica dei concetti e seleziona
+quelli da portare in Fase~B, compresa la filosofia dei modelli
+\cite[§4.4.3.3.4, p.~23]{ecss-m-st-10c}.
+
+Fra i compiti della Fase~B \cite[§4.4.3.4.1, p.~23]{ecss-m-st-10c}:
+\begin{itemize}
+  \item fissare la schedula principale di riferimento (\enquote{baseline master
+        schedule}) ed elaborare il costo a finire di riferimento;
+  \item condurre studi di \emph{trade-off} e scegliere il concetto di sistema preferito;
+  \item \enquote{Initiate pre-development work on critical technologies or system design
+        areas when it is necessary to reduce the development risks};
+  \item \enquote{Initiate any long-lead item procurement required to meet project schedule
+        needs}.
+\end{itemize}
+
+\richiamo{sec:maturita-trl-nasa}{Le tecnologie critiche e la loro maturità sono trattate
+nel capitolo sulla maturità tecnologica.}
+\richiamo{sec:modelli-filosofia}{La filosofia dei modelli è trattata nel capitolo
+dedicato.}
+\richiamo{sec:pianif-long-lead}{Gli ordini a lungo termine sono trattati nel capitolo
+sulla pianificazione.}
+
+\subsection{La sequenza delle revisioni}
+\label{sec:ciclo-ecss-sequenza}
+
+La norma descrive anche \emph{chi} partecipa alle revisioni e in quale ordine
+\cite[§4.4.1, p.~20]{ecss-m-st-10c}:
+\begin{itemize}
+  \item la \gls{mdr-ecss} coinvolge di norma solo l'iniziatore del progetto e il cliente
+        di livello più alto; tutte le altre revisioni fino alla \gls{ar} coinvolgono di
+        solito tutti gli attori, fino al fornitore di livello più basso;
+  \item dalla \gls{prr} alla \gls{pdr} la sequenza è \enquote{top down}: dal cliente di
+        livello più alto verso il basso nella catena cliente-fornitore;
+  \item dalla \gls{cdr} alla \gls{ar} la sequenza è \enquote{bottom up}: dal fornitore di
+        livello più basso verso l'alto. La norma chiama questo schema \enquote{V model}
+        (Fig.~4-4).
+\end{itemize}
+I requisiti sull'organizzazione delle revisioni sono nella norma ECSS-M-ST-10-01
+\cite[§4.4.1, p.~20]{ecss-m-st-10c}, che non è nella cartella (\cref{app:C}).
+
+\subsection{Contratti e revisioni specifiche}
+\label{sec:ciclo-ecss-contratti}
+
+Un accordo commerciale \eng{business agreement} può coprire una sola fase, un gruppo di
+fasi o di sotto-fasi, per esempio \enquote{phase B1/phase B2; phase B2/phase C1/phase C2},
+secondo disponibilità di fondi, gara, tempi e \enquote{perceived risk}
+\cite[§4.4.2, p.~21]{ecss-m-st-10c}. Qualunque sia la suddivisione dei contratti,
+\enquote{all space projects essentially follow the classical project phases in sequence}
+\cite[§4.4.2, p.~21]{ecss-m-st-10c}.
+
+Oltre alle revisioni di fase si possono inserire revisioni specifiche del progetto, legate
+a sotto-milestone concordate; la norma cita per esempio la revisione di progetto di
+dettaglio del software, la revisione del primo articolo per la produzione in serie e la
+revisione di progetto del sistema \cite[§4.4.4, p.~28]{ecss-m-st-10c}.
+
+\subsection{I requisiti normativi sulle fasi}
+\label{sec:ciclo-ecss-requisiti}
+
+I requisiti veri e propri sono nella clausola~5. Il §5.4 contiene quattro
+\enquote{shall} sulle fasi \cite[§5.4, p.~34]{ecss-m-st-10c}:
+\begin{enumerate}[label=\alph*.]
+  \item \enquote{The customer shall organize the project into sequential phases which
+        include all project specific reviews and decision milestones.}
+  \item \enquote{The customer shall prepare project review procedures for all project
+        reviews.}
+  \item \enquote{The customer shall ensure that the project reviews of his supplier(s) are
+        in line with the top down / bottom up sequence of the overall project review
+        planning.}
+  \item \enquote{The customer shall take the decision to move from one phase to the next on
+        the basis of the outcome of the associated \enquote{end of phase} review.}
+\end{enumerate}
+
+\begin{attenzione}[descrittivo o normativo]
+  La differenza conta quando si cita la norma. \enquote{La Fase~A identifica le tecnologie
+  critiche} è una descrizione (clausola~4, p.~22). \enquote{Il cliente deve decidere il
+  passaggio di fase sulla base della revisione di fine fase} è un requisito (§5.4~d,
+  p.~34). La prefazione della norma lo dice: i requisiti sono definiti \enquote{in terms of
+  what shall be accomplished, rather than in terms of how to organize and perform the
+  necessary work} \cite[\emph{Foreword}, p.~2]{ecss-m-st-10c}.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{NASA ed ECSS a confronto}
+\label{sec:ciclo-confronto}
+
+Le due istituzioni usano parole simili con significati diversi. La
+\cref{tab:ciclo-nasa-ecss} mette le fasi una accanto all'altra. È una
+\emph{corrispondenza indicativa}, costruita dagli autori di questo handbook: nessuna delle
+due fonti la propone. Ogni colonna ha la sua fonte.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fasi e revisioni NASA ed ECSS: \emph{corrispondenza indicativa}, non
+           un'equivalenza. Colonne NASA: \cite[§3.0, p.~18; §3.3--3.9, pp.~21--33;
+           Tab.~6.7-1, pp.~161--163]{nasa-seh-2016}. Colonne ECSS: \cite[§4.4.1, p.~19;
+           §4.4.3, pp.~21--27]{ecss-m-st-10c}.}
+  \label{tab:ciclo-nasa-ecss}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.2\textwidth}L{0.2\textwidth}L{0.19\textwidth}Y@{}}
+    \toprule
+    \theadrow \thd{Fase NASA} & \thd{Revisioni NASA} & \thd{Fase ECSS} &
+      \thd{Revisioni ECSS} \\
+    \midrule
+    Pre-Phase A, \emph{Concept Studies} & MCR (NASA) & 0, \emph{Mission
+      analysis/needs identification} & MDR (ECSS), fine Fase~0 \\
+    A, \emph{Concept and Technology Development} & SRR, MDR (NASA)/SDR & A,
+      \emph{Feasibility} & PRR (ECSS), fine Fase~A \\
+    B, \emph{Preliminary Design and Technology Completion} & PDR & B, \emph{Preliminary
+      Definition} & SRR (durante), PDR (fine) \\
+    C, \emph{Final Design and Fabrication} & CDR, PRR (NASA), SIR & C, \emph{Detailed
+      Definition} & CDR \\
+    D, \emph{System Assembly, Integration and Test, Launch} & TRR, SAR, ORR, FRR & D,
+      \emph{Qualification and Production} & QR, AR, ORR \\
+    E, \emph{Operations and Sustainment} & PLAR, CERR, PFAR, DR & E,
+      \emph{Utilization} & FRR, LRR, CRR, ELR \\
+    F, \emph{Closeout} & DRR & F, \emph{Disposal} & MCR (ECSS) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Le revisioni NASA delle Fasi~D--F sono prese dai riquadri delle fasi
+\cite[§3.7--3.9, pp.~30--33]{nasa-seh-2016}. La tabella non va letta riga per riga come
+un'equivalenza. Le differenze principali, tutte leggibili nelle due fonti, sono queste.
+
+\begin{itemize}
+  \item \textbf{Stesse sigle, significati diversi.} La MCR NASA è la \emph{Mission Concept
+        Review}, prima della Fase~A \cite[Tab.~6.7-1, p.~161]{nasa-seh-2016}; la MCR ECSS
+        è la \emph{mission close-out review}, alla fine della Fase~F
+        \cite[§4.4.3.8.2, p.~27]{ecss-m-st-10c}. La PRR NASA è la \emph{Production
+        Readiness Review}, in Fase~C \cite[Tab.~6.7-1, p.~162]{nasa-seh-2016}; la PRR
+        ECSS è la \emph{preliminary requirements review}, alla fine della Fase~A
+        \cite[§4.4.3.3.3, p.~23]{ecss-m-st-10c}.
+  \item \textbf{Stessa sigla, fase diversa.} La SRR NASA si tiene durante la Fase~A
+        \cite[Tab.~6.7-1, p.~161]{nasa-seh-2016}; la SRR ECSS durante la Fase~B
+        \cite[§4.4.3.4.2, p.~24]{ecss-m-st-10c}. La MDR NASA (\emph{Mission Definition
+        Review}) è in Fase~A \cite[Tab.~6.7-1, p.~161]{nasa-seh-2016}; la MDR ECSS
+        (\emph{mission definition review}) chiude la Fase~0
+        \cite[§4.4.3.2.3, p.~22]{ecss-m-st-10c}.
+  \item \textbf{Dove cade la fabbricazione.} Nel NASA SEH la fabbricazione dell'hardware è
+        in Fase~C \cite[§3.6, p.~27]{nasa-seh-2016}. Nella norma ECSS la Fase~C comprende
+        la produzione e le prove di sviluppo di elementi critici e modelli ingegneristici,
+        mentre la fabbricazione dell'hardware di volo si completa in Fase~D
+        \cite[§4.4.3.5.1, p.~24; §4.4.3.6.1, p.~25]{ecss-m-st-10c}.
+  \item \textbf{Dove cade il lancio.} Nel NASA SEH il lancio è nella Fase~D
+        \cite[§3.7, p.~29]{nasa-seh-2016}; nella norma ECSS la preparazione del lancio e
+        le operazioni di lancio sono compiti della Fase~E
+        \cite[§4.4.3.7.1, p.~26]{ecss-m-st-10c}.
+  \item \textbf{L'impegno su costi e tempi.} Nel NASA SEH l'impegno su costi e tempi si
+        prende alla fine della Fase~B \cite[§3.5, p.~25]{nasa-seh-2016}. La norma ECSS
+        mette in Fase~B la definizione della schedula principale e del costo a finire di
+        riferimento \cite[§4.4.3.4.1, p.~23]{ecss-m-st-10c}, ma non usa la parola
+        \enquote{commit}.
+\end{itemize}
+
+\richiamo{app:B}{La corrispondenza terminologica completa fra NASA, ECSS e GAO è
+nell'appendice~B.}
+
+% -----------------------------------------------------------------------------
+\section{Approccio di sviluppo e ciclo di vita nel PMBOK 7}
+\label{sec:ciclo-pmbok}
+\index{PMBOK}
+
+NASA ed ECSS descrivono cicli di vita pensati per le missioni spaziali. Il \gls{pmbok}
+(settima edizione, 2021) parla di progetti di ogni settore e tratta il ciclo di vita in un
+\emph{performance domain} dedicato, il \emph{Development Approach and Life Cycle
+Performance Domain} \cite[§2.3, pp.~110--126]{pmbok-7}. È una guida: secondo la
+classificazione di questo handbook i suoi enunciati sono raccomandazioni e linee guida,
+non requisiti. Lo presentiamo accanto a NASA ed ECSS, senza fondere le terminologie.
+
+Il dominio riguarda la scelta di \enquote{the development approach, delivery cadence, and
+project life cycle needed to optimize project outcomes} \cite[§2.3, p.~110]{pmbok-7}.
+
+\begin{definizione}{Development approach (PMBOK 7)}{PMBOK 7, §2.3, p.~111~\cite[§2.3, p.~111]{pmbok-7}}
+  \label{def:ciclo-pmbok-approccio}
+  \testooriginale{A method used to create and evolve the product, service, or result
+  during the project life cycle, such as a predictive, iterative, incremental, adaptive,
+  or hybrid method.}
+  \traduzione Un metodo usato per creare e far evolvere il prodotto, il servizio o il
+  risultato durante il ciclo di vita del progetto, per esempio un metodo predittivo,
+  iterativo, incrementale, adattivo o ibrido.
+\end{definizione}
+
+\begin{definizione}{Project life cycle (PMBOK 7)}{PMBOK 7, §2.3, p.~111~\cite[§2.3, p.~111]{pmbok-7}}
+  \label{def:ciclo-pmbok-ciclo}
+  \testooriginale{The series of phases that a project passes through from its start to
+  its completion.}
+  \traduzione La serie di fasi che un progetto attraversa dal suo inizio al suo
+  completamento.
+\end{definizione}
+
+Il PMBOK lega tre scelte in catena: il tipo di prodotto da consegnare orienta l'approccio
+di sviluppo; prodotto e approccio orientano la cadenza delle consegne; approccio e cadenza
+determinano il ciclo di vita e le sue fasi \cite[§2.3.1, p.~111]{pmbok-7}. Le consegne
+possono essere una sola, alla fine, oppure multiple o periodiche
+\cite[§2.3.2, p.~111]{pmbok-7}.
+
+\subsection{Predittivo, ibrido, adattivo}
+\label{sec:ciclo-pmbok-approcci}
+
+Il PMBOK descrive tre approcci comuni, lungo uno spettro
+\cite[§2.3.3, pp.~112--116]{pmbok-7}:
+\begin{itemize}
+  \item \emph{predittivo} \eng{predictive}: adatto quando i requisiti si possono definire
+        all'inizio; il PMBOK lo indica anche quando c'è un investimento importante e un
+        rischio alto, che possono richiedere revisioni frequenti, controllo delle modifiche
+        e ripianificazione fra le fasi \cite[§2.3.3, p.~113]{pmbok-7};
+  \item \emph{ibrido} \eng{hybrid}: una combinazione di elementi adattivi e predittivi;
+        un esempio del PMBOK è sviluppare in modo adattivo un prodotto con requisiti molto
+        incerti e rilasciarlo in modo predittivo \cite[§2.3.3, pp.~113--114]{pmbok-7};
+  \item \emph{adattivo} \eng{adaptive}: adatto quando i requisiti \enquote{are subject to
+        a high level of uncertainty and volatility} e probabilmente cambieranno durante il
+        progetto \cite[§2.3.3, p.~116]{pmbok-7}.
+\end{itemize}
+Gli approcci iterativo e incrementale stanno nel mezzo: l'iterativo serve a chiarire i
+requisiti e a esplorare opzioni, l'incrementale aggiunge funzioni a ogni iterazione
+\cite[§2.3.3, p.~114]{pmbok-7}.
+
+\subsection{Come scegliere l'approccio}
+\label{sec:ciclo-pmbok-scelta}
+
+Il PMBOK raggruppa i fattori di scelta in tre categorie: il prodotto, il progetto,
+l'organizzazione \cite[§2.3.4, p.~116]{pmbok-7}. Per un programma critico
+dell'aerospazio e della difesa alcuni fattori del prodotto tirano in direzioni opposte
+\cite[§2.3.4.1, pp.~117--118]{pmbok-7}:
+\begin{itemize}
+  \item \emph{grado di innovazione}: i prodotti molto innovativi, o nuovi per la squadra,
+        si prestano meglio a un approccio più adattivo;
+  \item \emph{rischio}: i prodotti ad alto rischio richiedono un'analisi prima di
+        scegliere; alcuni chiedono molta pianificazione iniziale e processi rigorosi, altri
+        riducono il rischio con uno sviluppo modulare che impara strada facendo;
+  \item \emph{requisiti di sicurezza}: i prodotti con requisiti di sicurezza rigorosi usano
+        spesso un approccio predittivo, perché serve molta pianificazione iniziale;
+  \item \emph{regolamentazione}: dove la supervisione normativa è forte può servire un
+        approccio predittivo, per i processi, la documentazione e le dimostrazioni
+        richieste.
+\end{itemize}
+Fra i fattori del progetto il PMBOK cita anche la disponibilità dei finanziamenti: con
+finanziamenti incerti un approccio adattivo o iterativo può aiutare
+\cite[§2.3.4.2, p.~118]{pmbok-7}. Nota degli autori: in un programma innovativo con
+requisiti di sicurezza e un forte quadro normativo i fattori del PMBOK non indicano un solo
+approccio; la scelta va motivata fattore per fattore, e l'approccio ibrido è una delle
+possibilità che il PMBOK descrive.
+
+\subsection{Fasi e phase gate}
+\label{sec:ciclo-pmbok-fasi}
+
+Per il PMBOK numero e tipo delle fasi dipendono soprattutto dalla cadenza delle consegne e
+dall'approccio di sviluppo. Gli esempi di fasi sono studio di fattibilità, progetto,
+costruzione, prova, rilascio e chiusura \eng{feasibility, design, build, test, deploy,
+close} \cite[§2.3.5, p.~119]{pmbok-7}. Le fasi hanno spesso una revisione di passaggio,
+la \enquote{phase gate review (also known as stage gate)}, che controlla se gli esiti
+attesi o i criteri di uscita della fase sono stati raggiunti prima di procedere
+\cite[§2.3.5, p.~119]{pmbok-7}.
+
+L'idea di un punto di decisione fra le fasi è presente in tutte e tre le fonti, con nomi,
+autorità e forza diversi. La \cref{tab:ciclo-gate} li mette a confronto. È una
+\emph{corrispondenza indicativa} costruita dagli autori; ogni colonna ha la sua fonte.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Il punto di decisione fra le fasi: \emph{corrispondenza indicativa}, analisi
+           degli autori. NASA: \cite[§3.0, p.~17; App.~B, p.~184]{nasa-seh-2016}. ECSS:
+           \cite[§5.4~d, p.~34]{ecss-m-st-10c}. PMBOK 7: \cite[§2.3.5, p.~119]{pmbok-7}.}
+  \label{tab:ciclo-gate}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.16\textwidth}YYY@{}}
+    \toprule
+    \theadrow \thd{Aspetto} & \thd{NASA SEH} & \thd{ECSS-M-ST-10C} & \thd{PMBOK 7} \\
+    \midrule
+    Nome & \emph{Key Decision Point} (KDP) & decisione di passaggio sulla base della
+      revisione di fine fase & \emph{phase gate review} (\emph{stage gate}) \\
+    Chi decide & l'autorità decisionale & il cliente & non specificato nel passaggio
+      citato \\
+    Tipo di enunciato & manuale (descrizione e raccomandazione) & requisito
+      (\enquote{shall}, §5.4~d) & guida (raccomandazione) \\
+    Che cosa si valuta & prontezza a passare alla fase successiva & esito della revisione
+      di fine fase & esiti attesi o criteri di uscita della fase \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\richiamo{sec:ciclo-kdp}{Il KDP è definito nel paragrafo sui Key Decision Point;
+i requisiti ECSS sulle fasi sono in \cref{sec:ciclo-ecss-requisiti}.}
+
+% -----------------------------------------------------------------------------
+\section{Adattare il ciclo di vita al progetto}
+\label{sec:ciclo-tailoring}
+\index{Tailoring}
+
+\subsection{Tailoring e customization nel NASA SEH}
+\label{sec:ciclo-tailoring-nasa}
+
+Il §3.11 del NASA SEH tratta l'adattamento dei requisiti della direttiva NPR~7123.1 a un
+progetto specifico. In quel paragrafo \enquote{requirements} indica le frasi con
+\enquote{shall} delle direttive dell'agenzia \cite[§3.11, p.~34]{nasa-seh-2016}. Il NASA
+SEH distingue due operazioni.
+
+\begin{definizione}{Tailoring \eng{Tailoring}}{NASA SEH, App.~B, p.~193~\cite[App.~B, p.~193]{nasa-seh-2016}}
+  \label{def:ciclo-tailoring}
+  \testooriginale{A process used to adjust or seek relief from a prescribed requirement to
+  accommodate the needs of a specific task or activity (e.g., program or project). The
+  tailoring process results in the generation of deviations and waivers depending on the
+  timing of the request. OR The process used to seek relief from NPR 7123.1 requirements
+  consistent with program or project objectives, allowable risk, and constraints.}
+  \traduzione Un processo usato per adattare un requisito prescritto, o per ottenerne
+  l'esenzione, in modo da rispondere alle esigenze di un compito o di un'attività
+  specifica (per esempio un programma o un progetto). Il processo di \emph{tailoring}
+  produce deviazioni e deroghe, secondo il momento della richiesta. OPPURE: il processo
+  usato per ottenere l'esenzione da requisiti della NPR 7123.1 in modo coerente con gli
+  obiettivi del programma o progetto, con il rischio ammissibile e con i vincoli.
+\end{definizione}
+
+\begin{definizione}{Customization \eng{Customization}}{NASA SEH, §3.11.1, p.~34, che
+  riporta la NPR~7123.1~\cite[§3.11.1, p.~34]{nasa-seh-2016}}
+  \label{def:ciclo-customization}
+  \testooriginale{the modification of recommended SE practices that are used to accomplish
+  the SE requirements.}
+  \traduzione la modifica delle pratiche raccomandate di ingegneria dei sistemi usate per
+  soddisfare i requisiti di ingegneria dei sistemi.
+\end{definizione}
+
+La differenza è pratica: il \emph{tailoring} produce deviazioni o deroghe da documentare,
+mentre la \emph{customization} \enquote{does not require waivers or deviations}, anche se
+le personalizzazioni importanti andrebbero documentate nel SEMP
+\cite[§3.11.1, p.~34]{nasa-seh-2016}.
+
+\subsection{Perché i progetti piccoli sono diversi}
+\label{sec:ciclo-tailoring-piccoli}
+
+Il NASA SEH dedica un passaggio ai progetti piccoli:
+
+\begin{quote}
+  \enquote{While the technical aspects of small projects are generally narrower and more
+  focused, they can also be challenging when their objectives are to demonstrate advanced
+  technologies or provide \enquote{one of a kind} capabilities. At the same time, their
+  comparatively small budgets and restricted schedules dictate lean and innovative
+  implementation approaches to project management and systems engineering.}
+  \cite[§3.11.1, p.~34]{nasa-seh-2016}
+\end{quote}
+
+L'adattamento serve a ottenere i benefici \enquote{while eliminating unnecessary
+overhead}. Ma c'è una condizione: \enquote{an acceptable risk posture must be understood
+and agreed upon by the project, customer/stakeholder, Center management, and independent
+reviewers} \cite[§3.11.1, p.~34]{nasa-seh-2016}.
+
+\subsection{Criteri e modi}
+\label{sec:ciclo-tailoring-criteri}
+
+Quanto si può adattare dipende da otto caratteristiche del progetto
+\cite[§3.11.2, pp.~34--35]{nasa-seh-2016}: tipo di missione; criticità per il piano
+strategico dell'agenzia; livello di rischio accettabile; importanza nazionale;
+complessità; durata della missione; costo; vincoli di lancio. Il criterio sulla
+complessità è citato nel \cref{cap:complessita-incertezza}
+(\cref{sec:compl-nasa-ecss}).
+
+Il \emph{tailoring} avviene di solito in tre modi \cite[§3.11.4, p.~36]{nasa-seh-2016}:
+eliminare un requisito che non si applica; eliminare un requisito troppo oneroso, cioè
+quando il costo di applicarlo aggiunge più rischio, distogliendo risorse, del rischio di
+non applicarlo; scalare il requisito per bilanciare meglio costo e rischio. La
+\emph{customization} può invece regolare il modo in cui si attua ciascuno dei 17 processi
+di ingegneria dei sistemi e \enquote{the formality and timing of reviews}
+\cite[§3.11.3, p.~36]{nasa-seh-2016}.
+
+Per i progetti piccoli il NASA SEH dà esempi concreti
+\cite[§3.11.4.2--3.11.4.3, p.~37]{nasa-seh-2016}:
+\begin{itemize}
+  \item \enquote{many of the plans can be described in just a few paragraphs or pages} e
+        possono stare nel piano di progetto o nel SEMP invece che in documenti separati;
+  \item un progetto piccolo può unire la SRR e la SDR (o MDR), purché siano raggiunti gli
+        scopi di entrambe;
+  \item la stessa revisione che in un grande progetto dura settimane, con un processo
+        formale di discrepanze e richieste di azione, in un progetto piccolo può essere
+        fatta \enquote{in a few hours across a tabletop with a few stakeholders}.
+\end{itemize}
+
+La filosofia generale è riassunta così: \enquote{The general philosophy is that the
+simpler, less complex projects should require much less documentation and fewer formal
+reviews. Project products should be sensibly scaled} \cite[§3.11.5, p.~40]{nasa-seh-2016}.
+
+\subsection{Tipi di progetto}
+\label{sec:ciclo-tailoring-tipi}
+
+La Tab.~3.11-1 del NASA SEH classifica i progetti in sei tipi, dalla A, molto complessa,
+alla F, molto più semplice \cite[§3.11.5, pp.~37--38]{nasa-seh-2016}. Il tipo~F è
+descritto come \enquote{Aircraft or Ground based technology demonstrations}, con priorità
+da bassa a molto bassa, rischio alto, complessità da bassa a molto bassa e costo
+indicativo \enquote{less than \$10--15M}; per questo tipo \enquote{Significant risk of not
+achieving mission success is permitted} \cite[Tab.~3.11-1, p.~38]{nasa-seh-2016}. La
+Tab.~3.11-2 mostra come i documenti richiesti passano da \enquote{Fully Compliant} a
+\enquote{Tailor} o \enquote{Not Applicable} scendendo dal tipo~A al tipo~F
+\cite[Tab.~3.11-2, pp.~39--40]{nasa-seh-2016}.
+
+\begin{attenzione}[la classificazione è una guida]
+  Il NASA SEH avverte che l'assegnazione di un progetto a un tipo \enquote{should be
+  viewed as guidance, not as rigid characterization}. Molti progetti hanno
+  caratteristiche di più tipi: si può adattare di più dove il progetto è più semplice e
+  aperto al rischio, e di meno dove dominano complessità o avversione al rischio
+  \cite[§3.11.5, p.~39]{nasa-seh-2016}. Nota degli autori: le tabelle descrivono missioni NASA e
+  le soglie di costo sono quelle della NASA; non vanno trasferite come tali a un
+  progetto di un'altra organizzazione.
+\end{attenzione}
+
+\subsection{Il tailoring nella norma ECSS}
+\label{sec:ciclo-tailoring-ecss}
+
+Nella norma ECSS-M-ST-10C il \emph{tailoring} è un requisito sul cliente: \enquote{Each
+customer shall specify by tailoring the minimum requirements within the applicable
+standards necessary for his supplier(s) to achieve the project objectives}
+\cite[§5.1.2~d, p.~29]{ecss-m-st-10c}. Il requisito precedente chiede di rendere
+applicabili al fornitore \enquote{only those ECSS standards relevant to the type and
+phase(s) of the project addressed by the business agreement}
+\cite[§5.1.2~c, p.~29]{ecss-m-st-10c}. La norma non definisce il \emph{tailoring}: per i termini
+rinvia al glossario ECSS-S-ST-00-01 \cite[§3.1, p.~10]{ecss-m-st-10c}, che non è presente
+nella cartella.
+
+\TBW[definizione ECSS di tailoring: ECSS-S-ST-00-01 non presente nella cartella delle fonti]
+
+\subsection{Il tailoring nel PMBOK 7}
+\label{sec:ciclo-tailoring-pmbok}
+
+Il PMBOK tratta il \emph{tailoring} in due punti: come principio dello \emph{Standard},
+\emph{Tailor based on context} \cite[§3.7, pp.~67--68]{pmbok-7}, e in una sezione della
+\emph{Guida} dedicata \cite[sez.~3, pp.~197--216]{pmbok-7}. Il significato non coincide
+con quello del NASA SEH, dove il \emph{tailoring} riguarda requisiti prescritti
+(\cref{def:ciclo-tailoring}).
+
+\begin{definizione}{Tailoring (PMBOK 7)}{PMBOK 7, \emph{Guida}, sez.~3.1, p.~197~\cite[sez.~3.1, p.~197]{pmbok-7}}
+  \label{def:ciclo-tailoring-pmbok}
+  \testooriginale{Tailoring is the deliberate adaptation of the project management
+  approach, governance, and processes to make them more suitable for the given environment
+  and the work at hand.}
+  \traduzione Il \emph{tailoring} è l'adattamento deliberato dell'approccio di gestione del
+  progetto, della \emph{governance} e dei processi, per renderli più adatti all'ambiente e
+  al lavoro da svolgere.
+\end{definizione}
+
+Il principio dello \emph{Standard} dà la stessa definizione senza le parole \enquote{project
+management} \cite[§3.7, p.~68]{pmbok-7}. I punti utili per chi pianifica sono questi:
+\begin{itemize}
+  \item fra le variabili che guidano il \emph{tailoring} il PMBOK cita \enquote{the
+        criticality of the project} e il numero degli \emph{stakeholder}
+        \cite[sez.~3.2, p.~198]{pmbok-7};
+  \item il PMBOK mette in guardia da chi applica una metodologia alla lettera, senza
+        guardare dimensione, complessità, durata e contesto del progetto
+        \cite[sez.~3.1, p.~198]{pmbok-7};
+  \item il margine di adattamento può essere limitato quando una politica
+        dell'organizzazione impone un approccio o quando \enquote{a contract specifies a
+        mandated approach} \cite[sez.~3.1, p.~198]{pmbok-7};
+  \item si possono adattare la scelta del ciclo di vita e dell'approccio di sviluppo, i
+        processi, il coinvolgimento delle persone, gli strumenti, i metodi e gli artefatti
+        \cite[sez.~3.3, p.~199]{pmbok-7};
+  \item il processo ha quattro passi: scegliere l'approccio iniziale, adattarlo
+        all'organizzazione, adattarlo al progetto, migliorarlo di continuo
+        \cite[sez.~3.7, p.~215]{pmbok-7}; \enquote{The process of tailoring is not a
+        single, one-time exercise} \cite[sez.~3.4.3.4, p.~207]{pmbok-7};
+  \item i confini del \emph{tailoring} sono di solito fissati da linee guida
+        dell'organizzazione \cite[sez.~3.7, p.~215]{pmbok-7}.
+\end{itemize}
+
+La \cref{tab:ciclo-tailoring-confronto} mette a confronto le tre fonti. È una
+\emph{corrispondenza indicativa} degli autori; ogni colonna ha la sua fonte.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Il \emph{tailoring} in NASA, ECSS e PMBOK 7: \emph{corrispondenza indicativa},
+           analisi degli autori. NASA: \cite[§3.11.1, p.~34; App.~B, p.~193]{nasa-seh-2016}.
+           ECSS: \cite[§5.1.2~c--d, p.~29]{ecss-m-st-10c}. PMBOK 7: \cite[sez.~3.1,
+           pp.~197--198; sez.~3.7, p.~215]{pmbok-7}.}
+  \label{tab:ciclo-tailoring-confronto}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.16\textwidth}YYY@{}}
+    \toprule
+    \theadrow \thd{Aspetto} & \thd{NASA SEH} & \thd{ECSS-M-ST-10C} & \thd{PMBOK 7} \\
+    \midrule
+    Che cosa si adatta & requisiti prescritti (NPR~7123.1) & requisiti delle norme
+      applicabili & approccio, \emph{governance}, processi \\
+    Risultato & deviazioni e deroghe; la \emph{customization} non le richiede &
+      requisiti minimi specificati al fornitore & approccio adatto al contesto \\
+    Chi lo fa & non indicato nel passaggio citato; la posizione di rischio va concordata fra progetto,
+      cliente, Centro e revisori indipendenti & il cliente (\enquote{shall}) & la squadra e gli
+      \emph{stakeholder}, entro le linee guida dell'organizzazione \\
+    Tipo di enunciato & manuale (raccomandazione) & requisito normativo & guida
+      (raccomandazione) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Nota degli autori: in un contratto che applica le norme ECSS il cliente specifica per
+\emph{tailoring} i requisiti minimi (\cref{sec:ciclo-tailoring-ecss}). È uno dei casi in
+cui, secondo il PMBOK, un contratto limita il margine di adattamento della squadra. Le due
+cose si sommano: il \emph{tailoring} ECSS fissa che cosa va dimostrato, quello del PMBOK
+riguarda come la squadra organizza il lavoro entro quei vincoli.
+
+% -----------------------------------------------------------------------------
+\section{Che cosa ne ricava chi pianifica}
+\label{sec:ciclo-lettura}
+
+Questo paragrafo è un'analisi degli autori. Ogni punto rimanda al passaggio delle fonti
+da cui deriva.
+
+\begin{enumerate}
+  \item \textbf{Le fasi prima dell'impegno servono a ridurre il rischio.} Il NASA SEH mette
+        in Fase~B il completamento dello sviluppo tecnologico e delle altre attività di
+        riduzione del rischio, prima dell'impegno su costi e tempi
+        (\cref{sec:ciclo-nasa-b}). La norma ECSS mette nelle Fasi~0, A e B le prime
+        valutazioni del rischio e l'avvio del pre-sviluppo (\cref{sec:ciclo-ecss-fasi}).
+  \item \textbf{Ogni fase si chiude con una decisione basata su prove.} Per il NASA SEH
+        il KDP valuta la prontezza (\cref{sec:ciclo-kdp}); per la norma ECSS il cliente
+        decide il passaggio sulla base della revisione di fine fase (§5.4~d,
+        \cref{sec:ciclo-ecss-requisiti}).
+  \item \textbf{Sovrapporre le fasi è una scelta di rischio.} La norma ECSS lega la
+        sovrapposizione delle attività fra fasi all'accettazione del rischio
+        (\cref{sec:ciclo-ecss-fasi}).
+  \item \textbf{Un progetto piccolo può alleggerire la forma, non lo scopo.} Il NASA SEH
+        permette di unire revisioni e ridurre i documenti, purché siano raggiunti gli
+        scopi delle revisioni e la posizione di rischio sia concordata
+        (\cref{sec:ciclo-tailoring}).
+  \item \textbf{L'approccio di sviluppo è una scelta da motivare.} Il PMBOK elenca
+        fattori che spingono verso un approccio predittivo (sicurezza, regolamentazione) e
+        altri che spingono verso uno adattivo (innovazione, requisiti incerti); in un
+        programma critico possono essere presenti insieme (\cref{sec:ciclo-pmbok-scelta}).
+  \item \textbf{Il tailoring ha confini diversi secondo la fonte.} In un contratto ECSS il
+        cliente fissa i requisiti minimi; il PMBOK riconosce che un contratto può limitare
+        l'adattamento della squadra (\cref{sec:ciclo-tailoring-pmbok}).
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\begin{insintesi}
+  \begin{itemize}
+    \item Il NASA SEH divide il ciclo di vita in \emph{Formulation} e
+          \emph{Implementation} e in sette fasi, dalla Pre-Fase~A alla Fase~F
+          (\cref{sec:ciclo-fasi-nasa}).
+    \item Le fasi NASA sono separate dai KDP, in cui l'autorità decisionale valuta la
+          prontezza del progetto; un progetto può riprovare o essere terminato
+          (\cref{sec:ciclo-kdp}).
+    \item Nel NASA SEH l'impegno su costi e tempi si prende alla fine della Fase~B; da lì
+          in poi le modifiche dovrebbero essere solo raffinamenti.
+    \item I costi del ciclo di vita si \enquote{bloccano} presto nel progetto: il NASA SEH
+          lo illustra con una figura di provenienza esterna (\cref{sec:ciclo-costi}).
+    \item La norma ECSS-M-ST-10C descrive le Fasi~0, A--F nella clausola~4
+          (descrittiva) e impone i requisiti sulle fasi nella clausola~5, §5.4
+          (\cref{sec:ciclo-fasi-ecss}).
+    \item NASA ed ECSS usano sigle uguali con significati o collocazioni diversi (MCR,
+          PRR, MDR, SRR): ogni confronto è una corrispondenza indicativa
+          (\cref{tab:ciclo-nasa-ecss}).
+    \item Il NASA SEH prevede \emph{tailoring} e \emph{customization}: per i progetti
+          piccoli meno documenti e revisioni più snelle, con una posizione di rischio
+          concordata (\cref{sec:ciclo-tailoring}).
+    \item Il PMBOK 7 lega tipo di prodotto, approccio di sviluppo (predittivo, ibrido,
+          adattivo), cadenza delle consegne e ciclo di vita; le fasi hanno spesso una
+          \emph{phase gate review} (\cref{sec:ciclo-pmbok}). KDP NASA, decisione ECSS di
+          fine fase e \emph{phase gate} PMBOK si confrontano solo in una corrispondenza
+          indicativa (\cref{tab:ciclo-gate}).
+    \item Per il PMBOK il \emph{tailoring} è l'adattamento deliberato di approccio,
+          \emph{governance} e processi, ripetuto nel tempo; per il NASA SEH riguarda
+          requisiti prescritti; per la norma ECSS è un requisito sul cliente
+          (\cref{tab:ciclo-tailoring-confronto}).
+  \end{itemize}
+\end{insintesi}

@@ -1,0 +1,177 @@
+% =============================================================================
+%  Corrispondenza terminologica
+%  Proprietario: orchestratore. Vedi notes/registro.md per concetti, fonti e label.
+%  Ogni cella ha la sua fonte; ogni pagina e' verificata in notes/int-verifica.md.
+%  Regola 3: le istituzioni non si fondono; le righe sono corrispondenze indicative.
+% =============================================================================
+\chapter{Corrispondenza terminologica}
+\label{app:B}
+
+Questa appendice mette accanto i termini con cui quattro fonti istituzionali trattano gli
+stessi temi: il NASA SEH, le norme e gli handbook ECSS, i rapporti del GAO e il PMBOK~7.
+Le righe sono \textbf{corrispondenze indicative}: mostrano dove cercare un tema in ciascuna
+fonte, non dicono che i termini siano equivalenti. Ogni cella ha la sua fonte con la
+pagina; il trattino indica che gli autori non hanno trovato un termine corrispondente nella
+fonte di quell'istituzione presente nella cartella. La scelta dei temi e l'accostamento
+delle celle sono un'analisi degli autori.
+
+\begin{attenzione}[che cosa la tabella non dice]
+  Fasi, revisioni e modelli hanno nelle quattro fonti scopi, autorità e forza diversi: un
+  requisito ECSS (\emph{shall}) non equivale a una linea guida NASA o PMBOK, né a una
+  pratica osservata dal GAO (\cref{sec:intro-fonti}). I confronti di dettaglio sono nei
+  capitoli proprietari: fasi e revisioni nella \cref{tab:ciclo-nasa-ecss}, punti di
+  decisione nella \cref{tab:ciclo-gate}, maturità nelle \cref{tab:maturita-trl} e
+  \cref{tab:maturita-punti}, modelli nella \cref{tab:modelli-ecss-nasa}, rischio nella
+  \cref{tab:rischio-definizioni}.
+\end{attenzione}
+
+\section{Temi e termini}
+\label{sec:app-temi}
+
+\begingroup\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{xltabular}{\textwidth}{@{}L{0.14\textwidth}YYYY@{}}
+  \caption{Corrispondenza indicativa dei termini fra NASA, ECSS, GAO e PMBOK~7. Fonte per
+  colonna: NASA SEH \cite{nasa-seh-2016}; ECSS-M-ST-10C \cite{ecss-m-st-10c} ed
+  ECSS-E-HB-10-02A \cite{ecss-e-hb-10-02a}; GAO/NSIAD-99-162 \cite{gao-nsiad-99-162},
+  GAO-23-105868 \cite{gao-23-105868}, GAO-26-108457 \cite{gao-26-108457}; PMBOK~7
+  \cite{pmbok-7}. Il trattino indica che nella fonte della cartella non è stato trovato un
+  termine corrispondente.}
+  \label{tab:app-corrispondenza}\\
+  \toprule
+  \theadrow \thd{Tema} & \thd{NASA (SEH)} & \thd{ECSS} & \thd{GAO} & \thd{PMBOK~7} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \theadrow \thd{Tema} & \thd{NASA (SEH)} & \thd{ECSS} & \thd{GAO} & \thd{PMBOK~7} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{5}{r}{\footnotesize\itshape continua nella pagina seguente}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  Fasi del ciclo di vita &
+    Pre-Phase~A e Phase~A--F, raggruppate in \emph{Formulation} e \emph{Implementation}
+    \cite[§3.0, pp.~17--18]{nasa-seh-2016} &
+    Phase~0 e Phase~A--F \cite[§4.4.1, p.~19]{ecss-m-st-10c} &
+    sviluppo della tecnologia, sviluppo del prodotto, produzione
+    \cite[Fig.~1.1, p.~13]{gao-nsiad-99-162} &
+    fasi scelte secondo cadenza e approccio; esempi: \emph{feasibility, design, build,
+    test, deploy, close} \cite[§2.3.5, p.~119]{pmbok-7} \\
+  Punto di decisione fra fasi &
+    Key Decision Point \cite[App.~B, p.~184]{nasa-seh-2016} &
+    decisione del cliente sull'esito della revisione di fine fase (requisito)
+    \cite[§5.4~d, p.~34]{ecss-m-st-10c} &
+    \emph{knowledge point} (tre punti di conoscenza)
+    \cite[p.~13]{gao-nsiad-99-162} &
+    \emph{phase gate} \cite[§2.3.5, p.~119; glossario, p.~317]{pmbok-7} \\
+  Prima della fattibilità &
+    Pre-Phase~A \emph{Concept Studies}; revisione MCR
+    \cite[§3.3, pp.~21--22]{nasa-seh-2016} &
+    Phase~0 \emph{Mission analysis/needs identification}; revisione MDR
+    \cite[§4.4.3.2, pp.~21--22]{ecss-m-st-10c} & -- & -- \\
+  Rischio &
+    \emph{Risk}, definito \cite[§6.4, p.~138]{nasa-seh-2016} &
+    valutazione del rischio, senza definizione nella norma della cartella (la norma sul
+    rischio ECSS-M-ST-80 manca) \cite[§4.1.6, p.~13]{ecss-m-st-10c} & -- &
+    \emph{Risk}, definito \cite[§2.8.5, p.~190; glossario, p.~321]{pmbok-7} \\
+  Maturità tecnologica &
+    \emph{Technology Readiness Level} 1--9 \cite[App.~B, p.~195; App.~G,
+    p.~211]{nasa-seh-2016} &
+    tecnologie critiche e pre-sviluppo, senza scala TRL in ECSS-M-ST-10C
+    \cite[§4.4.3.3.2, p.~22; §4.4.3.4.1, p.~23]{ecss-m-st-10c} &
+    \emph{Technology Readiness Levels} (scala DOD) \cite[App.~I, p.~68]{gao-nsiad-99-162} &
+    -- (il PMBOK~7 non usa la scala TRL) \\
+  Modelli e prototipi &
+    \emph{Types of Hardware}: breadboard, brassboard, prototype unit, engineering unit,
+    protoflight unit \cite[p.~124]{nasa-seh-2016} &
+    \emph{model philosophy}; modelli DM, EM, QM, PFM e altri
+    \cite[§3.2.6, p.~9; §5.2.5.2, pp.~28--30]{ecss-e-hb-10-02a} &
+    prototipi concettuali, di sviluppo e operativi (guida DOD riportata dal GAO)
+    \cite[p.~8]{gao-23-105868} &
+    \emph{prototypes} fra i rimedi all'ambiguità \cite[§2.8.2, p.~188]{pmbok-7} \\
+  Margini e riserve &
+    \emph{Margin} \cite[App.~B, p.~185]{nasa-seh-2016} &
+    -- (nessun margine di schedula in ECSS-M-ST-10C; lacuna G-04) & -- &
+    \emph{contingency reserve}, \emph{management reserve} \cite[glossario, pp.~308,
+    315]{pmbok-7} \\
+  Misure tecniche e di avanzamento &
+    MOE, MOP, TPM \cite[§4.2.1.2.5, p.~61; App.~B, p.~194]{nasa-seh-2016} &
+    \emph{progress report} (DRD) \cite[Annex~E, p.~44]{ecss-m-st-10c} & -- &
+    \emph{measures of performance}; KPI \cite[§2.7.1.1, p.~166; §2.7.2.1,
+    p.~168]{pmbok-7} \\
+  Scomposizione del lavoro &
+    \emph{Work Breakdown Structure} \cite[App.~B, p.~196]{nasa-seh-2016} &
+    \emph{work breakdown structure} \cite[§4.3.5, p.~17]{ecss-m-st-10c} & -- &
+    \emph{work breakdown structure} \cite[§2.6, p.~154]{pmbok-7} \\
+  Adattamento al progetto &
+    \emph{tailoring} e \emph{customization} \cite[App.~B, p.~193; §3.11.1,
+    p.~34]{nasa-seh-2016} &
+    \emph{tailoring} specificato dal cliente (requisito); definizione nel glossario
+    ECSS-S-ST-00-01, assente \cite[§5.1.2~d, p.~29; §3.1, p.~10]{ecss-m-st-10c} & -- &
+    \emph{tailoring} \cite[Guida, sez.~3, p.~197]{pmbok-7} \\
+  Approccio di sviluppo & -- &
+    \emph{development approach}, definito da cliente e fornitore
+    \cite[§4.1.7, p.~13]{ecss-m-st-10c} &
+    sviluppo lineare e sviluppo iterativo \cite[Tab.~1, p.~9]{gao-26-108457} &
+    approcci predittivo, ibrido, adattivo \cite[§2.3.3, pp.~112--114]{pmbok-7} \\
+  Prima capacità utile & -- & -- &
+    \emph{minimum viable product} \cite[Highlights]{gao-26-108457}; \emph{initial
+    operational capability} \cite[p.~17, nota~40]{gao-26-108457} &
+    \emph{minimum viable product} \cite[§2.3.4.2, p.~118]{pmbok-7} \\
+\end{xltabular}
+\endgroup
+
+\begin{attenzione}[MVP: stessa sigla, contesti diversi]
+  Anche il manuale aziendale di Ultralytics, che non è una fonte istituzionale, usa
+  \emph{minimum viable product}, in un contesto software
+  \cite[sez.\ \enquote{Development Values}]{ultralytics-product-dev}. Nessuna fonte della
+  cartella mette in relazione le diverse accezioni (lacuna G-20).
+\end{attenzione}
+
+\section{Sigle con significati diversi}
+\label{sec:app-sigle}
+
+Alcune sigle compaiono in più fonti con espansioni o significati diversi. Nel glossario
+hanno una voce per fonte. La \cref{tab:app-sigle} le elenca.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Sigle con significato diverso fra le fonti. Ogni accezione ha la sua fonte.}
+  \label{tab:app-sigle}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.1\textwidth}YY@{}}
+    \toprule
+    \theadrow \thd{Sigla} & \thd{Prima accezione e fonte} & \thd{Seconda accezione e fonte} \\
+    \midrule
+    MCR & NASA: \emph{Mission Concept Review}, fine della Pre-Phase~A
+      \cite[Fig.~3.0-1, p.~18]{nasa-seh-2016} &
+      ECSS: \emph{mission close-out review}, fine della Fase~F
+      \cite[§4.4.3.8.2, p.~27]{ecss-m-st-10c} \\
+    PRR & ECSS: \emph{preliminary requirements review}, fine della Fase~A
+      \cite[§4.4.3.3.3, p.~23]{ecss-m-st-10c} &
+      NASA: \emph{Production Readiness Review} \cite[Fig.~3.0-1, p.~18]{nasa-seh-2016} \\
+    MDR & NASA: \emph{Mission Definition Review}, Fase~A
+      \cite[Fig.~3.0-1, p.~18; §3.4, riquadro, p.~25]{nasa-seh-2016} &
+      ECSS: \emph{mission definition review}, fine della Fase~0
+      \cite[§4.4.3.2.3, p.~22]{ecss-m-st-10c} \\
+    DM & ECSS: \emph{development model} \cite[§3.3, p.~10]{ecss-e-hb-10-02a} &
+      NASA: \emph{Data Management} \cite[p.~151]{nasa-seh-2016} \\
+    IOC & Boehm: \emph{Initial Operational Capability}, traguardo di ancoraggio della
+      spirale \cite[p.~5]{boehm-2000-spiral} &
+      GAO: \emph{initial operational capability}, capacità nella sua forma minima
+      utilmente schierabile \cite[p.~17, nota~40]{gao-26-108457}; CRS R41526 usa la
+      stessa forma estesa senza definirla \cite[sez.\ \enquote{Summary}]{crs-r41526} \\
+    ETC & ECSS: \emph{estimate to completion} \cite[§3.3, p.~11]{ecss-m-st-10c} &
+      PMBOK~7: \emph{estimate to complete} \cite[§2.7.2.7, p.~174]{pmbok-7} \\
+    UAS & CRS: \emph{unmanned aircraft systems}, nella sigla C-UAS
+      \cite[Summary]{crs-r46925} &
+      GAO: \emph{uncrewed aerial systems} \cite[p.~15]{gao-23-105868} \\
+    SWaP & CRS: \emph{size, weight, and power} \cite[p.~17]{crs-r46925} &
+      GAO: \emph{space, weight, and power}, senza sigla \cite[p.~19]{gao-23-105868} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\richiamo{sec:ciclo-confronto}{Il confronto dettagliato fra fasi e revisioni NASA ed ECSS.}

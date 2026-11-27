@@ -1,0 +1,22 @@
+% =============================================================================
+%  Driver privato per uno scrittore (Fase 1). NON e' un file condiviso del documento.
+%  Copia in build-tmp/<gruppo>/driver.tex, sostituisci i \input dei capitoli,
+%  poi compila DALLA RADICE del progetto:
+%    latexmk -pdf -outdir=build-tmp/<gruppo> -auxdir=build-tmp/<gruppo> build-tmp/<gruppo>/driver.tex
+%  I riferimenti ad altri capitoli risulteranno indefiniti: e' normale.
+% =============================================================================
+\documentclass[a4paper,11pt,oneside,parskip=half-,numbers=noenddot,
+               captions=tableheading,listof=totoc,headings=normal]{scrreprt}
+\usepackage{pmdoc}
+\input{config/metadata}
+\addbibresource{bib/references.bib}
+\loadglsentries{glossary/acronyms}
+\loadglsentries{glossary/definitions}
+% Voci proposte (non ancora nei file condivisi): metterle qui durante la stesura.
+\begin{document}
+\tableofcontents
+\input{chapters/02-complessita-incertezza}   % <- capitoli del gruppo
+\input{chapters/03-ciclo-di-vita-fasi}
+\printunsrtglossary[type=abbreviations,style=list,title={Acronimi}]
+\printbibliography[heading=bibintoc,title={Bibliografia}]
+\end{document}

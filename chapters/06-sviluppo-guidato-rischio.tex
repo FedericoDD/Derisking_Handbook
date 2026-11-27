@@ -1,0 +1,1137 @@
+% =============================================================================
+%  Sviluppo guidato dal rischio
+%  Proprietario: gruppo [06+07] (g3). Vedi notes/registro.md per concetti, fonti e label.
+%  Fonti: nasa-seh-2016 (§6.4, pp. 133-143; glossario p. 176), ecss-m-st-10c
+%  (§4.1.6, §4.4, Annex A), pmbok-7 (§2.8.5, pp. 190-194; §3.10, pp. 75-76),
+%  boehm-1986-spiral (pp. 14-24, scansione: verifica A VISTA), boehm-2000-spiral
+%  (pp. 3-21), boehm-2014-icsm (estratto: risguardo, pp. x-xxi, 81-96, indice),
+%  infoq-2014-icsm (secondaria, solo per cio' che l'estratto non copre),
+%  gao-26-108457 (pp. 8-9, 17, 215), crs-r46925 (p. 10).
+%  Verifica delle affermazioni: notes/g3-verifica.md
+% =============================================================================
+\chapter{Sviluppo guidato dal rischio}
+\label{cap:sviluppo-guidato-rischio}
+
+\chapterintro{Un progetto critico dell'aerospazio o della difesa parte con molte incognite,
+e in un contesto VUCA (\cref{sec:compl-vuca}) altre ne arrivano durante il percorso. Questo
+capitolo raccoglie che cosa dicono le fonti su come usare il rischio per decidere che cosa
+fare, quanto farlo e quando impegnarsi. È scritto per chi, da system engineer o da project
+engineering manager, deve tradurre queste idee in un piano. Si parte dalle definizioni di
+rischio della NASA, delle norme ECSS e del PMBOK~7, tenute separate. Poi si presentano il
+modello a spirale di Boehm nella versione del 1986, la sua rilettura del 2000, la sua
+evoluzione più recente (ICSM, dall'estratto del libro) e il confronto fra sviluppo lineare
+e iterativo proposto dal GAO. Boehm e l'ICSM nascono per sistemi in cui il software ha un
+peso prevalente: che cosa si trasferisce all'hardware, e a un dimostratore laser DEW, è
+discusso alla fine, come analisi degli autori.}
+
+% -----------------------------------------------------------------------------
+\section{Il rischio secondo la NASA}
+\label{sec:rischio-nasa}\index{Rischio}
+
+Il \emph{NASA Systems Engineering Handbook} tratta il rischio nel processo di gestione del
+rischio tecnico \eng{Technical Risk Management}, uno dei processi trasversali di gestione
+tecnica \cite[§6.4, p.~138]{nasa-seh-2016}. Il manuale è una guida: le regole vincolanti
+per i progetti \gls{nasa} stanno nelle direttive NPR, che qui non sono disponibili
+(\cref{app:C}).
+
+\begin{definizione}{Rischio (ingl.\ \emph{Risk})}{NASA SEH~\cite[§6.4, p.~138]{nasa-seh-2016}}
+\label{def:rischio-nasa}
+\testooriginale{Risk is the potential for performance shortfalls, which may be realized in
+the future, with respect to achieving explicitly established and stated performance
+requirements. The performance shortfalls may be related to institutional support for
+mission execution or related to any one or more of the following mission execution
+domains: safety, technical, cost, schedule}
+\traduzione Il rischio è la possibilità di carenze di prestazione, che possono
+concretizzarsi in futuro, rispetto al raggiungimento di requisiti di prestazione stabiliti
+ed enunciati in modo esplicito. Le carenze possono riguardare il supporto istituzionale
+all'esecuzione della missione oppure uno o più dei seguenti domini: sicurezza, aspetti
+tecnici, costi, tempi.
+\end{definizione}
+
+\begin{perchinizia}[rischio non vuol dire problema]
+  Un problema è già accaduto. Un rischio è qualcosa che \emph{potrebbe} accadere: la
+  definizione dice \enquote{\foreignlanguage{english}{may be realized in the future}}.
+  Per questo il rischio si gestisce prima, quando c'è ancora tempo per cambiare strada.
+  Inoltre il rischio è sempre riferito a requisiti \emph{espliciti}: se un obiettivo non è
+  scritto, non si può dire quanto si è lontani dal raggiungerlo.
+\end{perchinizia}
+
+\subsection{Scenario, probabilità, conseguenza}
+
+Per la NASA il rischio ha tre componenti di base \cite[§6.4, p.~139]{nasa-seh-2016}:
+\begin{enumerate}
+  \item lo \emph{scenario}, o gli scenari, che portano a prestazioni degradate rispetto a
+        una o più misure di prestazione;
+  \item la \emph{probabilità} \eng{likelihood}, qualitativa o quantitativa, di quegli
+        scenari;
+  \item la \emph{conseguenza}, cioè la gravità del degrado di prestazione che si avrebbe se
+        lo scenario si verificasse.
+\end{enumerate}
+Il manuale chiama questa terna \enquote{\foreignlanguage{english}{risk triplet}} e
+aggiunge che \enquote{\foreignlanguage{english}{Uncertainties are included in the
+evaluation of likelihoods and consequences}} \cite[§6.4, p.~139]{nasa-seh-2016}.
+Uno scenario parte da un evento iniziatore che fa uscire l'attività dallo stato
+previsto. L'insieme degli scenari, con le loro incertezze, forma il profilo di rischio del
+sistema \cite[§6.4, p.~139]{nasa-seh-2016}.
+
+Il riquadro \enquote{\foreignlanguage{english}{Key Concepts in Risk Management}}
+distingue quattro tipi di rischio (\cref{tab:rischio-tipi-nasa}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Tipi di rischio nel NASA SEH. Fonte: \cite[§6.4, riquadro, p.~140]{nasa-seh-2016}.}
+\label{tab:rischio-tipi-nasa}
+\small
+\begin{tabularx}{\textwidth}{L{3.0cm}Y}
+\toprule
+\theadrow\thd{Tipo} & \thd{Che cosa riguarda (sintesi in italiano del riquadro)}\\
+\midrule
+\emph{Cost Risk} & La capacità del programma o progetto di raggiungere gli obiettivi di
+costo sul ciclo di vita e di ottenere i finanziamenti. Due aree: stime e obiettivi di costo
+non accurati, oppure esecuzione che non rispetta gli obiettivi perché non si gestiscono i
+rischi di costo, tempo e prestazione.\\
+\emph{Schedule Risk} & L'adeguatezza del tempo stimato e allocato per sviluppo,
+produzione, messa in opera ed esercizio. Due aree: stime di tempo non realistiche, oppure
+esecuzione in ritardo perché non si gestiscono i rischi di costo, tempo o prestazione.\\
+\emph{Technical Risk} & L'evoluzione del progetto e la produzione del sistema, in quanto
+influiscono sul livello di prestazione richiesto. I processi di progetto, prova e
+produzione (rischio di processo) influenzano il rischio tecnico e la natura del prodotto
+(rischio di prodotto).\\
+\emph{Programmatic Risk} & Azioni o inazioni esterne al progetto, su cui il project manager
+non ha controllo ma che possono avere un forte impatto. Esempi del riquadro: ITAR, controllo
+delle esportazioni, accordi con partner, indicazioni del Congresso o dell'OMB,
+ristrutturazioni industriali.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Il processo di gestione del rischio tecnico}
+
+Il processo descritto nel §6.4.1 ha questi passi \cite[§6.4.1, Fig.~6.4-3, pp.~141--143]{nasa-seh-2016}:
+\begin{enumerate}
+  \item preparare una strategia per la gestione del rischio tecnico;
+  \item identificare i rischi tecnici, \enquote{\foreignlanguage{english}{On a continuing
+        basis}}, con la loro origine, le conseguenze e la probabilità, e scrivere
+        dichiarazioni di rischio chiare;
+  \item condurre la valutazione del rischio tecnico;
+  \item prepararsi alla mitigazione: scegliere i rischi da mitigare e da seguire più da
+        vicino e fissare il livello o la soglia \eng{threshold} che fa scattare un piano di
+        mitigazione;
+  \item monitorare periodicamente lo stato di ciascun rischio;
+  \item attuare i piani di mitigazione e di contingenza quando le soglie scattano;
+  \item conservare i prodotti del lavoro: strategia, motivazioni delle decisioni, ipotesi,
+        lezioni apprese.
+\end{enumerate}
+Il flusso, con ingressi, uscite e dettaglio dei passi 4--6, è ridisegnato nella
+\cref{fig:rischio-processo-nasa}.
+\input{figures/06-processo-nasa}
+Due dettagli contano per la pianificazione. I rischi vicini alla soglia si seguono più
+spesso. Lo stato dei rischi \enquote{\foreignlanguage{english}{will also be reported at
+most life cycle reviews}} \cite[§6.4.1.2.5, p.~143]{nasa-seh-2016}; le revisioni sono
+trattate nel \cref{cap:ciclo-di-vita-fasi}.
+
+Il manuale chiede anche di adattare il processo al progetto. La gestione del rischio
+\enquote{\foreignlanguage{english}{may involve more or less rigor and formality than that
+specified in governing documents such as NPRs}}; se ci si discosta dai requisiti delle NPR
+serve però il processo di approvazione delle deroghe \cite[§6.4, p.~138]{nasa-seh-2016}.
+
+\subsection{RIDM e CRM}
+
+Secondo il SEH, la NASA ha rivisto il proprio approccio nel dicembre 2008: la gestione del
+rischio comprende ora due processi complementari \cite[§6.4.1.2.3, p.~142]{nasa-seh-2016}.
+\begin{description}
+  \item[Risk-Informed Decision Making (RIDM).] \enquote{\foreignlanguage{english}{RIDM is
+        intended to inform direction-setting systems engineering (SE) decisions (e.g.,
+        design decisions) through better use of risk and uncertainty information in
+        selecting alternatives and establishing baseline performance requirements}}.
+        Serve, cioè, a scegliere fra alternative.
+  \item[Continuous Risk Management (CRM).] \enquote{\foreignlanguage{english}{CRM is then
+        used to manage risks over the course of the development and implementation phases
+        of the life cycle}}. Serve a gestire i rischi una volta presa la direzione.
+\end{description}
+I dettagli stanno nella NPR~8000.4 e nei manuali NASA/SP-2011-3422 e NASA/SP-2010-576,
+richiamati dal SEH ma non presenti nella cartella delle fonti \cite[p.~142]{nasa-seh-2016}.
+Gli studi di \emph{trade-off}, che servono a scegliere fra alternative, sono trattati nel
+\cref{cap:trade-off-set-based}.
+
+\begin{definizione}{Rischio accettabile (ingl.\ \emph{Acceptable Risk})}{NASA SEH~\cite[App.~B, p.~176]{nasa-seh-2016}}
+\testooriginale{The risk that is understood and agreed to by the program/project, governing
+authority, mission directorate, and other customer(s) such that no further specific
+mitigating action is required.}
+\traduzione Il rischio che è compreso e accettato dal programma o progetto, dall'autorità
+di governo, dalla direzione di missione e dagli altri clienti, in modo tale che non sia
+richiesta alcuna ulteriore azione specifica di mitigazione.
+\end{definizione}
+
+\subsection{Riserve di progetto e lista delle minacce}
+
+Nel trattare le modifiche ai requisiti, il SEH elenca fra gli strumenti di analisi
+d'impatto il sistema di rischio e la \emph{lista delle minacce} \eng{threats list}
+\cite[§6.2.1.2.5, p.~133]{nasa-seh-2016}:
+\enquote{\foreignlanguage{english}{A threats list is normally used to identify the costs
+associated with all the risks for the project. Project reserves are used to mitigate the
+appropriate risk. Analyses of the reserves available versus the needs identified by the
+threats list assist in the prioritization for reserve use.}}
+In altre parole: ogni rischio ha un costo stimato, le riserve servono a coprirlo e il
+confronto fra riserve disponibili e bisogni dice quali rischi coprire per primi. Le
+riserve di tempo e i buffer sono trattati nel \cref{cap:pianificazione-buffer}.
+
+% -----------------------------------------------------------------------------
+\section{La valutazione del rischio nelle norme ECSS}
+\label{sec:rischio-ecss}
+
+La ECSS-M-ST-10C descrive la valutazione del rischio fra gli elementi della pianificazione.
+È un testo della clausola~4, quindi descrittivo e senza \enquote{shall}
+\cite[§4.1.6, p.~13]{ecss-m-st-10c}:
+\begin{itemize}
+  \item le prime valutazioni dei rischi tecnici e programmatici sono svolte dal cliente,
+        sulla base degli scopi e dei vincoli del progetto;
+  \item la valutazione iniziale si amplia con regolarità man mano che il progetto matura;
+  \item \enquote{\foreignlanguage{english}{Comprehensive risk assessments are conducted at
+        each major project review.}}
+\end{itemize}
+Lo stesso testo segue il rischio fase per fase (\cref{tab:rischio-ecss-fasi}).
+
+\richiamo{sec:ciclo-fasi-ecss}{Le fasi ECSS 0, A--F e le revisioni che le chiudono sono
+descritte nel capitolo sul ciclo di vita; qui interessa solo dove compare il rischio.}
+
+\begin{table}[!htbp]
+\centering
+\caption{Il rischio nei compiti di fase della ECSS-M-ST-10C (testo descrittivo, clausola~4).}
+\label{tab:rischio-ecss-fasi}
+\small
+\begin{tabularx}{\textwidth}{L{1.6cm}YL{2.6cm}}
+\toprule
+\theadrow\thd{Fase} & \thd{Compito legato al rischio (testo originale)} & \thd{Fonte}\\
+\midrule
+0 & \enquote{\foreignlanguage{english}{Perform preliminary risk assessment.}} &
+  \cite[§4.4.3.2.2, p.~22]{ecss-m-st-10c}\\
+A & \enquote{\foreignlanguage{english}{Elaborate possible system and operations concepts and
+  system architectures and compare these against the identified needs, to determine levels
+  of uncertainty and risks.}}; \enquote{\foreignlanguage{english}{Elaborate the risk
+  assessment.}} & \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}\\
+B & \enquote{\foreignlanguage{english}{Initiate pre-development work on critical technologies
+  or system design areas when it is necessary to reduce the development risks.}};
+  \enquote{\foreignlanguage{english}{Update the risk assessment.}} &
+  \cite[§4.4.3.4.1, p.~23]{ecss-m-st-10c}\\
+C & \enquote{\foreignlanguage{english}{Update of the risk assessment.}} &
+  \cite[§4.4.3.5.1, p.~24]{ecss-m-st-10c}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Due altri passi della norma riguardano il rischio:
+\begin{itemize}
+  \item il rischio accettato influisce sulla sequenza delle fasi:
+        \enquote{\foreignlanguage{english}{Depending on the specific circumstances of a
+        project and the acceptance of involved risk, activities can overlap project
+        phases}} \cite[§4.4.1, p.~19]{ecss-m-st-10c} (testo descrittivo);
+  \item il piano di gestione del progetto (PMP) ha un requisito normativo:
+        \enquote{\foreignlanguage{english}{The PMP shall briefly describe the risk
+        management approach which is described in more detail in a rolled-out risk
+        management policy and plan, as defined in ECSS-M-ST-80, Annexes A and B}}
+        \cite[Annex~A, §A.2.1 <9>, p.~36]{ecss-m-st-10c}.
+\end{itemize}
+La norma dedicata al rischio, ECSS-M-ST-80, non è nella cartella delle fonti: qui non se ne
+riporta il contenuto (\cref{app:C}).
+
+% -----------------------------------------------------------------------------
+\section{Il rischio nel PMBOK 7}
+\label{sec:rischio-pmbok}\index{Rischio!PMBOK}
+
+La \emph{PMBOK Guide}, 7ª edizione, è una guida del PMI: le sue frasi con \enquote{should}
+sono raccomandazioni, non requisiti. Il rischio vi è trattato soprattutto in due punti: nel dominio di
+prestazione dell'incertezza \eng{Uncertainty performance domain}, §2.8.5, e nel principio
+\enquote{\foreignlanguage{english}{Optimize Risk Responses}}, §3.10
+\cite[§2.8.5, p.~190; §3.10, p.~75]{pmbok-7}. Il termine ricorre però anche altrove, per
+esempio nelle riserve di contingenza del dominio di pianificazione e nel registro dei rischi
+\eng{risk register} \cite[pp.~138, 248]{pmbok-7}. Il dominio dell'incertezza nel suo insieme
+(ambiguità, complessità, volatilità) è presentato nel \cref{cap:complessita-incertezza}.
+
+\begin{definizione}{Rischio (ingl.\ \emph{Risk})}{PMBOK~7~\cite[§2.8.5, p.~190]{pmbok-7}}
+\label{def:rischio-pmbok}
+\testooriginale{A risk is an uncertain event or condition that, if it occurs, has a positive
+or negative effect on one or more project objectives.}
+\traduzione Un rischio è un evento o una condizione incerta che, se si verifica, ha un
+effetto positivo o negativo su uno o più obiettivi del progetto.
+\end{definizione}
+
+Nel principio del §3.10 la stessa frase ha una piccola variante: \enquote{\foreignlanguage{english}{can
+have}} invece di \enquote{\foreignlanguage{english}{has}}, e \enquote{\foreignlanguage{english}{one or more
+objectives}} senza \enquote{\foreignlanguage{english}{project}} \cite[§3.10, p.~75]{pmbok-7}.
+I rischi negativi si chiamano minacce \eng{threats}, quelli positivi opportunità
+\eng{opportunities} \cite[§2.8.5, p.~190]{pmbok-7}.
+
+\begin{perchinizia}[il rischio può essere anche positivo]
+  Per la NASA il rischio è la possibilità di carenze di prestazione
+  (\cref{def:rischio-nasa}). Per il PMBOK~7 un rischio può avere anche un effetto positivo:
+  è un'opportunità da sfruttare. Le due definizioni non vanno fuse: quando un piano usa la
+  parola \enquote{rischio}, deve dire quale definizione adotta.
+\end{perchinizia}
+
+\subsection{Rischio complessivo, propensione e soglie}
+
+Oltre ai singoli rischi, il PMBOK chiede di seguire il rischio complessivo del progetto
+\eng{overall project risk}.
+
+\begin{definizione}{Rischio complessivo del progetto (ingl.\ \emph{Overall project risk})}{PMBOK~7~\cite[§3.10, p.~75]{pmbok-7}}
+\label{def:rischio-complessivo-pmbok}
+\testooriginale{Overall project risk is the effect of uncertainty on the project as a whole.}
+\traduzione Il rischio complessivo del progetto è l'effetto dell'incertezza sul progetto nel
+suo insieme.
+\end{definizione}
+\noindent Al §2.8.5 la guida aggiunge che esso nasce da tutte le fonti di incertezza
+\cite[§2.8.5, p.~191]{pmbok-7}. Secondo il
+§2.8.5 dipende spesso da complessità, ambiguità e volatilità; se è troppo alto,
+\enquote{\foreignlanguage{english}{the organization may choose to cancel the project}}
+\cite[§2.8.5, p.~191]{pmbok-7}.
+
+Per decidere quanto rischio è accettabile la guida usa due termini
+\cite[§3.10, p.~76]{pmbok-7}. Il primo è la propensione al rischio.
+
+\begin{definizione}{Propensione al rischio (ingl.\ \emph{Risk appetite})}{PMBOK~7~\cite[§3.10, p.~76]{pmbok-7}}
+\label{def:rischio-propensione-pmbok}
+\testooriginale{Risk appetite describes the degree of uncertainty an organization or
+individual is willing to accept in anticipation of a reward.}
+\traduzione La propensione al rischio descrive il grado di incertezza che
+un'organizzazione o un individuo è disposto ad accettare in vista di una ricompensa.
+\end{definizione}
+
+\begin{description}
+  \item[Soglia di rischio \eng{risk threshold}.] La variazione accettabile intorno a un
+        obiettivo, che riflette la propensione al rischio. L'esempio della guida: una soglia
+        di $\pm5\,\%$ su un obiettivo di costo indica una propensione più bassa di una soglia
+        di $\pm10\,\%$.
+\end{description}
+Le soglie si comunicano alla squadra e si riflettono nelle definizioni dei livelli di
+impatto del progetto \cite[§2.8.5, p.~191]{pmbok-7}. Osservazione degli autori: è lo stesso
+ruolo della soglia \eng{threshold} che, nel processo NASA, fa scattare un piano di
+mitigazione (\cref{sec:rischio-nasa}); i due termini però non sono definiti allo stesso modo.
+
+\subsection{Le strategie di risposta}
+
+Il §2.8.5 elenca cinque strategie alternative per le minacce e cinque per le opportunità
+\cite[§2.8.5.1--2.8.5.2, pp.~191--193]{pmbok-7}. La \cref{tab:rischio-pmbok-risposte} ne dà
+i nomi originali e una sintesi in italiano.
+
+\begin{table}[!htbp]
+\centering
+\caption{Strategie di risposta a minacce e opportunità nel PMBOK~7 (sintesi in italiano).
+Fonte: \cite[§2.8.5.1--2.8.5.2, pp.~191--193]{pmbok-7}.}
+\label{tab:rischio-pmbok-risposte}
+\small
+\begin{tabularx}{\textwidth}{L{2.0cm}YL{2.0cm}Y}
+\toprule
+\theadrow\thd{Minaccia} & \thd{Che cosa si fa} & \thd{Opportunità} & \thd{Che cosa si fa}\\
+\midrule
+\foreignlanguage{english}{Avoid} & Si elimina la minaccia o si protegge il progetto dal suo
+  impatto. & \foreignlanguage{english}{Exploit} & Si agisce perché l'opportunità si
+  realizzi.\\
+\foreignlanguage{english}{Escalate} & La minaccia è fuori dall'ambito del progetto o la
+  risposta supera l'autorità del project manager. & \foreignlanguage{english}{Escalate} &
+  Come per le minacce.\\
+\foreignlanguage{english}{Transfer} & La titolarità passa a una terza parte, che ne
+  sopporta l'impatto. & \foreignlanguage{english}{Share} & La titolarità va a una terza
+  parte più capace di coglierne il beneficio.\\
+\foreignlanguage{english}{Mitigate} & Si riducono probabilità o impatto. &
+  \foreignlanguage{english}{Enhance} & Si aumentano probabilità o impatto.\\
+\foreignlanguage{english}{Accept} & Nessuna azione proattiva; si può preparare un piano di
+  contingenza. & \foreignlanguage{english}{Accept} & Nessuna azione proattiva.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tre indicazioni completano il quadro:
+\begin{itemize}
+  \item le risposte vanno scelte tenendo presenti alcune caratteristiche: adeguate e
+        tempestive rispetto all'importanza del rischio, convenienti, realistiche, concordate
+        con le parti interessate e affidate a un responsabile \cite[§3.10, p.~76]{pmbok-7};
+  \item dopo averle definite si controlla se hanno introdotto rischi secondari e quale
+        rischio residuo resta; la pianificazione si ripete finché il rischio residuo è
+        compatibile con la propensione dell'organizzazione \cite[§2.8.5.2, p.~193]{pmbok-7};
+  \item agire presto conviene: \enquote{\foreignlanguage{english}{Early mitigation action is
+        often more effective than trying to repair the damage after the threat has
+        occurred}} \cite[§2.8.5.1, p.~191]{pmbok-7}.
+\end{itemize}
+
+La guida distingue anche la riserva di contingenza \eng{contingency reserve}, per i rischi
+identificati, dalla riserva di gestione \eng{management reserve}, per gli eventi ignoti
+\cite[§2.8.5.3, p.~194]{pmbok-7}. Le riserve di tempo e i buffer sono trattati nel
+\cref{cap:pianificazione-buffer}. Infine, fra le occasioni per far emergere minacce e
+opportunità la guida cita le dimostrazioni frequenti di incrementi, progetti intermedi o
+prove di concetto \eng{proof of concepts} \cite[§2.8.5.4, p.~194]{pmbok-7}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Tre definizioni di rischio: corrispondenza indicativa. Ogni colonna ha la propria
+fonte; il confronto è un'analisi degli autori.}
+\label{tab:rischio-definizioni}
+\small
+\begin{tabularx}{\textwidth}{L{2.6cm}YYY}
+\toprule
+\theadrow & \thd{NASA SEH} & \thd{PMBOK 7} & \thd{Boehm 2000}\\
+\midrule
+Oggetto & Carenze di prestazione rispetto a requisiti espliciti &
+  Evento o condizione incerta & Situazioni o eventi possibili\\
+Effetto & Solo carenze & Positivo o negativo & Mancato raggiungimento degli
+  obiettivi\\
+Riferimento & Requisiti di prestazione stabiliti & Obiettivi del progetto &
+  Obiettivi del progetto\\
+Fonte & \cite[§6.4, p.~138]{nasa-seh-2016} & \cite[§2.8.5, p.~190]{pmbok-7} &
+  \cite[§1.2, p.~3]{boehm-2000-spiral}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Il modello a spirale di Boehm}
+\label{sec:rischio-spirale}\index{Modello a spirale}
+
+La cartella delle fonti contiene due testi di Barry Boehm sulla spirale: l'articolo del 1986
+su \emph{ACM SIGSOFT Software Engineering Notes} \cite{boehm-1986-spiral} e il rapporto del
+Software Engineering Institute del 2000 \cite{boehm-2000-spiral}. Manca l'articolo del 1988, che il libro sull'ICSM indica come la pubblicazione formale
+del modello \cite[p.~xxi]{boehm-2014-icsm}; la bibliografia del rapporto del 2000 lo colloca
+sulla rivista \emph{Computer} del maggio 1988 \cite[Riferimenti, p.~31]{boehm-2000-spiral}. Qui si parte dal testo del 1986 e non gli si
+attribuisce nulla che stia solo nella versione del 1988 (\cref{app:C}).
+
+\begin{attenzione}[una scansione letta a vista]
+  L'articolo del 1986 è una scansione senza testo estraibile. Ogni citazione di questo
+  paragrafo è stata letta sull'immagine della pagina e registrata nel registro di verifica
+  del gruppo. Le pagine sono quelle della rivista (pp.~14--24).
+\end{attenzione}
+
+\subsection{La versione del 1986}
+\label{sec:rischio-spirale-1986}
+
+Boehm firma l'articolo come membro del TRW Defense Systems Group
+\cite[p.~14]{boehm-1986-spiral}. Il modello, scrive, si è evoluto alla TRW per diversi anni
+\enquote{\foreignlanguage{english}{based on experience with various refinements of the
+waterfall model as applied to large government projects}}, e include la maggior parte dei
+modelli precedenti come casi particolari \cite[§2, p.~15]{boehm-1986-spiral}.
+
+\begin{concettochiave}{Il tratto distintivo della spirale (1986)}
+  \testooriginale{Its major distinguishing feature is that it creates a risk-driven approach
+  to the software process, rather than a strictly specification-driven or prototype-driven
+  process.}
+  \traduzione La sua caratteristica distintiva principale è che crea un approccio al
+  processo software guidato dal rischio, anziché un processo guidato in modo rigido dalle
+  specifiche o dai prototipi.\par
+  Fonte: \cite[§1.1, p.~14]{boehm-1986-spiral}.
+\end{concettochiave}
+
+\paragraph{Il diagramma.}
+Nella figura~1 dell'articolo la dimensione radiale rappresenta il costo cumulato sostenuto
+fino a quel momento; quella angolare l'avanzamento all'interno di ciascun ciclo
+\cite[§2, p.~15]{boehm-1986-spiral}. Il piano è diviso in quattro quadranti, che nella
+figura si leggono così \cite[Fig.~1, p.~16]{boehm-1986-spiral}:
+\begin{enumerate}
+  \item \enquote{\foreignlanguage{english}{determine objectives, alternatives,
+        constraints}};
+  \item \enquote{\foreignlanguage{english}{evaluate alternatives; identify, resolve
+        risks}}, con un'analisi del rischio a ogni giro;
+  \item \enquote{\foreignlanguage{english}{develop, verify next-level product}};
+  \item \enquote{\foreignlanguage{english}{plan next phases}}.
+\end{enumerate}
+L'asse orizzontale porta l'etichetta \enquote{\foreignlanguage{english}{commitment
+partition}} \cite[Fig.~1, p.~16]{boehm-1986-spiral}.
+
+\paragraph{Un ciclo tipico.}
+Ogni ciclo comincia identificando gli obiettivi della parte di prodotto in elaborazione, i
+modi alternativi di realizzarla e i vincoli \cite[§2.1, pp.~15--16]{boehm-1986-spiral}. Poi
+si valutano le alternative rispetto a obiettivi e vincoli. Spesso emergono aree di
+incertezza che sono fonti significative di rischio; in quel caso il passo successivo è una
+strategia economicamente conveniente per risolverle, che
+\enquote{\foreignlanguage{english}{may involve prototyping, simulation, administering user
+questionnaires, analytic modeling}} o loro combinazioni \cite[§2.1, p.~16]{boehm-1986-spiral}.
+Il punto centrale è la regola che sceglie il passo seguente:
+\enquote{\foreignlanguage{english}{Once the risks are evaluated, the next step is determined
+by the relative risks remaining.}} \cite[§2.1, p.~16]{boehm-1986-spiral}. Se dominano i
+rischi di prestazione o di interfaccia utente, il passo successivo è evolutivo, con un
+prototipo più dettagliato; se quei rischi sono già risolti e dominano altri rischi, si segue
+l'approccio a cascata, modificato per includere lo sviluppo incrementale
+\cite[§2.1, p.~16]{boehm-1986-spiral}. Allo stesso modo, sempre secondo Boehm, le
+considerazioni di gestione del rischio decidono quanto tempo e sforzo dedicare a
+pianificazione, gestione della configurazione, assicurazione qualità, verifica formale e
+prove \cite[§2.1, p.~16]{boehm-1986-spiral}.
+
+Ogni ciclo si chiude con una revisione delle persone e delle organizzazioni principali
+coinvolte nel prodotto. Il suo obiettivo principale è
+\enquote{\foreignlanguage{english}{to ensure that all concerned parties are mutually committed
+to the approach to be taken for the next phase}} \cite[§2.1, p.~16]{boehm-1986-spiral}. La
+revisione può andare dal \foreignlanguage{english}{walkthrough} individuale del progetto di
+un singolo componente fino a una grande revisione dei requisiti con sviluppatore, cliente,
+utente e manutentore.
+
+\paragraph{Come comincia e come finisce una spirale.}
+Per Boehm ogni sviluppo nasce da un'ipotesi: che una certa missione operativa possa essere
+migliorata da uno sforzo software. Il processo a spirale è una verifica di questa ipotesi:
+\enquote{\foreignlanguage{english}{at any time, if the hypothesis fails the test, the spiral
+is terminated}} \cite[§2.2, p.~17]{boehm-1986-spiral}. Altrimenti termina con
+l'installazione del software e con l'osservazione del suo effetto sulla missione. È il
+\enquote{\foreignlanguage{english}{Mission Opportunity Model}} della figura~2. In nota
+Boehm aggiunge che i progetti molto grandi o complessi fanno spesso precedere il giro del
+concetto operativo da uno o più giri più piccoli, per stabilire la fattibilità e ridurre
+la gamma delle soluzioni alternative \enquote{\foreignlanguage{english}{quickly and
+inexpensively}} \cite[§2.2, nota~2, p.~17]{boehm-1986-spiral}.
+
+\begin{esempio}[i primi giri del TRW Software Productivity System]
+  L'esempio dell'articolo è lo sviluppo di un ambiente software interno alla TRW, il
+  \foreignlanguage{english}{Software Productivity System} (SPS)
+  \cite[§3, pp.~17--21]{boehm-1986-spiral}.
+  \begin{itemize}
+    \item \textbf{Giro 0, studio di fattibilità.} Cinque partecipanti a tempo parziale per
+          circa 2--3 mesi; obiettivi e vincoli espressi in termini qualitativi. La
+          risoluzione dei rischi fu fatta soprattutto con indagini e analisi. Il risultato:
+          \enquote{\foreignlanguage{english}{Round 0 was able to answer basic feasibility
+          questions and eliminate significant classes of candidate solutions}}
+          \cite[§3.1, p.~18]{boehm-1986-spiral}.
+    \item \textbf{Giro 1, concetto operativo.} Un impegno di circa 12 mesi-uomo contro i 2
+          del giro~0, con obiettivi, vincoli, alternative e rischi più specifici. Alcune
+          scelte furono rinviate di proposito al giro successivo, come il sistema operativo
+          e gli strumenti \cite[§3.1--3.2, pp.~18--19]{boehm-1986-spiral}.
+    \item \textbf{Giro 2, requisiti di alto livello.} Diversi requisiti dipendevano da una
+          decisione non ancora presa; per risolverla fu avviata una
+          \enquote{\foreignlanguage{english}{special mini-spiral}}
+          \cite[§3.3, p.~20]{boehm-1986-spiral}.
+  \end{itemize}
+  Le tabelle~1--3 dell'articolo descrivono ogni giro con le stesse righe: obiettivi, vincoli,
+  alternative, rischi, risoluzione del rischio, risultati della risoluzione, piano per la
+  fase successiva, impegno \cite[Tab.~1--3, pp.~18--20]{boehm-1986-spiral}.
+\end{esempio}
+
+\paragraph{Dettaglio proporzionato al rischio.}
+Nei giri successivi la specifica di progetto preliminare di uno strumento, il
+\foreignlanguage{english}{Requirements Traceability Tool}, non aveva un livello di
+elaborazione uniforme: \enquote{\foreignlanguage{english}{Instead, the level of detail of the
+RTT specification was risk-driven}} \cite[§3.4, p.~20]{boehm-1986-spiral}. Dove un errore di
+progetto comportava un rischio alto, il progetto fu portato fino al dettaglio, di solito con
+prototipi rapidi; dove il rischio era moderato, ci si fermò al progetto preliminare; dove
+era basso, si elaborò pochissimo \cite[§3.4, pp.~20--21]{boehm-1986-spiral}. È l'idea che il
+rapporto del 2000 trasformerà nell'invariante~4 (\cref{sec:rischio-spirale-2000}). Boehm ne
+ricava anche che la spirale incorpora i prototipi come opzione di riduzione del rischio in
+qualunque fase dello sviluppo e ammette ritorni a fasi precedenti
+\cite[§3.4, p.~21]{boehm-1986-spiral}.
+
+\paragraph{Quando la spirale diventa una cascata.}
+Secondo Boehm la spirale diventa equivalente agli altri modelli quando il profilo di rischio
+lo richiede. Per esempio, se un progetto ha rischi bassi su interfaccia utente e prestazioni
+ma rischi alti di perdere la prevedibilità e il controllo di costi e tempi, le
+considerazioni di rischio portano la spirale a coincidere con la cascata
+\cite[§4.1, p.~21]{boehm-1986-spiral}. Fra i vantaggi elencati c'è l'obiettivo di
+\enquote{\foreignlanguage{english}{start small, keep the spiral as tight as possible}}
+\cite[§4.1, p.~21]{boehm-1986-spiral} e la risposta alla domanda \enquote{quanto basta?}:
+\enquote{\foreignlanguage{english}{the appropriate level of effort is determined by the level
+of risk incurred by not doing enough}} \cite[§4.1, p.~22]{boehm-1986-spiral}.
+
+\paragraph{Hardware e software.}
+L'articolo del 1986 parla esplicitamente dell'hardware. Uno dei vantaggi dichiarati è che la
+spirale \enquote{\foreignlanguage{english}{provides a viable framework for integrated
+hardware-software system development}}, perché \enquote{\foreignlanguage{english}{The focus
+on risk-management and on eliminating unattractive alternatives early and inexpensively is
+equally applicable to hardware and software}} \cite[§4.1, p.~22]{boehm-1986-spiral}. Boehm
+però non impone le procedure di uno all'altro. Per un profilo di rischio hardware la
+\foreignlanguage{english}{Critical Design Review} (CDR, nell'uso di Boehm) è davvero critica:
+\enquote{\foreignlanguage{english}{it is the final review before the project begins to commit
+the bulk of its resources into producing hardware}}. Per il software, invece, la revisione
+critica è la \foreignlanguage{english}{Preliminary Design Review} (PDR), e il riesame del progetto di dettaglio si fa meglio con ispezioni
+individuali \cite[§4.1, Fig.~3, p.~22]{boehm-1986-spiral}. Sono affermazioni dell'autore:
+l'esempio dell'articolo resta un sistema software.
+
+\paragraph{Le sfide dichiarate.}
+Boehm elenca tre sfide \cite[§4.2, pp.~22--23]{boehm-1986-spiral}. La prima: il modello
+funziona bene sugli sviluppi interni come l'SPS, ma va adattato al mondo dei contratti di
+acquisizione del software. La seconda:
+\enquote{\foreignlanguage{english}{The spiral model places a great deal of reliance on the
+ability of software developers to identify and manage sources of project risk.}}
+\cite[§4.2, p.~23]{boehm-1986-spiral}. Una squadra inesperta può dettagliare molto le parti
+ben note e a basso rischio e poco quelle poco note e ad alto rischio; senza una revisione
+esperta, un progetto così \enquote{\foreignlanguage{english}{will proceed to give an
+illusion of progress during a period in which it is actually heading for disaster}}
+\cite[§4.2, p.~23]{boehm-1986-spiral}. La terza: i passi del processo vanno elaborati
+meglio, perché tutti i partecipanti lavorino in un contesto coerente.
+
+\subsection{Il piano di gestione del rischio}
+\label{sec:rischio-spirale-rmp}
+
+Anche un'organizzazione che non adotta la spirale intera può usarne una tecnica: il
+\enquote{\foreignlanguage{english}{Risk Management Plan}} \cite[§4.3, p.~23]{boehm-1986-spiral}.
+La tabella~4 dell'articolo lo riassume in cinque passi \cite[Tab.~4, p.~24]{boehm-1986-spiral}:
+\begin{enumerate}
+  \item identificare i dieci elementi di rischio principali del progetto (il numero dieci,
+        precisa Boehm, non è un requisito assoluto, \cite[§4.3, p.~23]{boehm-1986-spiral});
+  \item presentare un piano per risolvere ciascuno;
+  \item aggiornare ogni mese l'elenco, i piani e i risultati;
+  \item mettere in evidenza lo stato dei rischi nelle revisioni mensili del progetto;
+  \item avviare le azioni correttive appropriate.
+\end{enumerate}
+Secondo Boehm il piano è stato usato con successo alla TRW e in altre organizzazioni, e uno
+studio estivo dell'aeronautica statunitense sull'acquisizione del software (AFSAB, 1983)
+ne ha raccomandato l'adozione come pratica standard dell'Air Force
+\cite[§4.3, p.~23]{boehm-1986-spiral}. È quanto riporta l'articolo; lo studio non è nella
+cartella. Nelle conclusioni Boehm scrive che implementazioni parziali come questa sono
+compatibili con la maggior parte dei modelli di processo correnti
+\cite[§5, p.~24]{boehm-1986-spiral}.
+
+\subsection{La rilettura del 2000}
+\label{sec:rischio-spirale-2000}
+
+Nel luglio 2000 il Software Engineering Institute ha pubblicato un rapporto di Barry Boehm
+sul modello a spirale, curato da Wilfred J.~Hansen dopo un workshop tenuto dal 9 all'11 febbraio 2000
+\cite[frontespizio; p.~1]{boehm-2000-spiral}. Il rapporto
+riprende il diagramma originale del 1988 e lo precisa con sei \emph{invarianti}
+\cite[§1.2, p.~3; §2, p.~5]{boehm-2000-spiral}.
+
+\begin{definizione}{Modello di sviluppo a spirale (ingl.\ \emph{Spiral development model})}{Boehm, CMU/SEI-2000-SR-008~\cite[§1.2, p.~3]{boehm-2000-spiral}}
+\label{def:rischio-spirale}
+\testooriginale{The spiral development model is a risk-driven process model generator. It
+is used to guide multi-stakeholder concurrent engineering of software-intensive systems.
+It has two main distinguishing features. One is a cyclic approach for incrementally growing
+a system's degree of definition and implementation while decreasing its degree of risk.
+The other is a set of anchor point milestones for ensuring stakeholder commitment to
+feasible and mutually satisfactory system solutions.}
+\traduzione Il modello di sviluppo a spirale è un generatore di modelli di processo guidato
+dal rischio. Si usa per guidare l'ingegneria concorrente, con più parti interessate, di
+sistemi a forte contenuto software. Ha due caratteristiche distintive. La prima è un
+approccio ciclico che fa crescere per incrementi il grado di definizione e di realizzazione
+di un sistema, mentre ne riduce il grado di rischio. La seconda è un insieme di traguardi
+di ancoraggio \eng{anchor point milestones} che assicurano l'impegno delle parti
+interessate verso soluzioni fattibili e soddisfacenti per tutte.
+\end{definizione}
+
+\begin{perchinizia}[un generatore di processi, non un processo]
+  La spirale non prescrive una sequenza fissa di attività. Secondo Boehm, a seconda del
+  profilo di rischio un progetto può finire per scegliere uno sviluppo incrementale, a
+  cascata \eng{waterfall}, a prototipi evolutivi o altre combinazioni degli elementi del
+  diagramma \cite[§1.2, p.~3]{boehm-2000-spiral}. Un modello di processo risponde a due
+  domande: \enquote{\foreignlanguage{english}{What should be done next?}} e
+  \enquote{\foreignlanguage{english}{For how long should it continue?}}. Nella spirale le
+  risposte dipendono dal rischio e possono cambiare da un ciclo all'altro
+  \cite[pp.~3--4]{boehm-2000-spiral}.
+\end{perchinizia}
+
+Boehm dà anche una definizione di rischio, più generale di quella NASA.
+
+\begin{definizione}{Rischi (ingl.\ \emph{Risks})}{Boehm, CMU/SEI-2000-SR-008~\cite[§1.2, p.~3]{boehm-2000-spiral}}
+\label{def:rischio-boehm}
+\testooriginale{Risks are situations or possible events that can cause a project to fail to
+meet its goals.}
+\traduzione I rischi sono situazioni o eventi possibili che possono far mancare a un
+progetto i suoi obiettivi.
+\end{definizione}
+
+\noindent Un piano di gestione del rischio elenca i rischi, li
+ordina per impatto e probabilità e indica per ciascuno una strategia di mitigazione. Il suo
+esempio riguarda proprio la tecnologia: \enquote{\foreignlanguage{english}{the risk that
+technology is unready may be mitigated by an appropriate prototype implementation in an
+early spiral cycle}} \cite[§1.2, p.~3]{boehm-2000-spiral}.
+
+\subsection{Quattro idee sbagliate sulla spirale (2000)}
+
+Il rapporto elenca le idee sbagliate più diffuse, nate dalle semplificazioni del diagramma
+originale \cite[§1.2, p.~3]{boehm-2000-spiral}. Non è vero che:
+\begin{itemize}
+  \item la spirale sia solo una sequenza di incrementi a cascata;
+  \item tutto il progetto segua un'unica sequenza a spirale;
+  \item ogni elemento del diagramma vada visitato nell'ordine indicato;
+  \item non si possa tornare indietro a rivedere decisioni già prese.
+\end{itemize}
+
+\subsection{Le sei invarianti (2000)}
+
+Secondo Boehm, chi segue con successo la disciplina della spirale ritrova in ogni ciclo
+sei caratteristiche, le \emph{invarianti} \cite[§2, p.~5]{boehm-2000-spiral}. Ogni
+invariante esclude alcuni processi che sembrano spirali ma non lo sono: Boehm li chiama
+\enquote{\foreignlanguage{english}{hazardous spiral look-alikes}}, imitazioni pericolose
+della spirale. La \cref{tab:rischio-invarianti} li riassume.
+
+\begin{table}[!htbp]
+\centering
+\caption{Le sei invarianti del modello a spirale e i processi che escludono. Fonte:
+\cite[§2.1--2.6, pp.~5--18]{boehm-2000-spiral}.}
+\label{tab:rischio-invarianti}
+\small
+\begin{tabularx}{\textwidth}{L{0.5cm}YYL{1.5cm}}
+\toprule
+\theadrow\thd{N.} & \thd{Invariante} & \thd{Processo escluso (imitazione pericolosa)} & \thd{Pagina}\\
+\midrule
+1 & Determinazione concorrente, non sequenziale, degli artefatti chiave (concetto
+  operativo, requisiti, piani, progetto, codice) & Sequenze di sviluppi a cascata con alto
+  rischio di violare le ipotesi della cascata & pp.~6--8\\
+2 & In ogni ciclo: obiettivi e vincoli delle parti interessate, alternative di prodotto e
+  di processo, identificazione e risoluzione dei rischi, revisione, impegno a procedere &
+  Fasi sequenziali da cui sono escluse parti interessate chiave & pp.~9--11\\
+3 & Il livello di sforzo di ogni attività è deciso dal rischio & Sviluppo evolutivo o
+  incrementale insensibile al rischio; piani impeccabili senza impegno a gestire i rischi
+  identificati & pp.~11--12\\
+4 & Il grado di dettaglio di ogni artefatto è deciso dal rischio & Specifica dei requisiti
+  completa, coerente e tracciabile per sistemi con molte interfacce utente, \gls{cots} o
+  decisioni rinviate & pp.~13--14\\
+5 & Gestione degli impegni con tre traguardi di ancoraggio: LCO, LCA, IOC & Sviluppo
+  evolutivo o incrementale senza architettura del ciclo di vita & pp.~14--16\\
+6 & Enfasi su sistema e ciclo di vita, non solo su software e sviluppo iniziale & Metodi
+  orientati agli oggetti puramente logici, insensibili a rischi operativi, di prestazione e
+  di costo & pp.~16--18\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Invariante 1: un requisito congelato troppo presto.}
+L'esempio di Boehm è un sistema informativo commissionato a TRW nei primi anni Ottanta
+\cite[§2.1, pp.~7--8]{boehm-2000-spiral}. Il contratto, basato su indagini fra gli utenti
+e su un'analisi di prestazione semplificata, fissava un tempo di risposta inferiore a un
+secondo. Dopo \enquote{\foreignlanguage{english}{Two thousand pages of requirements}}, gli
+architetti scoprirono che solo un'architettura molto personalizzata, con più di 25
+super-minicomputer dedicati alla cache, poteva garantirlo; il costo stimato salì a quasi
+100 milioni di dollari. Un prototipo dell'interfaccia mostrò che un tempo di risposta di
+quattro secondi soddisfaceva gli utenti il 90\,\% delle volte. Con quel valore bastava
+un'architettura diversa, e il costo di sviluppo scendeva a 30 milioni di dollari.
+La conclusione di Boehm: la specifica prematura del secondo ha inserito
+\enquote{\foreignlanguage{english}{the hidden risk of creating an overly expensive and
+time-consuming system development}} \cite[§2.1, p.~8]{boehm-2000-spiral}.
+
+Boehm elenca poi le sei ipotesi che un progetto deve soddisfare perché il modello a
+cascata funzioni \cite[§2.1, p.~8]{boehm-2000-spiral}:
+\begin{enumerate}
+  \item i requisiti sono conoscibili prima della realizzazione;
+  \item i requisiti non hanno implicazioni irrisolte ad alto rischio (per esempio legate a
+        scelte \gls{cots}, costi, tempi, prestazioni, sicurezza, interfacce utente);
+  \item la natura dei requisiti non cambierà molto durante lo sviluppo o l'evoluzione;
+  \item i requisiti sono compatibili con le aspettative di tutte le parti interessate
+        chiave;
+  \item l'architettura giusta per realizzare i requisiti è ben compresa;
+  \item \enquote{\foreignlanguage{english}{There is enough calendar time to proceed
+        sequentially.}}
+\end{enumerate}
+Se tutte sono vere, non specificare i requisiti è un rischio, e la cascata diventa un caso
+particolare della spirale guidato dal rischio. Se anche una sola è falsa, specificare
+tutti i requisiti prima di aver risolto i rischi porta il progetto a impegnarsi su ipotesi
+e requisiti incompatibili \cite[§2.1, p.~8]{boehm-2000-spiral}.
+
+\paragraph{Invariante 2: ogni ciclo esamina alternative e rischi.}
+Le tecniche di risoluzione del rischio sono una variante libera: Boehm cita
+\enquote{\foreignlanguage{english}{prototyping, simulation, modeling, benchmarking,
+reference checking}} \cite[§2.2, p.~9]{boehm-2000-spiral}. Anche lo sforzo dedicato a
+ciascuna attività non è fissato: \enquote{\foreignlanguage{english}{Levels must be balanced
+between the risks of learning too little and the risks of wasting time and effort gathering
+marginally useful information}} \cite[§2.2, p.~10]{boehm-2000-spiral}.
+
+\paragraph{Invariante 3: quanto basta lo decide il rischio.}
+Se si traccia l'esposizione al rischio di un progetto in funzione del tempo speso in
+prototipi, c'è un punto di minimo. Molto di più è eccesso \eng{overkill}, che ritarda
+l'ingresso sul mercato; molto di meno è difetto \eng{underkill}, che porta a uno sviluppo
+prematuro con ritardi dovuti a imprevisti \cite[§2.3, p.~11]{boehm-2000-spiral}.
+L'esempio delle prove prima della consegna usa l'esposizione al rischio
+\enquote{\foreignlanguage{english}{RE = Probability (Loss) $\cdot$ Size (Loss)}}: più prove
+riducono l'esposizione dovuta ai difetti ma aumentano quella dovuta al ritardo; la somma ha
+un minimo a un livello intermedio di prove \cite[§2.3, p.~12]{boehm-2000-spiral}. Il punto
+di minimo dipende dall'organizzazione: secondo Boehm è molto più vicino per un'azienda
+\enquote{dot.com} che per un prodotto critico per la sicurezza come una centrale nucleare.
+
+\paragraph{Invariante 4: quanto dettaglio lo decide il rischio.}
+È la regola più citata del rapporto \cite[§2.4, p.~13]{boehm-2000-spiral}:
+
+\begin{concettochiave}{Specificare in base al rischio}
+  \begin{itemize}
+    \item \enquote{\foreignlanguage{english}{If it's risky to not specify precisely, DO
+          specify}} (esempi di Boehm: interfaccia hardware--software, interfaccia fra
+          contraente principale e subfornitore);
+    \item \enquote{\foreignlanguage{english}{If it's risky to specify precisely, DO NOT
+          specify}} (esempi di Boehm: disposizione dell'interfaccia grafica, comportamento
+          dei prodotti \gls{cots}).
+  \end{itemize}
+  Fonte: \cite[§2.4, p.~13]{boehm-2000-spiral}. La regola vale in entrambe le direzioni:
+  il dettaglio non è un bene in sé, e nemmeno la sua assenza.
+\end{concettochiave}
+
+Boehm motiva il secondo caso con un dato di contesto: il rischio di non specificare la
+disposizione delle schermate è basso \enquote{\foreignlanguage{english}{given the general
+availability of flexible GUI-builder tools}} \cite[§2.4, p.~13]{boehm-2000-spiral}.
+Riconosce però che alcuni profili di rischio rendono indispensabile una specifica precisa,
+come i disallineamenti di interfaccia critici per la sicurezza fra componenti hardware e
+software.
+
+\paragraph{Invariante 5: i traguardi di ancoraggio.}
+Il modello originale non aveva traguardi intermedi che servissero da punti di impegno e di
+controllo. Il rapporto ne introduce tre \cite[§2.5, p.~14]{boehm-2000-spiral}:
+\begin{description}
+  \item[Life Cycle Objectives (LCO):] l'impegno delle parti interessate a sostenere la fase
+        di architettura;
+  \item[Life Cycle Architecture (LCA):] l'impegno a sostenere l'intero ciclo di vita;
+  \item[Initial Operational Capability (IOC):] l'impegno a sostenere l'esercizio.
+\end{description}
+Alle revisioni LCO e LCA le parti interessate esaminano sei elaborati: descrizione del
+concetto operativo, risultati dei prototipi, requisiti, architettura, piano del ciclo di
+vita e \emph{giustificazione della fattibilità} \eng{feasibility rationale}
+\cite[§2.5, p.~15]{boehm-2000-spiral}. La giustificazione risponde a una domanda
+passa/non passa:
+\enquote{\foreignlanguage{english}{If I build this product using the specified architecture
+and processes, will it support the operational concept, realize the prototyping results,
+satisfy the requirements, and finish within the budgets and schedules in the plan?}}
+Se la risposta è no, il pacchetto va rifatto.
+
+La differenza fra i due traguardi sta nel rischio residuo. La LCO deve mostrare che almeno
+una scelta di architettura è sostenibile dal punto di vista economico. Alla LCA ci si
+impegna su una definizione unica: \enquote{\foreignlanguage{english}{The project must have
+either eliminated all significant risks or put in place an acceptable risk-management
+plan}} \cite[§2.5, p.~15]{boehm-2000-spiral}. Per i sistemi grandi, superare la LCA è il
+momento in cui crescono in modo significativo personale e risorse impegnate; secondo
+Boehm, entrare in questa fase con rischi importanti non affrontati ha portato al disastro
+molti grandi progetti \cite[§3.1, p.~21]{boehm-2000-spiral}.
+
+\begin{esempio}[il poker a carte scoperte]
+  Boehm paragona il finanziamento di uno sviluppo a spirale allo \emph{stud poker}
+  \cite[§2.5, pp.~15--16]{boehm-2000-spiral}. Si mettono poche fiches e si ricevono due
+  carte. Se non promettono bene, si lascia con una perdita piccola. A ogni giro si decide
+  se puntare ancora \enquote{\foreignlanguage{english}{to buy more information about your
+  prospects for a win}} oppure ritirarsi. Le regole che Boehm ne ricava: valutare le
+  alternative (lasciare o puntare), usare informazioni incomplete, anticipare se il giro
+  successivo chiarirà l'esito, impegnarsi per incrementi e non tutto in una volta.
+\end{esempio}
+
+\paragraph{Invariante 6: il sistema, non solo il software.}
+Lo sviluppo a spirale di sistemi a forte contenuto software deve guardare al sistema e al
+ciclo di vita, non solo alla costruzione del software. L'uso del rischio per guidare le
+soluzioni \enquote{\foreignlanguage{english}{makes it possible to tailor each spiral cycle
+to whatever mix of software and hardware, choice of capabilities, or degree of
+productization is appropriate}} \cite[§2.6, p.~16]{boehm-2000-spiral}. Una delle varianti
+dell'invariante è proprio \enquote{\foreignlanguage{english}{Relative amount of hardware and
+software determined in each cycle}} \cite[§2.6, p.~17]{boehm-2000-spiral}.
+
+\begin{attenzione}[la spirale nasce per il software]
+  Boehm scrive di \enquote{\foreignlanguage{english}{software-intensive systems}}
+  \cite[§1.2, p.~3]{boehm-2000-spiral}, e i suoi esempi sono sistemi informativi,
+  biblioteche digitali, prodotti commerciali. Il rapporto nomina l'hardware (invarianti 1,
+  4 e 6) ma non contiene un caso di sviluppo hardware. Anche l'articolo del 1986 afferma
+  che la spirale vale per hardware e software, ma il suo esempio è un ambiente software
+  (\cref{sec:rischio-spirale-1986}). Che cosa si trasferisce a un progetto hardware è
+  discusso nella \cref{sec:rischio-trasferibilita} come analisi degli autori.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{L'Incremental Commitment Spiral Model}
+\label{sec:rischio-icsm}\index{ICSM}
+
+L'\gls{icsm} è descritto nel libro di Boehm, Lane, Koolmanojwong e Turner del 2014. Nella
+cartella c'è un \textbf{estratto} di 62 pagine non contigue: fra l'altro il risguardo con
+i principi, l'indice generale, la prefazione, il prologo, il capitolo~3 e l'indice analitico
+\cite{boehm-2014-icsm}. Dove l'estratto
+copre un argomento, la fonte è il libro. Per il resto si usa un'intervista a Boehm e Turner
+pubblicata da InfoQ il 27 agosto 2014 \cite{infoq-2014-icsm}, che è una \textbf{fonte
+secondaria}: riporta affermazioni degli autori, non il testo del libro. Ogni passaggio
+indica quale delle due fonti usa.
+
+Secondo la prefazione, l'ICSM è più generale e più specifico della spirale originale: copre
+una parte maggiore del ciclo di vita e si rivolge
+\enquote{\foreignlanguage{english}{not only software projects but also cyber–physical–human
+systems and enterprises}} \cite[Prefazione, p.~xvi]{boehm-2014-icsm}. Nell'intervista
+Boehm aggiunge: \enquote{\foreignlanguage{english}{It is not a single one-size-fits-all
+process model, but a process model generator}}
+\cite[risposta alla prima domanda]{infoq-2014-icsm}.
+
+\subsection{I quattro principi}
+
+Il risguardo del libro, intitolato \enquote{\foreignlanguage{english}{Principles Trump
+Diagrams}}, elenca i quattro principi \cite[risguardo]{boehm-2014-icsm}. Ogni principio ha
+un capitolo, dall'1 al 4 \cite[Indice generale]{boehm-2014-icsm}, ma l'estratto contiene
+solo il capitolo~3. Per uniformità, nella
+\cref{tab:rischio-icsm-principi} sono riportate come le ha date Boehm nell'intervista
+(fonte secondaria).
+
+\begin{table}[!htbp]
+\centering
+\caption{I quattro principi dell'ICSM. Colonna dei principi: risguardo del libro
+\cite[risguardo]{boehm-2014-icsm}. Colonna delle motivazioni: intervista InfoQ, fonte
+secondaria \cite[risposta sui «four key principles»]{infoq-2014-icsm}.}
+\label{tab:rischio-icsm-principi}
+\small
+\begin{tabularx}{\textwidth}{L{3.6cm}Y}
+\toprule
+\theadrow\thd{Principio (libro)} & \thd{Motivazione data da Boehm (InfoQ, traduzione)}\\
+\midrule
+\foreignlanguage{english}{Stakeholder value-based guidance} & Trascurare le parti
+  interessate decisive per il successo porta in genere a un progetto o a un'impresa senza
+  successo.\\
+\foreignlanguage{english}{Incremental commitment and accountability} & In un'epoca di
+  cambiamenti sempre più rapidi, i progetti in un solo passo e con requisiti fissi portano
+  in genere a sistemi obsoleti.\\
+\foreignlanguage{english}{Concurrent multi-discipline engineering} & Gli approcci
+  sequenziali \enquote{prima i requisiti} o \enquote{prima l'hardware} richiedono troppo
+  tempo e spesso vincolano troppo le soluzioni per sistemi cyber-fisico-umani.\\
+\foreignlanguage{english}{Evidence and risk-based decisions} & Le carenze di evidenza
+  sulla superiorità o sulla fattibilità di un sistema proposto sono incertezze e rischi di
+  insuccesso.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nell'indice generale del libro il quarto principio dà il titolo al capitolo~4,
+\enquote{\foreignlanguage{english}{The Fourth Principle: Evidence- and Risk-Based
+Decisions}}, che non è nell'estratto \cite[Indice generale, p.~x]{boehm-2014-icsm}.
+
+Lo stesso risguardo enuncia un \enquote{\foreignlanguage{english}{Risk Meta-Principle of
+Balance}}: bilanciare \enquote{\foreignlanguage{english}{the risk of doing too little and
+the risk of doing too much}} porta in genere a una via di mezzo che è circa il meglio che
+si possa fare \cite[risguardo]{boehm-2014-icsm}. È la stessa idea dell'invariante~3 del
+rapporto del 2000 (\cref{sec:rischio-spirale-2000}) e della domanda \enquote{quanto basta?}
+dell'articolo del 1986 (\cref{sec:rischio-spirale-1986}).
+
+\subsection{L'evidenza di fattibilità}
+
+Il quarto principio si traduce in un elaborato: la \emph{descrizione dell'evidenza di
+fattibilità} \eng{Feasibility Evidence Description}. Il risguardo del libro ne riassume il
+contenuto \cite[risguardo]{boehm-2014-icsm}: evidenza fornita dallo sviluppatore e validata
+da esperti indipendenti che, se il sistema è costruito sull'architettura specificata,
+soddisferà i requisiti, sosterrà il concetto operativo, sarà realizzabile nei costi e nei
+tempi del piano, darà un ritorno sull'investimento sostenibile e risultati soddisfacenti per
+le parti interessate decisive, e servirà da base per il loro impegno a procedere. Fra le voci del riquadro c'è anche
+\enquote{\foreignlanguage{english}{Resolve all major risks by treating shortfalls in evidence
+as risks and covering them by risk management plans}} \cite[risguardo]{boehm-2014-icsm}.
+
+\begin{concettochiave}{Le lacune di evidenza sono rischi}
+  Nell'ICSM una revisione di impegno non chiede soltanto un progetto: chiede l'evidenza che
+  il progetto sia fattibile. Dove l'evidenza manca, la mancanza si tratta come un rischio,
+  con un piano di gestione \cite[risguardo]{boehm-2014-icsm}. Nell'intervista Boehm
+  suggerisce di cominciare proprio da qui:
+  \enquote{\foreignlanguage{english}{adding feasibility evidence to the items to be evaluated
+  at decision milestones}} (fonte secondaria,
+  \cite[risposta su come cominciare]{infoq-2014-icsm}). Osservazione degli autori: l'idea
+  richiama la giustificazione di fattibilità che il rapporto del 2000 chiede alle revisioni
+  LCO e LCA (\cref{sec:rischio-spirale-2000}).
+\end{concettochiave}
+
+\subsection{Comprare informazione}
+
+Nel capitolo~3 del libro l'espressione \enquote{comprare informazione} compare in un caso di
+acquisizione governativa di un sistema di controllo di velivoli a pilotaggio remoto (RPV).
+Gli autori lo presentano come scenario: la storia di insuccesso è
+\enquote{\foreignlanguage{english}{a hypothetical sequential approach representative of
+several recent government acquisition programs}} \cite[§3.1, p.~84]{boehm-2014-icsm}.
+
+\begin{esempio}[lo scenario RPV del libro ICSM: ipotetico]
+  Nella versione concorrente dello scenario, i rischi del passaggio da una dimostrazione di
+  principio a un sistema schierabile vengono riconosciuti e trattati
+  \enquote{\foreignlanguage{english}{as a way of buying information to reduce the risks}}:
+  il primo passo è un investimento di 25 milioni di dollari in una fase di
+  \emph{Exploration} \cite[§3.2, pp.~86--87]{boehm-2014-icsm}. Per la revisione di impegno
+  allo sviluppo i due concorrenti rimasti preparano un pacchetto che comprende una
+  \foreignlanguage{english}{Feasibility Evidence Description}
+  \cite[§3.2, pp.~87--88]{boehm-2014-icsm}. Secondo gli autori, comprando
+  informazione presto l'approccio concorrente con prototipi in competizione ha ottenuto
+  \enquote{\foreignlanguage{english}{much less late rework}} rispetto all'impegno totale
+  sequenziale; nello scenario circa 155 milioni di dollari vanno in prototipi non usati, ma
+  la spesa complessiva è di 1 miliardo contro 3 \cite[§3.2, p.~89]{boehm-2014-icsm}.
+  Sono cifre di uno scenario illustrativo, non dati di un programma reale.
+\end{esempio}
+
+Il resto del discorso sul rischio non è nell'estratto: nell'intervista (fonte secondaria)
+Boehm rimanda al capitolo~15 del libro. Boehm parte da un'osservazione:
+\enquote{\foreignlanguage{english}{The longer a risk is not addressed, the more risky
+commitments the project will make}}, con un accumulo di debito tecnico sempre più costoso da
+ripagare \cite[risposta su «risks and opportunities»]{infoq-2014-icsm}. Poi elenca cinque
+modi di trattare il rischio.
+
+\begin{concettochiave}{Comprare informazione \eng{buying information}}
+  Secondo Boehm nell'intervista, i cinque modi principali di trattare il rischio sono
+  \enquote{\foreignlanguage{english}{buying information, risk avoidance, risk transfer, risk
+  reduction, and risk acceptance}}. Il primo decide gli altri: comprare informazione con
+  prototipi, modelli, simulazioni, interviste alle parti interessate, verifiche di
+  referenze o altri metodi \enquote{\foreignlanguage{english}{is the best way to determine
+  which of the other four approaches to take}}. Le tre fasi di definizione del sistema
+  dell'ICSM, \emph{Exploration}, \emph{Valuation} e \emph{Foundations},
+  \enquote{\foreignlanguage{english}{are all about buying information to reduce risk and
+  acting on it}}.\par
+  Fonte secondaria: \cite[risposta su «risks and opportunities»]{infoq-2014-icsm}.
+\end{concettochiave}
+
+L'elenco di Boehm non coincide con le strategie del PMBOK~7
+(\cref{tab:rischio-pmbok-risposte}): il PMBOK non ha una voce \enquote{comprare
+informazione} e ha invece \enquote{\foreignlanguage{english}{escalate}}. Le due liste vanno
+citate ciascuna con la propria fonte. L'espressione compare anche nel rapporto del 2000,
+nell'analogia del poker: si punta ancora \enquote{\foreignlanguage{english}{to buy more
+information}} (\cref{sec:rischio-spirale-2000}). Il termine \enquote{derisking}, usato nel
+titolo di questo handbook, non compare nelle fonti; qui lo usiamo nel senso di questo
+paragrafo (\cref{app:C}).
+
+\subsection{Hardware, software e fattori umani insieme}
+
+Il §3.4 del libro tratta proprio l'hardware. Quando un sistema ha più di uno fra aspetti
+hardware, software e umani, è importante affrontarli in modo concorrente e non
+sequenziale \cite[§3.4, p.~92]{boehm-2014-icsm}. Secondo gli autori un approccio
+\enquote{prima l'hardware} \enquote{\foreignlanguage{english}{will often choose best-of-breed
+hardware components with incompatible software or user interfaces}}
+\cite[§3.4, p.~92]{boehm-2014-icsm}. La tabella~3-2 del libro confronta le differenze fra
+componenti hardware, software e umane \cite[§3.4, Tab.~3-2, p.~93]{boehm-2014-icsm}; qui
+non è riportata.
+
+Come caso di studio con hardware, nell'intervista Boehm cita una pompa medicale per
+infusione endovenosa descritta nel capitolo~1 del libro: aveva
+\enquote{\foreignlanguage{english}{complex combinations of hardware, software, and human
+factors to address, stringent safety requirements, and a very competitive schedule}}, e
+secondo Boehm ha prodotto una linea di prodotti premiata e di successo
+\cite[risposta sui casi di studio]{infoq-2014-icsm}. L'indice del libro rimanda al caso
+(\foreignlanguage{english}{Hospira Symbiq IV Pump}) \cite[Indice, p.~304]{boehm-2014-icsm},
+ma le pagine non sono nell'estratto: il caso non si può verificare.
+
+% -----------------------------------------------------------------------------
+\section{Sviluppo iterativo e sviluppo lineare secondo il GAO}
+\label{sec:rischio-iterativo}
+
+Nella valutazione annuale dei sistemi d'arma del 2026, il \gls{gao} riassume il suo lavoro
+precedente sulle pratiche delle aziende di riferimento \eng{leading companies}
+\cite[pp.~8--9]{gao-26-108457}. Si tratta di \textbf{pratiche osservate}
+dal GAO e di raccomandazioni rivolte al \foreignlanguage{english}{Department of Defense} (DOD), non di
+requisiti.
+
+Il GAO scrive di aver già rilevato che \enquote{\foreignlanguage{english}{leading companies
+use iterative cycles to design, validate, and deliver complex cyber-physical products with
+speed}} \cite[p.~8]{gao-26-108457}. Lo studio di origine (GAO-23-106222, basato su 14
+aziende) è citato in nota ma non è nella cartella \cite[p.~8, nota~21]{gao-26-108457}. I
+sistemi cyber-fisici sono reti, progettate insieme, di hardware e software che combinano
+calcolo, comunicazione, rilevamento e attuazione con sistemi fisici; satelliti, sistemi
+autonomi robotici e aerei sono gli esempi del GAO \cite[p.~8]{gao-26-108457}. A differenza
+di Boehm, quindi, qui l'oggetto è esplicitamente hardware e software insieme.
+
+\begin{table}[!htbp]
+\centering
+\caption{Sviluppo lineare e sviluppo iterativo secondo il GAO (traduzione della Tab.~1).
+Fonte: \cite[Tab.~1, p.~9]{gao-26-108457}.}
+\label{tab:rischio-lineare-iterativo}
+\small
+\begin{tabularx}{\textwidth}{L{2.2cm}YY}
+\toprule
+\theadrow & \thd{Sviluppo lineare} & \thd{Sviluppo iterativo}\\
+\midrule
+Requisiti & Definiti per intero e fissati all'inizio. & Evolvono e si definiscono insieme ai
+  risultati dimostrati.\\
+Sviluppo & Concentrato sulla conformità ai requisiti originali. & Concentrato sugli utenti e
+  sull'effetto di missione.\\
+Prestazione & Misurata rispetto a una linea di base di costo, tempi e prestazioni fissata
+  presto nello sviluppo. & Misurata con più \emph{valutazioni di valore}: si stabilisce se i
+  risultati meritano di continuare a investire.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Secondo il GAO, lo sviluppo iterativo \enquote{\foreignlanguage{english}{allows companies to
+evolve and define requirements based on demonstrated achievement}}, mentre l'approccio
+lineare tradizionale \enquote{\foreignlanguage{english}{develops hardware and software
+separately through sequential milestones}} \cite[pp.~8--9]{gao-26-108457}. I gruppi di
+prodotto ripetono cicli di modellazione, simulazione e validazione e raffinano il progetto
+fino a un \gls{mvp}; l'accezione GAO di MVP è trattata nel \cref{cap:maturita-tecnologica}
+e non coincide con quella di Ultralytics (\cref{cap:misurare-avanzamento}).
+L'appendice~III del rapporto aggiunge che le aziende di riferimento usano un approccio
+iterativo \enquote{\foreignlanguage{english}{to gain early and continuous knowledge about
+complex systems through iterative cycles of design, validation, and production}}
+\cite[App.~III, p.~215]{gao-26-108457}. Le figure~46 e~47 che dettagliano cicli e principi
+sono immagini senza testo estraibile e qui non sono riportate.
+
+Il GAO osserva che il portafoglio dei grandi programmi del DOD (\foreignlanguage{english}{major
+defense acquisition programs}, MDAP) riflette ancora un
+approccio lineare che porta a tempi di ciclo lunghi: il tempo previsto dall'avvio del
+programma alla consegna è salito \enquote{\foreignlanguage{english}{to just over 12
+years}}, e alcuni programmi riportano ritardi dovuti, fra l'altro, a tecnologia immatura,
+carenze del software o risultati di prova insufficienti \cite[p.~17]{gao-26-108457}.
+
+\begin{attenzione}[IOC: stessa sigla, due usi]
+  Boehm usa \emph{Initial Operational Capability} (IOC) come traguardo di ancoraggio:
+  l'impegno delle parti interessate a sostenere l'esercizio
+  \cite[§2.5, p.~14]{boehm-2000-spiral}. Il GAO usa la stessa espressione nel senso
+  dell'acquisizione della difesa: \enquote{\foreignlanguage{english}{IOC usually means that
+  a capability is available in its minimum, usefully deployable form}}
+  \cite[p.~17, nota~40]{gao-26-108457}. Le due accezioni non vanno fuse.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Che cosa si trasferisce a un progetto hardware}
+\label{sec:rischio-trasferibilita}
+
+Due fonti della cartella parlano dell'hardware in modo esplicito. Boehm, nel 1986, afferma
+che l'attenzione al rischio e all'eliminazione precoce delle alternative poco attraenti vale
+allo stesso modo per hardware e software, e distingue la revisione critica dei due
+(\cref{sec:rischio-spirale-1986}). Il libro sull'ICSM chiede di trattare in modo
+concorrente gli aspetti hardware, software e umani (\cref{sec:rischio-icsm}). Nessuna delle
+due, però, nelle parti disponibili nella cartella, documenta con dati un caso di sviluppo
+hardware condotto a spirale: l'esempio del 1986 è un ambiente software, quello
+dell'estratto del libro è uno scenario ipotetico. Il caso della pompa Hospira, con
+hardware, è nel capitolo~1 del libro ma non nell'estratto (\cref{sec:rischio-icsm}). Questo paragrafo
+è quindi un'\textbf{analisi degli autori}. Ogni punto indica la fonte da cui parte, non una
+fonte che lo affermi.
+
+\begin{attenzione}[analisi degli autori, non fonte]
+  \begin{itemize}
+    \item \textbf{Si trasferisce bene} l'idea che il rischio decida quanto sforzo e quanto
+          dettaglio dedicare a ogni attività (\cite[§2.1, p.~16; §3.4, p.~20]{boehm-1986-spiral};
+          invarianti 3 e 4, \cite[§2.3--2.4, pp.~11--13]{boehm-2000-spiral}). Lo stesso
+          Boehm cita l'interfaccia hardware--software come caso in cui la specifica precisa
+          è necessaria.
+    \item \textbf{Si trasferisce} l'idea di comprare informazione prima di impegnarsi
+          (\cref{sec:rischio-icsm}). In un progetto hardware le tecniche che Boehm elenca,
+          prototipi, modelli e simulazioni, corrispondono ai modelli fisici e virtuali della
+          filosofia dei modelli (\cref{cap:filosofia-modelli}) e ai breadboard e alle unità
+          ingegneristiche che la NASA indica per la Fase~A
+          (\cref{sec:modelli-nasa}).
+    \item \textbf{Si trasferisce} il piano di gestione dei rischi principali, aggiornato ogni
+          mese e discusso nelle revisioni (\cref{sec:rischio-spirale-rmp}): Boehm lo
+          presenta come compatibile con la maggior parte dei modelli di processo
+          \cite[§5, p.~24]{boehm-1986-spiral}.
+    \item \textbf{Non si trasferisce così com'è} il costo di un ciclo. Boehm giustifica il
+          \enquote{non specificare} le schermate con la disponibilità di strumenti che le
+          rendono facili da cambiare \cite[§2.4, p.~13]{boehm-2000-spiral}. Per un pezzo
+          meccanico o una scheda elettronica un ciclo comporta approvvigionamenti,
+          lavorazioni e prove: ogni giro di spirale costa di più e dura di più. Il punto di
+          minimo dell'invariante~3 si sposta di conseguenza, come Boehm stesso nota
+          confrontando un'azienda \enquote{dot.com} e una centrale nucleare
+          \cite[§2.3, p.~12]{boehm-2000-spiral}. Anche nel 1986 Boehm colloca la revisione
+          critica dell'hardware prima dell'impegno della maggior parte delle risorse nella
+          produzione \cite[§4.1, p.~22]{boehm-1986-spiral}.
+    \item \textbf{Non si trasferisce} la corrispondenza fra traguardi: nessuna fonte della
+          cartella mette in relazione LCO, LCA e IOC con le revisioni NASA o ECSS. Chi la
+          usa deve dichiararla come propria.
+    \item \textbf{Il filo DEW.} Il programma DE M-SHORAD punta a integrare un laser da
+          50~kW su un veicolo Stryker \cite[p.~9]{crs-r46925}. Per i suoi prototipi il CRS
+          riporta che, secondo alcuni funzionari, \enquote{\foreignlanguage{english}{results from the lab
+          environment and test ranges are very different from the tactical environment}}
+          \cite[p.~10]{crs-r46925} (\cref{sec:compl-lab-tattico}). Nel linguaggio di questo
+          capitolo, una prova di laboratorio compra informazione, ma non tutta quella che
+          serve: la differenza con l'ambiente tattico resta una lacuna di evidenza, da
+          trattare come rischio (\cref{sec:rischio-icsm}). Il collegamento è degli autori;
+          i casi DEW sono nel \cref{cap:casi-di-studio}.
+  \end{itemize}
+\end{attenzione}
+
+\begin{insintesi}
+  \begin{itemize}
+    \item Per la NASA il rischio è la possibilità di carenze di prestazione future rispetto
+          a requisiti espliciti; si descrive con la terna scenario--probabilità--conseguenza
+          \cite[§6.4, pp.~138--140]{nasa-seh-2016}.
+    \item La NASA distingue RIDM, per scegliere fra alternative, e CRM, per gestire i rischi
+          durante lo sviluppo; le riserve di progetto si confrontano con la lista delle
+          minacce \cite[pp.~133, 142]{nasa-seh-2016}.
+    \item Nelle norme ECSS una valutazione preliminare del rischio è fra i compiti della
+          Fase~0; la valutazione iniziale si amplia via via che il progetto matura ed è
+          completa a ogni revisione maggiore (testo descrittivo); il PMP
+          \enquote{shall} descrivere l'approccio alla gestione del rischio
+          \cite[§4.1.6, p.~13; §4.4.3.2.2, p.~22; Annex~A, p.~36]{ecss-m-st-10c}.
+    \item Per il PMBOK~7 (guida, non norma) un rischio può essere negativo (minaccia) o
+          positivo (opportunità); propensione e soglie dicono quanto rischio è accettabile, e
+          per minacce e opportunità ci sono cinque strategie ciascuna
+          \cite[pp.~75--76, 190--193]{pmbok-7}.
+    \item Nel 1986 Boehm presenta la spirale come approccio guidato dal rischio: a ogni ciclo
+          il passo successivo è deciso dai rischi rimasti, e la spirale si ferma se l'ipotesi
+          di partenza non regge \cite[pp.~14--17]{boehm-1986-spiral}. Il piano dei rischi
+          principali, aggiornato ogni mese, è la parte più facile da adottare
+          \cite[pp.~23--24]{boehm-1986-spiral}.
+    \item Nel 2000 la spirale è un generatore di processi guidato dal rischio: il rischio
+          decide sforzo e dettaglio, e tre traguardi (LCO, LCA, IOC) fissano gli impegni
+          \cite[pp.~3--16]{boehm-2000-spiral}.
+    \item L'ICSM chiede decisioni basate su evidenza e rischio: le lacune di evidenza di
+          fattibilità si trattano come rischi \cite[risguardo]{boehm-2014-icsm}. Secondo
+          Boehm, intervistato da InfoQ (fonte secondaria), comprare informazione è il modo
+          migliore per decidere come trattare un rischio \cite{infoq-2014-icsm}.
+    \item Il GAO osserva che le aziende di riferimento sviluppano prodotti cyber-fisici per
+          cicli iterativi, con requisiti che evolvono sui risultati dimostrati
+          \cite[pp.~8--9]{gao-26-108457}.
+    \item Il trasferimento all'hardware è un'analisi degli autori: l'idea si trasferisce,
+          il costo e la durata dei cicli no.
+  \end{itemize}
+\end{insintesi}

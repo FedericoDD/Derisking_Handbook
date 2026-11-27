@@ -1,0 +1,35 @@
+% =============================================================================
+%  Controllo del documento: approvazioni e registro delle modifiche
+% =============================================================================
+\addchap{Controllo del documento}
+
+\addsec{Approvazioni}
+{\small\renewcommand{\arraystretch}{2.0}%
+\begin{tabularx}{\textwidth}{@{}L{0.17\textwidth}L{0.22\textwidth}YL{0.12\textwidth}L{0.16\textwidth}@{}}
+  \toprule
+  \theadrow \thd{Ruolo} & \thd{Nome} & \thd{Funzione / Ente} & \thd{Data} & \thd{Firma} \\
+  \midrule
+  Preparato da   & \DocAuthor & & & \\
+  Verificato da  & & & & \\
+  Approvato da   & & & & \\
+  \bottomrule
+\end{tabularx}}
+
+\addsec{Identificazione}
+Codice del documento: \DocID; edizione \DocIssue, revisione \DocRevision, stato:
+\DocStatus. Il marcatore del codice, ripetuto nell'intestazione delle pagine, corrisponde
+al punto aperto \TBC[Q-FR-001 | codice del documento PM-HB-0001 da confermare | decisione
+dell'autore sul sistema di codifica dei documenti | da individuare].
+
+\addsec{Registro delle modifiche}
+{\small
+\begin{tabularx}{\textwidth}{@{}C{0.06\textwidth}C{0.06\textwidth}L{0.12\textwidth}L{0.16\textwidth}YL{0.14\textwidth}@{}}
+  \toprule
+  \theadrow \thd{Ed.} & \thd{Rev.} & \thd{Data} & \thd{Paragrafi} & \thd{Descrizione della modifica} & \thd{Autore} \\
+  \midrule
+  0 & 0 & 24/11/2026 & Tutti & Prima stesura (bozza). & \DocAuthor \\
+  0 & 0 & 25/11/2026 & 1, 12, App.~A--C, glossario, bibliografia & Integrazione: introduzione,
+    checklist con applicazione a un dimostratore DEW, appendici, voci di glossario e
+    bibliografia complete; citazioni verificate (\texttt{notes/int-verifica.md}). & \DocAuthor \\
+  \bottomrule
+\end{tabularx}}

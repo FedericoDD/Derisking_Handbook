@@ -1,0 +1,62 @@
+% =============================================================================
+%  FIG-08-01 -- PMBOK 7: schedula predittiva e compressione
+%  Proprietario: g4 (lancio B). Fonte: pmbok-7, §2.4.2.3, pp. 135-137 (linea guida).
+%  Log nodo per nodo: notes/g4-diagrammi.md. Ridisegnato dal testo (opera protetta):
+%  nessuna figura del PMBOK copiata. Nessun nodo «ipotesi».
+% =============================================================================
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=7mm and 6mm]
+    % --- riga 1: passi 1-3 -----------------------------------------------------
+    \node[pm inizio,text width=19mm] (ini) {Approccio predittivo};
+    \node[pm attivita,text width=27mm,right=of ini] (p1)
+      {\textbf{Passo 1}\\ scomporre l'ambito in attività specifiche};
+    \node[pm attivita,text width=27mm,right=of p1] (p2)
+      {\textbf{Passo 2}\\ mettere in sequenza le attività collegate};
+    \node[pm attivita,text width=27mm,right=of p2] (p3)
+      {\textbf{Passo 3}\\ stimare sforzo, durata, persone e risorse fisiche};
+    % --- riga 2: passi 4-5, schedula, decisione (da destra a sinistra) ------------
+    \node[pm attivita,text width=27mm,below=14mm of p3] (p4)
+      {\textbf{Passo 4}\\ allocare persone e risorse secondo la disponibilità};
+    \node[pm attivita,text width=27mm,left=of p4] (p5)
+      {\textbf{Passo 5}\\ aggiustare sequenza, stime e risorse};
+    \node[pm prodotto,text width=24mm,left=of p5] (sch) {Schedula concordata};
+    \node[pm decisione,text width=21mm,below=10mm of sch] (dec)
+      {Rispetta la data finale desiderata?};
+    % --- riga 3: compressione ------------------------------------------------------
+    \node[pm fine,text width=25mm,below=9mm of dec] (fin) {Nessuna compressione};
+    \node[pm attivita,text width=66mm,right=12mm of dec,align=flush left] (dip)
+      {Determinare la natura delle dipendenze fra le attività:\\[1pt]
+       \emph{mandatory}, \emph{external}: di solito non modificabili;\\
+       \emph{discretionary}, \emph{internal}: forse modificabili};
+    \node[pm attivita,text width=31mm,below=9mm of dip.south west,anchor=north west]
+      (cra) {\emph{Crashing}: ridurre la durata al minimo costo incrementale (persone,
+      straordinari, consegne accelerate)};
+    \node[pm attivita,text width=31mm,below=9mm of dip.south east,anchor=north east]
+      (fas) {\emph{Fast tracking}: attività di norma in sequenza svolte in parallelo
+      (anticipi e ritardi, \emph{leads} e \emph{lags})};
+    % --- frecce ---------------------------------------------------------------------
+    \draw[pm freccia] (ini) -- (p1);
+    \draw[pm freccia] (p1) -- (p2);
+    \draw[pm freccia] (p2) -- (p3);
+    \draw[pm freccia] (p3) -- (p4);
+    \draw[pm freccia] (p4) -- (p5);
+    \draw[pm freccia ritorno] ([xshift=5mm]p5.north west) -- ++(0,5mm)
+      -- node[pm etichetta,above=1pt] {finché la schedula non è concordata}
+      ([xshift=-5mm,yshift=5mm]p5.north east) -- ([xshift=-5mm]p5.north east);
+    \draw[pm freccia] (p5) -- (sch);
+    \draw[pm freccia] (sch) -- (dec);
+    \draw[pm freccia] (dec) -- node[pm etichetta,right] {sì} (fin);
+    \draw[pm freccia] (dec) -- node[pm etichetta,above] {no} (dip);
+    \draw[pm freccia] (dip.south -| cra) -- (cra);
+    \draw[pm freccia] (dip.south -| fas) -- (fas);
+  \end{tikzpicture}
+  \caption[PMBOK~7: schedula predittiva e compressione]{PMBOK~7: i cinque passi della
+    schedula con approccio predittivo e, se la data finale desiderata non è rispettata,
+    la compressione con \emph{crashing} o \emph{fast tracking}, preceduta dall'esame dei
+    quattro tipi di dipendenza (linea guida). Elaborazione degli autori da
+    \cite[§2.4.2.3, pp.~135--137]{pmbok-7}; i tipi di dipendenza sono nella
+    \cref{tab:pianif-dipendenze-pmbok}. La guida non dice che cosa segue la
+    compressione.}
+  \label{fig:pianif-schedula-pmbok}
+\end{figure}

@@ -1,0 +1,117 @@
+%% =============================================================================
+%%  Appendice D -- Registro dei punti aperti
+%%  Proprietario: orchestratore. FILE GENERATO da notes/tools/registro_aperti.py:
+%%  non modificare a mano; rigenerare e ricompilare. Stato e note dell'utente:
+%%  notes/aperti.csv.
+%% =============================================================================
+
+\chapter{Registro dei punti aperti}
+\label{app:D}
+
+Questa appendice elenca i punti aperti del manuale: i marcatori \TBD{}, \TBC{} e
+\TBW{} presenti nel testo, le figure delle fonti che non si possono leggere come testo, i
+dati bibliografici mancanti e le lacune delle fonti (\cref{app:C}). Ogni marcatore nel
+formato completo ha un identificativo \texttt{Q-<capitolo>-<numero>}, la pagina in cui
+compare, il materiale che lo chiuderebbe e il punto in cui cercarlo: \enquote{da
+individuare} significa che nessuna fonte della cartella indica dove trovarlo. I marcatori
+ancora nel formato semplice hanno un identificativo provvisorio (\enquote{da migrare}).
+La tabella è generata dallo script \texttt{notes/tools/registro\_aperti.py}; lo stato e le
+note sono quelli del file \texttt{notes/aperti.csv}.
+
+\paragraph{Come si chiude un punto aperto.} Si procura la fonte mancante (che entra
+nella cartella delle fonti) o si prende la decisione richiesta; si scrive il contenuto con
+la citazione puntuale (paragrafo e pagina) e si toglie il marcatore dal testo; se la fonte
+chiude anche una lacuna, la si segna come risolta in \texttt{notes/gaps.md}; infine si
+rigenera il registro. Il punto resta in \texttt{notes/aperti.csv} con stato
+\enquote{chiuso} e scompare da questa tabella.
+
+Riepilogo: TBD (formato nuovo) 0; TBD (da migrare) 0; TBC (formato nuovo) 4; TBC (da migrare) 3; TBW (formato nuovo) 1; TBW (da migrare) 3; figure delle fonti 6; dati bibliografici 8; lacune 43.
+
+\begingroup\scriptsize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\textwidth}{@{}L{0.135\textwidth}L{0.06\textwidth}L{0.045\textwidth}L{0.045\textwidth}YL{0.135\textwidth}L{0.13\textwidth}L{0.07\textwidth}L{0.06\textwidth}@{}}
+  \caption{Registro dei punti aperti (generato dai sorgenti e da \texttt{notes/aperti.csv}).}
+  \label{tab:app-registro-aperti}\\
+  \toprule
+  \theadrow \thd{\footnotesize ID} & \thd{\footnotesize Tipo} & \thd{\footnotesize Cap.} & \thd{\footnotesize Pag.} & \thd{\footnotesize Descrizione} & \thd{\footnotesize Materiale necessario} & \thd{\footnotesize Dove cercarlo} & \thd{\footnotesize Lacuna} & \thd{\footnotesize Stato} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \theadrow \thd{\footnotesize ID} & \thd{\footnotesize Tipo} & \thd{\footnotesize Cap.} & \thd{\footnotesize Pag.} & \thd{\footnotesize Descrizione} & \thd{\footnotesize Materiale necessario} & \thd{\footnotesize Dove cercarlo} & \thd{\footnotesize Lacuna} & \thd{\footnotesize Stato} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{9}{r}{\footnotesize\itshape continua nella pagina seguente}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \texttt{Q-\allowbreak{}FR-\allowbreak{}001} & TBC & FR & \pageref{aperto:Q-FR-001} & codice del documento PM-HB-0001 da confermare & decisione dell'autore sul sistema di codifica dei documenti & da individuare & — & aperto \\
+  \textit{da migrare:} \texttt{chapters/\allowbreak{}02-\allowbreak{}complessita-\allowbreak{}incertezza.\allowbreak{}tex:\allowbreak{}1} & TBC & 02 & — & cause del riscontro negativo sul DE M-SHORAD: non riportate dal CRS né da altre fonti della cartella & — & — & \texttt{G-\allowbreak{}26} & da migrare \\
+  \textit{da migrare:} \texttt{chapters/\allowbreak{}03-\allowbreak{}ciclo-\allowbreak{}di-\allowbreak{}vita-\allowbreak{}fasi.\allowbreak{}tex:\allowbreak{}1} & TBW & 03 & — & definizione ECSS di tailoring: ECSS-S-ST-00-01 non presente nella cartella delle fonti & — & — & \texttt{G-\allowbreak{}06} & da migrare \\
+  \textit{da migrare:} \texttt{chapters/\allowbreak{}04-\allowbreak{}maturita-\allowbreak{}tecnologica.\allowbreak{}tex:\allowbreak{}1} & TBW & 04 & — & metodo AD2 e TRL software: fonti non presenti nella cartella & — & — & \texttt{G-\allowbreak{}23} & da migrare \\
+  \textit{da migrare:} \texttt{chapters/\allowbreak{}04-\allowbreak{}maturita-\allowbreak{}tecnologica.\allowbreak{}tex:\allowbreak{}2} & TBC & 04 & — & soglia di TRL per l'avvio dello sviluppo in un progetto critico fuori dai contesti NASA, DOD e GAO citati: nessuna fonte nella cartella & — & — & \texttt{G-\allowbreak{}27} & da migrare \\
+  \textit{da migrare:} \texttt{chapters/\allowbreak{}05-\allowbreak{}trade-\allowbreak{}off-\allowbreak{}set-\allowbreak{}based.\allowbreak{}tex:\allowbreak{}1} & TBW & 05 & — & metodi di dettaglio di decision analysis: NASA Expanded Guidance non disponibile & — & — & \texttt{G-\allowbreak{}05} & da migrare \\
+  \textit{da migrare:} \texttt{chapters/\allowbreak{}05-\allowbreak{}trade-\allowbreak{}off-\allowbreak{}set-\allowbreak{}based.\allowbreak{}tex:\allowbreak{}2} & TBC & 05 & — & costo delle alternative parallele in hardware a basso TRL: nessuna fonte nella cartella & — & — & \texttt{G-\allowbreak{}28} & da migrare \\
+  \texttt{Q-\allowbreak{}12-\allowbreak{}001} & TBW & 12 & \pageref{aperto:Q-12-001} & definizione ECSS di \emph{tailoring}: il glossario ECSS non è nella cartella (lacuna G-06) & testo della definizione di \emph{tailoring} nel glossario ECSS & ECSS-S-ST-00-01 \emph{ECSS system -- Glossary of terms}, riferimento normativo di ECSS-M-ST-10C (§2, p.~9; §3.1, p.~10) & \texttt{G-\allowbreak{}06} & aperto \\
+  \texttt{Q-\allowbreak{}12-\allowbreak{}002} & TBC & 12 & \pageref{aperto:Q-12-002} & soglia di TRL per l'avvio dello sviluppo fuori dai contesti NASA, DOD e GAO: nessuna fonte nella cartella (lacuna G-27) & una fonte che indichi una soglia di TRL per un progetto critico di piccola dimensione, con il suo contesto & da individuare & \texttt{G-\allowbreak{}27} & aperto \\
+  \texttt{Q-\allowbreak{}12-\allowbreak{}003} & TBC & 12 & \pageref{aperto:Q-12-003} & costo delle alternative hardware in parallelo: nessuna fonte nella cartella (lacuna G-28) & dati sul costo di mantenere aperte più alternative hardware, anche a basso TRL, fino alla scelta & da individuare & \texttt{G-\allowbreak{}28} & aperto \\
+  \texttt{Q-\allowbreak{}12-\allowbreak{}004} & TBC & 12 & \pageref{aperto:Q-12-004} & cause del riscontro negativo sul DE M-SHORAD: non riportate dal CRS né da altre fonti della cartella (lacuna G-26) & resoconto delle cause del giudizio iniziale dei soldati e del divario fra laboratorio e ambiente tattico & A.~Roque, \emph{Breaking Defense}, 16/05/2024, citato da CRS R46925 (p.~10, nota~54); da verificare se riporta le cause & \texttt{G-\allowbreak{}26} & aperto \\
+  \texttt{IMG:\allowbreak{}G-\allowbreak{}12} & figura fonte & 9 & — & Kelly's 14 Rules: numerazione e titolo: Presenti solo come grafica; testo estratto senza numeri. Ricostruiti a vista in \texttt{lm-\allowbreak{}kelly-\allowbreak{}14.\allowbreak{}numerata.\allowbreak{}txt}. Data del poster non riportata & lettura a vista sul PDF originale (pdftoppm) e trascrizione verificata, oppure una versione testuale & file della fonte nella cartella: \texttt{lm-\allowbreak{}kelly-\allowbreak{}14} & \texttt{G-\allowbreak{}12} & aperto \\
+  \texttt{IMG:\allowbreak{}G-\allowbreak{}14} & figura fonte & 4 & — & Rapporto GAO del 1998 sui \emph{knowledge point}: GAO/NSIAD-98-56, citato da GAO/NSIAD-99-162 (p. 13), non presente. Nella Fig. 1.1 (p. 13) la posizione del «Product launch» rispetto ai knowledge point non è leggibile con certezza dal testo estratto & lettura a vista sul PDF originale (pdftoppm) e trascrizione verificata, oppure una versione testuale & file della fonte nella cartella: \texttt{gao-\allowbreak{}nsiad-\allowbreak{}99-\allowbreak{}162} & \texttt{G-\allowbreak{}14} & aperto \\
+  \texttt{IMG:\allowbreak{}G-\allowbreak{}21} & figura fonte & 3 & — & Figure ECSS-M-ST-10C 4-3 e 4-4: Il ciclo di vita tipico (Fig. 4-3, p. 19) e il ciclo delle revisioni (Fig. 4-4, p. 21) sono immagini: il testo estratto non ne riporta il contenuto & lettura a vista sul PDF originale (pdftoppm) e trascrizione verificata, oppure una versione testuale & file della fonte nella cartella: \texttt{ecss-\allowbreak{}m-\allowbreak{}st-\allowbreak{}10c} & \texttt{G-\allowbreak{}21} & aperto \\
+  \texttt{IMG:\allowbreak{}G-\allowbreak{}25} & figura fonte & 6 & — & Boehm 1986: testo non estraibile: Il PDF \texttt{boehm-\allowbreak{}spiral.\allowbreak{}pdf} è una scansione con strato di testo illeggibile e sul sistema non c'è un OCR: nessuna ricerca automatica possibile & lettura a vista sul PDF originale (pdftoppm) e trascrizione verificata, oppure una versione testuale & file della fonte nella cartella: \texttt{boehm-\allowbreak{}1986-\allowbreak{}spiral} & \texttt{G-\allowbreak{}25} & aperto \\
+  \texttt{IMG:\allowbreak{}G-\allowbreak{}30} & figura fonte & 6 & — & Figure 46 e 47 di GAO-26-108457: Cicli di progetto–validazione–produzione e principi chiave (App. III, pp. 216–217) sono immagini: nessun testo estraibile & lettura a vista sul PDF originale (pdftoppm) e trascrizione verificata, oppure una versione testuale & file della fonte nella cartella: \texttt{gao-\allowbreak{}26-\allowbreak{}108457} & \texttt{G-\allowbreak{}30} & aperto \\
+  \texttt{IMG:\allowbreak{}G-\allowbreak{}33} & figura fonte & 8, 9, 10 & — & PMBOK 7: esiti dei domini non estratti: Fig. 2-13 (p. 128) e Tab. 2-6 (p. 143) del Planning domain, Tab. 2-3 (p. 110) del Team domain, Tab. 2-9 (p. 184) del Measurement domain sono immagini senza testo nel file della cartella & lettura a vista sul PDF originale (pdftoppm) e trascrizione verificata, oppure una versione testuale & file della fonte nella cartella: \texttt{pmbok-\allowbreak{}7} & \texttt{G-\allowbreak{}33} & aperto \\
+  \texttt{BIB:\allowbreak{}nasa-\allowbreak{}seh-\allowbreak{}2016} & bib & Bibl. & — & Voce \texttt{nasa-\allowbreak{}seh-\allowbreak{}2016}: Data di pubblicazione non riportata nel file (sostituisce la SP-2007-6105 Rev~1 del dicembre 2007). & il dato bibliografico mancante, da una copia della fonte o da un catalogo & da individuare & \texttt{G-\allowbreak{}11} & aperto \\
+  \texttt{BIB:\allowbreak{}esa-\allowbreak{}pointing-\allowbreak{}hb} & bib & Bibl. & — & Voce \texttt{esa-\allowbreak{}pointing-\allowbreak{}hb}: URL non riportato nella cartella delle fonti. & il dato bibliografico mancante, da una copia della fonte o da un catalogo & da individuare & \texttt{G-\allowbreak{}17} & aperto \\
+  \texttt{BIB:\allowbreak{}crs-\allowbreak{}r41526} & bib & Bibl. & — & Voce \texttt{crs-\allowbreak{}r41526}: Autore non riportato nella copia HTML. CRS R46925 (p.~19, nota~99) attribuisce il rapporto R41526 a Ronald O'Rourke, senza indicarne la versione. & il dato bibliografico mancante, da una copia della fonte o da un catalogo & da individuare & \texttt{G-\allowbreak{}10} & aperto \\
+  \texttt{BIB:\allowbreak{}leach-\allowbreak{}1999-\allowbreak{}ccpm} & bib & Bibl. & — & Voce \texttt{leach-\allowbreak{}1999-\allowbreak{}ccpm}: Rivista e anno di pubblicazione non riportati nel file (metadati PDF \enquote{PMJOURN\_R7}). & il dato bibliografico mancante, da una copia della fonte o da un catalogo & da individuare & \texttt{G-\allowbreak{}09} & aperto \\
+  \texttt{BIB:\allowbreak{}lm-\allowbreak{}kelly-\allowbreak{}14} & bib & Bibl. & — & Voce \texttt{lm-\allowbreak{}kelly-\allowbreak{}14}: Poster di una pagina; data non riportata nel file; numerazione delle regole verificata sull'immagine. & il dato bibliografico mancante, da una copia della fonte o da un catalogo & da individuare & \texttt{G-\allowbreak{}12} & aperto \\
+  \texttt{BIB:\allowbreak{}ultralytics-\allowbreak{}product-\allowbreak{}dev} & bib & Bibl. & — & Voce \texttt{ultralytics-\allowbreak{}product-\allowbreak{}dev}: Pagina workflows/product-development; data non riportata nel file. & il dato bibliografico mancante, da una copia della fonte o da un catalogo & da individuare & — & aperto \\
+  \texttt{BIB:\allowbreak{}pmbok-\allowbreak{}7} & bib & Bibl. & — & Voce \texttt{pmbok-\allowbreak{}7}: URL non riportato: copia nella cartella delle fonti. & il dato bibliografico mancante, da una copia della fonte o da un catalogo & da individuare & — & aperto \\
+  \texttt{BIB:\allowbreak{}boehm-\allowbreak{}2014-\allowbreak{}icsm} & bib & Bibl. & — & Voce \texttt{boehm-\allowbreak{}2014-\allowbreak{}icsm}: URL non riportato. & il dato bibliografico mancante, da una copia della fonte o da un catalogo & da individuare & — & aperto \\
+  \texttt{G-\allowbreak{}01} & lacuna & 2, GL & — & VUCA & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}01} & chiuso \\
+  \texttt{G-\allowbreak{}02} & lacuna & 8 & — & PMBOK: \emph{rolling wave planning}, \emph{progressive elaboration} & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}02} & chiuso \\
+  \texttt{G-\allowbreak{}03} & lacuna & 8 & — & Goldratt, \emph{Critical Chain} (1997) & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}03} & chiuso \\
+  \texttt{G-\allowbreak{}04} & lacuna & 8, 10 & — & Margini e riserve di schedula in ambito ECSS & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}04} & aperto \\
+  \texttt{G-\allowbreak{}05} & lacuna & 5, 6, 10 & — & NASA \emph{Expanded Guidance for Systems Engineering} & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}05} $\leftrightarrow$ \textit{da migrare} (cap.~05) & aperto \\
+  \texttt{G-\allowbreak{}06} & lacuna & 3, 6, 7 & — & Norme, direttive e manuali richiamati ma assenti & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}06} $\leftrightarrow$ \texttt{Q-\allowbreak{}12-\allowbreak{}001}, \textit{da migrare} (cap.~03) & aperto \\
+  \texttt{G-\allowbreak{}07} & lacuna & 6 & — & Libro ICSM e Boehm 1988 (IEEE Computer 21(5)) & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}07} & in corso \\
+  \texttt{G-\allowbreak{}08} & lacuna & 2 & — & Siemens, \emph{The application of MBSE}, ep. 10 & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}08} & aperto \\
+  \texttt{G-\allowbreak{}09} & lacuna & Bibl. & — & Leach 1999: dati bibliografici & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}09} & aperto \\
+  \texttt{G-\allowbreak{}10} & lacuna & Bibl. & — & CRS R41526: autore & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}10} & aperto \\
+  \texttt{G-\allowbreak{}11} & lacuna & Bibl. & — & NASA SEH: data di pubblicazione & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}11} & aperto \\
+  \texttt{G-\allowbreak{}12} & lacuna & 9 & — & Kelly's 14 Rules: numerazione e titolo & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}12} & aperto \\
+  \texttt{G-\allowbreak{}13} & lacuna & GL & — & GAO: cambio di nome & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}13} & aperto \\
+  \texttt{G-\allowbreak{}14} & lacuna & 4 & — & Rapporto GAO del 1998 sui \emph{knowledge point} & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}14} & aperto \\
+  \texttt{G-\allowbreak{}15} & lacuna & 3 & — & Fonte della Fig. 2.5-1 del NASA SEH & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}15} & aperto \\
+  \texttt{G-\allowbreak{}16} & lacuna & 6, 9, 10, 12, B & — & Trasferibilità delle pratiche software all'hardware & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}16} & aperto \\
+  \texttt{G-\allowbreak{}17} & lacuna & Bibl. & — & ESA Pointing Error Engineering Handbook: URL & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}17} & aperto \\
+  \texttt{G-\allowbreak{}18} & lacuna & 11, 12 & — & Dettagli tecnici e dati di prova dei casi di studio & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}18} & aperto \\
+  \texttt{G-\allowbreak{}19} & lacuna & 1 & — & Definizione di «derisking» & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}19} & aperto \\
+  \texttt{G-\allowbreak{}20} & lacuna & 4, 10, 11 & — & MVP: due accezioni & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}20} & aperto \\
+  \texttt{G-\allowbreak{}21} & lacuna & 3 & — & Figure ECSS-M-ST-10C 4-3 e 4-4 & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}21} & aperto \\
+  \texttt{G-\allowbreak{}22} & lacuna & 2 & — & Fonte primaria della frase «lab vs tactical» & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}22} & aperto \\
+  \texttt{G-\allowbreak{}23} & lacuna & 4 & — & NASA TRA Handbook, metodo AD2, TRL software & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}23} $\leftrightarrow$ \textit{da migrare} (cap.~04) & aperto \\
+  \texttt{G-\allowbreak{}24} & lacuna & 4, 11, 12 & — & Guide DOD e GAO su maturità e prototipazione & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}24} & aperto \\
+  \texttt{G-\allowbreak{}25} & lacuna & 6 & — & Boehm 1986: testo non estraibile & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}25} & aperto \\
+  \texttt{G-\allowbreak{}26} & lacuna & 2, 12 & — & Cause del riscontro negativo sul DE M-SHORAD & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}26} $\leftrightarrow$ \texttt{Q-\allowbreak{}12-\allowbreak{}004}, \textit{da migrare} (cap.~02) & aperto \\
+  \texttt{G-\allowbreak{}27} & lacuna & 4, 12 & — & Soglia di TRL per un progetto critico di piccola dimensione & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}27} $\leftrightarrow$ \texttt{Q-\allowbreak{}12-\allowbreak{}002}, \textit{da migrare} (cap.~04) & aperto \\
+  \texttt{G-\allowbreak{}28} & lacuna & 5 & — & SBCE con tecnologie immature; costo delle alternative hardware in parallelo & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}28} $\leftrightarrow$ \texttt{Q-\allowbreak{}12-\allowbreak{}003}, \textit{da migrare} (cap.~05) & aperto \\
+  \texttt{G-\allowbreak{}29} & lacuna & 6 & — & Studi GAO di origine sullo sviluppo iterativo & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}29} & aperto \\
+  \texttt{G-\allowbreak{}30} & lacuna & 6 & — & Figure 46 e 47 di GAO-26-108457 & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}30} & aperto \\
+  \texttt{G-\allowbreak{}31} & lacuna & 7, B & — & Corrispondenza modelli ECSS $\leftrightarrow$ tipi di hardware NASA & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}31} & aperto \\
+  \texttt{G-\allowbreak{}32} & lacuna & 7, 11, 12 & — & Filosofia dei modelli fuori dal volo spaziale & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}32} & aperto \\
+  \texttt{G-\allowbreak{}33} & lacuna & 8, 9, 10 & — & PMBOK 7: esiti dei domini non estratti & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}33} & aperto \\
+  \texttt{G-\allowbreak{}34} & lacuna & 8 & — & PMBOK 7 senza «buffer» e «long lead» & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}34} & aperto \\
+  \texttt{G-\allowbreak{}35} & lacuna & 8, 9, 10 & — & Filo DEW nei capitoli 8–10 & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}35} & aperto \\
+  \texttt{G-\allowbreak{}36} & lacuna & 11, 12 & — & LaWS dopo il 2015 & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}36} & aperto \\
+  \texttt{G-\allowbreak{}37} & lacuna & 11, 12 & — & Rheinmetall–MBDA: date intermedie e seguito & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}37} & aperto \\
+  \texttt{G-\allowbreak{}38} & lacuna & 11, 12 & — & DragonFire: piano originale e date delle prove & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}38} & aperto \\
+  \texttt{G-\allowbreak{}39} & lacuna & 11, 12 & — & «Minimum Deployable Capability» & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}39} & aperto \\
+  \texttt{G-\allowbreak{}40} & lacuna & 11, 12 & — & Programmi esaminati da GAO-23-105868 & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}40} & aperto \\
+  \texttt{G-\allowbreak{}41} & lacuna & 11, 12 & — & DE M-SHORAD dopo febbraio 2024 & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}41} & aperto \\
+  \texttt{G-\allowbreak{}42} & lacuna & 6 & — & Fonti citate da Boehm 1986 & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}42} & aperto \\
+  \texttt{G-\allowbreak{}43} & lacuna & 1, 2 & — & Definizioni formali di complessità e di incertezza & fonte o dato mancante: \cref{tab:app-fonti-mancanti} & vedi la lacuna in \cref{app:C} & \texttt{G-\allowbreak{}43} & aperto \\
+\end{xltabular}
+\endgroup
+

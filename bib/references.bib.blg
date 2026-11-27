@@ -1,0 +1,19 @@
+[0] Config.pm:307> INFO - This is Biber 2.17 running in TOOL mode
+[0] Config.pm:310> INFO - Logfile is 'bib/references.bib.blg'
+[103] biber:340> INFO - === Wed Nov 25, 2026, 07:37:18
+[135] Biber.pm:4570> INFO - Looking for bibtex file 'bib/references.bib'
+[138] bibtex.pm:1713> INFO - LaTeX decoding ...
+[179] bibtex.pm:1518> INFO - Found BibTeX data source 'bib/references.bib'
+[401] Biber.pm:1663> INFO - Datamodel validation starting
+[408] Biber.pm:1712> INFO - Datamodel validation complete
+[418] UCollate.pm:68> INFO - Overriding locale 'en_US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[418] UCollate.pm:68> INFO - Overriding locale 'en_US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[418] Biber.pm:4203> INFO - Sorting list 'tool/global//global/global' of type 'entry' with template 'tool' and locale 'en_US'
+[419] Biber.pm:4209> INFO - No sort tailoring available for locale 'en_US'
+[442] bibtex.pm:439> INFO - Writing 'bib/references_bibertool.bib' with encoding 'UTF-8'
+[444] bibtex.pm:479> INFO - Output to bib/references_bibertool.bib
+[444] Biber.pm:130> WARN - Datamodel: Entry 'nasa-seh-2016' (bib/references.bib): Missing mandatory field - one of 'date, year' must be defined
+[444] Biber.pm:130> WARN - Datamodel: Entry 'leach-1999-ccpm' (bib/references.bib): Missing mandatory field - one of 'date, year' must be defined
+[444] Biber.pm:130> WARN - Datamodel: Entry 'lm-kelly-14' (bib/references.bib): Missing mandatory field - one of 'date, year' must be defined
+[444] Biber.pm:130> WARN - Datamodel: Entry 'ultralytics-product-dev' (bib/references.bib): Missing mandatory field - one of 'date, year' must be defined
+[444] Biber.pm:132> INFO - WARNINGS: 4

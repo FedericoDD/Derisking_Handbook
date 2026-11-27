@@ -1,0 +1,38 @@
+% =============================================================================
+%  Frontespizio
+% =============================================================================
+\begingroup
+\thispagestyle{empty}
+\sffamily
+\noindent
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+  \begin{tcolorbox}[enhanced,width=45mm,height=18mm,valign=center,halign=center,
+    colback=white,frame hidden,borderline={0.6pt}{0pt}{guideframe,dashed},arc=0pt]
+    {\small\color{guideframe}LOGO}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}\raggedleft
+  {\large\bfseries\color{dymblue}\DocOrganization}\par
+\end{minipage}
+
+\vspace*{0.17\textheight}
+\noindent{\color{dymaccent}\rule{\linewidth}{1.5pt}}\par\vspace{6mm}
+{\Large\color{dymaccent}\SystemName}\par\vspace{3mm}
+{\fontsize{30}{36}\selectfont\bfseries\color{dymblue}\DocTitle}\par\vspace{5mm}
+{\Large\color{dymblue}\DocSubtitle}\par\vspace{4mm}
+{\normalsize\color{guideframe}\DocType}\par\vspace{6mm}
+\noindent{\color{dymaccent}\rule{\linewidth}{1.5pt}}\par
+
+\vfill
+\noindent
+{\small\renewcommand{\arraystretch}{1.4}%
+\begin{tabular}{@{}>{\leavevmode\bfseries\color{dymblue}}p{0.3\textwidth}p{0.6\textwidth}@{}}
+  Codice documento     & \DocID \\
+  Edizione / Revisione & \DocIssue{} / \DocRevision \\
+  Data                 & \DocDate \\
+  Stato                & \DocStatus \\
+  Classificazione      & \DocClassification \\
+\end{tabular}}
+\par
+\endgroup
+\clearpage

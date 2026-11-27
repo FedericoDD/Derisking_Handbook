@@ -1,0 +1,99 @@
+% =============================================================================
+%  FIG-04-01 -- NASA: domande per assegnare il TRL (TMA thought process)
+%  Proprietario: g2 (lancio B, fase 1). Label: fig:maturita-tma.
+%  Fonte: nasa-seh-2016, App. G, §G.4, Fig. G.4-2 e testo, p. 212 (letta a vista,
+%  build-tmp/g2/src/tma-top-222.png e tma-bot-222.png). Testo dei nodi tradotto dagli
+%  autori; frasi originali e verifica nodo per nodo in notes/g2-diagrammi.md.
+%  Nessun nodo «ipotesi».
+% =============================================================================
+\begin{figure}[p]
+  \centering
+  \begin{tikzpicture}[
+      node distance=3.4mm,
+      dom/.style={pm decisione,font=\sffamily\footnotesize,inner sep=0.2mm,text width=62mm,align=flush center},
+      trl/.style={pm fine,minimum width=15mm,minimum height=7mm},
+      no/.style={pm etichetta,right,pos=0.45},
+      si/.style={pm etichetta,above,pos=0.5}]
+    \def\xt{7.6}   % ascissa della colonna dei TRL
+    \node[pm inizio,font=\sffamily\footnotesize\bfseries] (ini)
+      {Determinare il TRL, a qualsiasi livello della valutazione};
+    \node[dom,aspect=5.6,below=of ini] (q1)
+      {Un'unità identica ha operato con successo, o è stata lanciata, in configurazione e
+       ambiente identici?};
+    \node[dom,aspect=4.0,below=of q1] (q2)
+      {Un'unità identica, in configurazione o architettura di sistema diversa, ha operato con
+       successo nello spazio o nell'ambiente di destinazione, o è stata lanciata?};
+    \node[dom,aspect=4.0,below=of q2] (q3)
+      {Un'unità identica è stata qualificata per il volo ma non ha ancora operato nello spazio
+       o nell'ambiente di destinazione, né è stata lanciata?};
+    \node[dom,aspect=4.0,below=of q3] (q4)
+      {Un prototipo (o un'unità abbastanza simile da essere considerata un prototipo) ha
+       operato con successo nello spazio o nell'ambiente di destinazione, o è stato
+       lanciato?};
+    \node[dom,aspect=5.6,below=of q4] (q5)
+      {Un prototipo (o un'unità abbastanza simile da essere considerata un prototipo) è
+       stato dimostrato in un ambiente rilevante?};
+    \node[pm connettore,below=of q5] (c1) {1};
+    % esiti «sì»
+    \foreach \q/\t in {q1/9,q3/8,q4/7,q5/6}{
+      \node[trl] (t\q) at (\xt,0 |- \q) {TRL \t};
+      \draw[pm freccia] (\q.east) -- node[si] {sì} (t\q.west);
+    }
+    \node[trl] (tq2) at (\xt,0 |- q2) {TRL 5};
+    \node[pm etichetta,below=1mm of tq2,text width=24mm,align=center] (nq2)
+      {inizialmente, finché le differenze non sono valutate};
+    \draw[pm freccia] (q2.east) -- node[si] {sì} (tq2.west);
+    % esiti «no»
+    \draw[pm freccia] (ini) -- (q1);
+    \foreach \a/\b in {q1/q2,q2/q3,q3/q4,q4/q5,q5/c1}{
+      \draw[pm freccia] (\a.south) -- node[no] {no} (\b.north);
+    }
+  \end{tikzpicture}
+  \caption[NASA: domande per assegnare il TRL]{NASA: domande per assegnare il TRL a un
+    sistema, sottosistema o componente (\emph{TMA thought process}), prima parte: domande
+    da~1 a~5; il connettore~1 rimanda alla seconda parte (\cref{fig:maturita-tma-b}).
+    Ridisegnata da Fig.~G.4-2 di \cite[App.~G, p.~212]{nasa-seh-2016}, con il testo tradotto
+    dagli autori. Il secondo rombo riguarda i sistemi \emph{heritage}: se architettura e
+    ambiente sono cambiati il TRL scende a~5, almeno all'inizio; se l'analisi successiva
+    mostra che sono abbastanza vicini agli originali può risalire a~6 o~7, ma non è più~9
+    \cite[App.~G, §G.4, p.~212]{nasa-seh-2016}.}
+  \label{fig:maturita-tma}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=3.4mm,
+      dom/.style={pm decisione,font=\sffamily\footnotesize,inner sep=0.6mm,aspect=5.2,align=flush center},
+      trl/.style={pm fine,minimum width=15mm,minimum height=7mm},
+      no/.style={pm etichetta,right,pos=0.45},
+      si/.style={pm etichetta,above,pos=0.5}]
+    \def\xt{6.2}
+    \node[pm connettore] (c1) {1};
+    \node[dom,text width=50mm,below=of c1] (q6)
+      {Un'unità breadboard è stata dimostrata in un ambiente rilevante?};
+    \node[dom,text width=50mm,below=of q6] (q7)
+      {Un'unità breadboard è stata dimostrata in un ambiente di laboratorio?};
+    \node[dom,text width=50mm,below=of q7] (q8)
+      {È stata dimostrata una prova di concetto analitica e sperimentale?};
+    \node[dom,text width=50mm,below=of q8] (q9)
+      {Il concetto o l'applicazione sono stati formulati?};
+    \node[dom,text width=50mm,below=of q9] (q10)
+      {I principi di base sono stati osservati e riportati?};
+    \node[pm fine,font=\sffamily\footnotesize\bfseries,below=of q10] (fin)
+      {Ripensare la posizione su questa tecnologia!};
+    \foreach \q/\t in {q6/5,q7/4,q8/3,q9/2,q10/1}{
+      \node[trl] (t\q) at (\xt,0 |- \q) {TRL \t};
+      \draw[pm freccia] (\q.east) -- node[si] {sì} (t\q.west);
+    }
+    \draw[pm freccia] (c1) -- (q6);
+    \foreach \a/\b in {q6/q7,q7/q8,q8/q9,q9/q10,q10/fin}{
+      \draw[pm freccia] (\a.south) -- node[no] {no} (\b.north);
+    }
+  \end{tikzpicture}
+  \caption[NASA: domande per assegnare il TRL (seconda parte)]{NASA: domande per assegnare
+    il TRL, seconda parte: domande da~6 a~10, dopo il connettore~1 di
+    \cref{fig:maturita-tma}. Ridisegnata da Fig.~G.4-2 di
+    \cite[App.~G, p.~212]{nasa-seh-2016}, con il testo tradotto dagli autori.}
+  \label{fig:maturita-tma-b}
+\end{figure}

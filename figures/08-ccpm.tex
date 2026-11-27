@@ -1,0 +1,91 @@
+% =============================================================================
+%  FIG-08-02 -- CCPM: costruzione del piano e gestione dei buffer
+%  Proprietario: g4 (lancio B). Fonte: leach-1999-ccpm (secondaria su Goldratt), pp. 3-13
+%  (pagina stampata = PDF - 1); Fig. 9 e Fig. 10 di Leach (p. 12) lette a vista.
+%  Goldratt (romanzo) solo in didascalia, come riscontro narrativo (pp. 65, 67, 69).
+%  Sotto-diagrammi (a) e (b) collegati dal connettore 1. Log: notes/g4-diagrammi.md.
+%  Ridisegnato dal testo (opera protetta). Nessun nodo «ipotesi».
+% =============================================================================
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=6mm and 6mm,
+      every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+      titolo/.style={font=\sffamily\small\bfseries,text=dymblue,anchor=west}]
+    % ===== (a) costruzione del piano ================================================
+    \node[pm inizio,text width=24mm] (a0) {Passi di focalizzazione della TOC};
+    \node[pm attivita,text width=28mm,right=of a0] (a1)
+      {\emph{Identify}: catena critica, con dipendenze logiche e di risorsa};
+    \node[pm attivita,text width=28mm,right=of a1] (a2)
+      {\emph{Exploit}: stime delle attività al 50\,\%};
+    \node[pm attivita,text width=28mm,right=of a2] (a3)
+      {\emph{Exploit}: buffer di progetto aggregato alla fine della catena critica};
+    \node[pm attivita,text width=28mm,below=7mm of a3] (a4)
+      {\emph{Subordinate}: buffer di alimentazione dove una catena alimenta la catena
+      critica};
+    \node[pm attivita,text width=28mm,left=of a4] (a5)
+      {\emph{Elevate}: eliminare il multitasking (100\,\% sull'attività)};
+    \node[pm attivita,text width=28mm,left=of a5] (a6)
+      {\emph{Exploit}: inizio al più tardi (\emph{late start}) per tutte le attività};
+    \node[pm prodotto,text width=26mm] (p1) at (a0 |- a6)
+      {Piano: date solo per l'inizio delle catene e la fine del buffer di progetto};
+    \node[titolo] at ([yshift=6mm]a0.north west) {(a) Costruzione del piano};
+    \draw[pm freccia] (a0) -- (a1);
+    \draw[pm freccia] (a1) -- (a2);
+    \draw[pm freccia] (a2) -- (a3);
+    \draw[pm freccia] (a3) -- (a4);
+    \draw[pm freccia] (a4) -- (a5);
+    \draw[pm freccia] (a5) -- (a6);
+    \draw[pm freccia] (a6) -- (p1);
+    \node[pm connettore,below=5mm of p1] (c1a) {1};
+    \draw[pm freccia] (p1) -- (c1a);
+    % ===== (b) gestione dei buffer ==================================================
+    \node[pm connettore,below=34mm of c1a] (c1b) {1};
+    
+    \node[pm attivita,text width=30mm,right=6mm of c1b] (b1)
+      {Monitorare buffer di progetto e ogni buffer di alimentazione, chiedendo i giorni
+      mancanti alla fine di ogni attività};
+    \node[pm decisione,text width=19mm,right=8mm of b1] (d1) {Penetrazione del buffer?};
+    \node[pm attivita,text width=29mm,right=19mm of d1] (b4)
+      {Valutare il problema e pianificare azioni per accelerare e recuperare il buffer};
+    \node[pm attivita,text width=29mm,above=6mm of b4] (b3) {Nessuna azione};
+    \node[pm attivita,text width=29mm,below=6mm of b4] (b5) {Avviare l'azione pianificata};
+    \node[pm decisione,text width=21mm,below=8mm of b5] (d2)
+      {Zona rossa o 4~punti in tendenza?};
+    \node[pm attivita,text width=30mm] (b6) at (b1 |- d2)
+      {Catene lunghe: tracciare la penetrazione nel tempo come carta di controllo};
+    \draw[pm freccia] (c1b) -- (b1);
+    \draw[pm freccia] (b1) -- (d1);
+    \draw[pm freccia] (d1.north) |- node[pm etichetta,pos=0.75,above] {negativa o
+      entro 1/3} (b3.west);
+    \draw[pm freccia] (d1.east) -- node[pm etichetta,above] {fra 1/3 e 2/3} (b4.west);
+    \draw[pm freccia] (d1.south) |- node[pm etichetta,pos=0.75,below] {oltre 2/3}
+      (b5.west);
+    \draw[pm freccia] (b1) -- (b6);
+    \draw[pm freccia] (b6) -- (d2);
+    \draw[pm freccia] (d2.north) -- node[pm etichetta,right] {sì} (b5.south);
+    % ritorno: controllo successivo
+    \coordinate (rx) at ([xshift=5mm]b4.east);
+    \coordinate (top) at ([yshift=5mm]b3.north);
+    \draw[pm freccia ritorno,-] (b3.east) -- (b3.east -| rx);
+    \draw[pm freccia ritorno,-] (b4.east) -- (b4.east -| rx);
+    \draw[pm freccia ritorno] (b5.east) -| (rx |- top) -| (b1.north)
+      node[pm etichetta,pos=0.25,above] {controllo successivo: di solito settimanale,
+      almeno mensile};
+    \node[titolo] at (top -| a0.west) {(b) Gestione dei buffer};
+    \draw[pm freccia ritorno] (d2.south) -- ++(0,-4mm) -| node[pm etichetta,pos=0.25,below]
+      {no: si continua a tracciare} (b6.south);
+  \end{tikzpicture}
+  \caption[CCPM: costruzione del piano e gestione dei buffer]{CCPM secondo Leach (fonte
+    secondaria su Goldratt). (a) Costruzione del piano, nell'ordine dell'esposizione di
+    Leach, che segue i passi di focalizzazione della teoria dei vincoli; i buffer si
+    dimensionano sulla lunghezza e sull'incertezza delle catene che proteggono.
+    (b) Gestione dei buffer: tre livelli di azione per terzi del buffer, validi per il
+    buffer di progetto e per quelli di alimentazione; controllo almeno ogni terzo della
+    durata del buffer; per le catene lunghe la zona rossa (oltre 2/3) o quattro punti in
+    tendenza nella stessa direzione chiedono un'azione. Elaborazione degli autori da
+    \cite[pp.~3--4, 6--13; Fig.~9 e~10, p.~12]{leach-1999-ccpm}. Nel romanzo di Goldratt
+    le stesse idee compaiono come dialoghi: sicurezza raccolta alla fine del cammino
+    critico nel buffer di progetto, buffer di alimentazione sui percorsi che alimentano,
+    rapporto quotidiano su tutti i buffer~\cite[pp.~65, 67, 69]{goldratt-1997-cc}.}
+  \label{fig:pianif-ccpm}
+\end{figure}

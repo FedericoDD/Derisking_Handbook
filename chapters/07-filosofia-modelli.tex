@@ -1,0 +1,566 @@
+% =============================================================================
+%  Filosofia dei modelli
+%  Proprietario: gruppo [06+07] (g3). Vedi notes/registro.md per concetti, fonti e label.
+%  Fonti: ecss-e-hb-10-02a (§3.2.6; §5.2.1.3; §5.2.4.2; §5.2.5; §5.2.7, pp. 9-46),
+%  ecss-m-st-10c (§4.4.3.3-4.4.3.5, pp. 22-24), nasa-seh-2016 (pp. 24-25, 124, 177,
+%  181, 210, 219).
+%  Verifica delle affermazioni: notes/g3-verifica.md
+% =============================================================================
+\chapter{Filosofia dei modelli}
+\label{cap:filosofia-modelli}
+
+\chapterintro{Prima di costruire il prodotto finale si costruiscono altri oggetti: banchi di
+prova, modelli di sviluppo, modelli ingegneristici, modelli di qualifica. Quanti e quali
+costruirne è una decisione di progetto con un nome preciso nelle norme ECSS: la
+\emph{filosofia dei modelli}. È una decisione presa presto, in Fase~A o~B, e pesa su costi,
+tempi e rischio di tutto lo sviluppo. Il capitolo presenta la definizione ECSS, i tipi di
+modello, le tre filosofie (prototype, protoflight, ibrida) con le loro condizioni, e i tipi
+di hardware descritti dalla NASA. Le corrispondenze fra i due vocabolari sono solo
+indicative. Le fonti del capitolo sono norme e manuali del settore spaziale; usarne il
+vocabolario in un altro progetto critico dell'aerospazio o della difesa, per esempio un
+dimostratore laser DEW (\cref{cap:casi-di-studio}), è una scelta degli autori, da
+dichiarare nel piano.}
+
+% -----------------------------------------------------------------------------
+\section{Che cos'è la filosofia dei modelli}
+\label{sec:modelli-filosofia}\index{Filosofia dei modelli}
+
+La fonte principale del capitolo è l'handbook ECSS-E-HB-10-02A sulle linee guida di
+verifica. Come ogni handbook ECSS, è materiale di supporto alle norme: il suo contenuto è
+\enquote{\foreignlanguage{english}{defined in terms of description and recommendation}}
+\cite[Foreword, p.~2]{ecss-e-hb-10-02a}. Le sue frasi con \enquote{should} sono quindi
+raccomandazioni. Quando l'handbook riporta un \enquote{shall}, lo cita dalla norma
+ECSS-E-ST-10-02C, che non è nella cartella delle fonti (\cref{app:C}).
+
+\begin{definizione}{Filosofia dei modelli (ingl.\ \emph{Model philosophy})}{ECSS-E-HB-10-02A~\cite[§3.2.6, p.~9]{ecss-e-hb-10-02a}}
+\label{def:modelli-filosofia}
+\testooriginale{definition of the optimum number and the characteristics of physical models
+required to achieve confidence in the product verification with the shortest planning and a
+suitable weighing of costs and risks}
+\traduzione Definizione del numero ottimale e delle caratteristiche dei modelli fisici
+necessari per raggiungere la fiducia nella verifica del prodotto, con la pianificazione più
+breve e un adeguato bilanciamento di costi e rischi.
+\end{definizione}
+
+Le due fasi di verifica che giustificano più esemplari sono definite dall'handbook.
+
+\begin{definizione}{Fase di qualifica (ingl.\ \emph{Qualification stage})}{ECSS-E-HB-10-02A~\cite[§3.2.9, p.~9]{ecss-e-hb-10-02a}}
+\label{def:modelli-qualifica}
+\testooriginale{verification stage with the objective to demonstrate that the design fulfils
+the applicable requirements including proper margins}
+\traduzione Fase di verifica con l'obiettivo di dimostrare che il progetto soddisfa i
+requisiti applicabili, inclusi margini adeguati.
+\end{definizione}
+
+\begin{definizione}{Fase di accettazione (ingl.\ \emph{Acceptance stage})}{ECSS-E-HB-10-02A~\cite[§3.2.1, p.~8]{ecss-e-hb-10-02a}}
+\label{def:modelli-accettazione}
+\testooriginale{verification stage with the objective of demonstrating that the product is
+free of workmanship defects, is in accordance with the qualified design and is ready for its
+intended use}
+\traduzione Fase di verifica con l'obiettivo di dimostrare che il prodotto è privo di
+difetti di lavorazione, è conforme al progetto qualificato ed è pronto per l'uso previsto.
+\end{definizione}
+
+\begin{perchinizia}[perché costruire più di un esemplare]
+  Un prodotto nuovo va verificato in due modi. La \emph{qualifica} dimostra che il
+  progetto soddisfa i requisiti, margini compresi (\cref{def:modelli-qualifica}).
+  L'\emph{accettazione} dimostra che l'esemplare è privo di difetti di lavorazione,
+  conforme al progetto qualificato e pronto all'uso (\cref{def:modelli-accettazione}).
+  Le prove di qualifica portano l'esemplare agli
+  estremi ambientali: per questo, scrive la NASA, l'unità di qualifica di solito non vola
+  \cite[p.~124]{nasa-seh-2016}. Ecco perché si costruiscono esemplari diversi, ciascuno
+  con uno scopo. La filosofia dei modelli dice quanti, quali e in che ordine. La definizione
+  ECSS mette insieme tre grandezze in tensione: fiducia nella verifica, durata e
+  bilanciamento fra costi e rischi.
+\end{perchinizia}
+
+\subsection{Quando si decide}
+
+L'handbook raccomanda di decidere presto \cite[§5.2.1.3.2, p.~18]{ecss-e-hb-10-02a}:
+\enquote{\foreignlanguage{english}{Model philosophy should be defined and frozen in project
+Phase A or B.}} Nello stesso passo aggiunge tre criteri:
+\begin{itemize}
+  \item \enquote{\foreignlanguage{english}{The number of models is minimized and their reuse
+        between different levels maximized to reduce costs.}}
+  \item \enquote{\foreignlanguage{english}{Parallel models are utilized in order to suitably
+        separate the test activities from each other and consequently to reduce risks of
+        schedule slippage.}}
+  \item \enquote{\foreignlanguage{english}{Customer approval is necessary when design
+        parameters, are verified using development models.}}
+\end{itemize}
+Un altro criterio riguarda il livello a cui verificare i requisiti critici:
+\enquote{\foreignlanguage{english}{In order to have an early feedback in the programme,
+verification of critical requirements (for instance related to new technologies) should be
+achieved at the lowest level of integration of the product to which the critical requirement
+applies}} \cite[§5.2.1.3.2, p.~17]{ecss-e-hb-10-02a}.
+
+Le norme di gestione confermano la collocazione nel ciclo di vita. Nella ECSS-M-ST-10C la
+filosofia dei modelli compare nei compiti e nelle revisioni di più fasi
+(\cref{tab:modelli-ciclo-ecss}). Si tratta della clausola~4, che è descrittiva. La
+sequenza di fasi e revisioni è nel \cref{cap:ciclo-di-vita-fasi}.
+
+\begin{table}[!htbp]
+\centering
+\caption{La filosofia dei modelli nelle fasi e nelle revisioni della ECSS-M-ST-10C (testo
+descrittivo, clausola~4).}
+\label{tab:modelli-ciclo-ecss}
+\small
+\begin{tabularx}{\textwidth}{L{2.0cm}YL{2.4cm}}
+\toprule
+\theadrow\thd{Momento} & \thd{Testo originale} & \thd{Fonte}\\
+\midrule
+Fase~A, compiti & \enquote{\foreignlanguage{english}{Propose the system and operations
+  concept(s) and technical solutions, including model philosophy and verification approach,
+  to be further elaborated during Phase B.}} & \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}\\
+\gls{prr} & \enquote{\foreignlanguage{english}{Selection of system and operations concept(s)
+  and technical solutions, including model philosophy and verification approach, to be
+  carried forward into Phase B.}} & \cite[§4.4.3.3.4, p.~23]{ecss-m-st-10c}\\
+Fase~B, compiti & \enquote{\foreignlanguage{english}{Determine the verification program
+  including model philosophy.}} & \cite[§4.4.3.4.1, p.~23]{ecss-m-st-10c}\\
+\gls{pdr} & \enquote{\foreignlanguage{english}{Release of the verification plan (including
+  model philosophy).}} & \cite[§4.4.3.4.4, p.~24]{ecss-m-st-10c}\\
+Fase~C & \enquote{\foreignlanguage{english}{The scope and type of tasks undertaken during
+  this phase are driven by the model philosophy selected for the project, as well as the
+  verification approach adopted.}} & \cite[§4.4.3.5.1, p.~24]{ecss-m-st-10c}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+L'handbook di verifica descrive le stesse fasi dal punto di vista della verifica
+\cite[§5.2.7.2--5.2.7.3, p.~46]{ecss-e-hb-10-02a}:
+\begin{itemize}
+  \item in Fase~A le attività di verifica riguardano i requisiti generali del progetto e la
+        definizione dell'approccio di sviluppo e verifica,
+        \enquote{\foreignlanguage{english}{including the model philosophy and the
+        associated product matrix}}; i risultati si discutono alla \gls{prr} per valutare la
+        fattibilità del programma di sviluppo e verifica;
+  \item sempre in Fase~A, \enquote{\foreignlanguage{english}{The verification personnel
+        should be involved in order to follow a concurrent engineering approach which avoids
+        separation between design and verification}};
+  \item in Fase~B, \enquote{\foreignlanguage{english}{some C/D development tests are
+        anticipated for critical items}}.
+\end{itemize}
+
+\subsection{Da che cosa dipende}
+
+La filosofia dei modelli si definisce con un processo iterativo che combina vincoli
+programmatici, strategie di verifica e programma di integrazione e prova, tenendo conto
+dello stato di sviluppo della soluzione \cite[§5.2.5.3.1, p.~34]{ecss-e-hb-10-02a}. La
+Fig.~5-2 dell'handbook elenca i parametri (\cref{tab:modelli-parametri}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Parametri per la definizione della filosofia dei modelli (Fig.~5-2 dell'handbook,
+termini originali). Fonte: \cite[§5.2.5.3.1, Fig.~5-2, p.~34]{ecss-e-hb-10-02a}.}
+\label{tab:modelli-parametri}
+\small
+\begin{tabularx}{\textwidth}{L{3.8cm}Y}
+\toprule
+\theadrow\thd{Gruppo} & \thd{Parametri}\\
+\midrule
+\foreignlanguage{english}{Programmatic Constraints} & \foreignlanguage{english}{Schedule /
+  Cost; Industrial Architecture; Reviews; Interfaces; Customer requirements}\\
+\foreignlanguage{english}{Verification Strategy} & \foreignlanguage{english}{Requirements
+  Categories; Verification methods; Verification levels; Verification stages}\\
+\foreignlanguage{english}{Integration and Test programme} & \foreignlanguage{english}{Test
+  Requirements; Test Sequence; Test Configurations; Test Facilities}\\
+\foreignlanguage{english}{Development Status} & \foreignlanguage{english}{New Technologies;
+  Design Qualification; Heritage; Potential Suppliers}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Il punto di partenza è lo stato di sviluppo \cite[§5.2.5.3.1, p.~34]{ecss-e-hb-10-02a}:
+\enquote{\foreignlanguage{english}{Development of a new product with new technology requires
+an extensive model philosophy which allows full qualification. On equipment level,
+breadboards and development models are used to identify problems at an early stage.}}
+
+La filosofia dei modelli pesa anche sui tempi \cite[§5.2.5.3.1, p.~35]{ecss-e-hb-10-02a}:
+\enquote{\foreignlanguage{english}{A sequential use of a model on different levels and for
+different purposes can increase the schedule duration, whereas parallel work on various
+models can shorten it.}} E la scelta è sempre un compromesso:
+
+\begin{concettochiave}{Costo, tempo e rischio accettato}
+  \enquote{\foreignlanguage{english}{The selection of a model philosophy for a specific
+  project is always a balance between the cost and the schedule of the program and the risk
+  which can be taken.}}\par
+  Fonte: \cite[§5.2.5.3.1, p.~35]{ecss-e-hb-10-02a}. Nessuna filosofia è giusta in
+  assoluto: lo è rispetto al rischio che il progetto può accettare. Il legame con lo
+  sviluppo guidato dal rischio è nel \cref{cap:sviluppo-guidato-rischio}.
+\end{concettochiave}
+
+\subsection{Categorie di prodotto secondo l'eredità}
+
+Lo stato di sviluppo di ogni prodotto si classifica con quattro categorie. La tabella è
+della norma ECSS-E-ST-10-02 (Table~5-1), riprodotta nell'handbook
+\cite[§5.2.4.2, Tab.~5-1, p.~25]{ecss-e-hb-10-02a}; la norma prescrive che il programma di
+qualifica tenga conto della categoria (\enquote{shall}, citato dall'handbook a p.~24).
+
+\begin{table}[!htbp]
+\centering
+\caption{Categorie di prodotto secondo l'eredità (sintesi in italiano della Table~5-1 di
+ECSS-E-ST-10-02, riprodotta nell'handbook). Fonte:
+\cite[Tab.~5-1, p.~25]{ecss-e-hb-10-02a}.}
+\label{tab:modelli-categorie}
+\small
+\begin{tabularx}{\textwidth}{L{0.9cm}YL{4.2cm}}
+\toprule
+\theadrow\thd{Cat.} & \thd{Descrizione} & \thd{Programma di qualifica}\\
+\midrule
+A & Prodotto a catalogo senza modifiche, già qualificato con un programma di prove almeno
+  severo quanto quello richiesto dal progetto, ambiente compreso, e prodotto dallo stesso
+  costruttore con gli stessi strumenti e processi. & Nessuno.\\
+B & Prodotto a catalogo senza modifiche, qualificato però con un programma meno severo o
+  diverso da quello richiesto dal progetto. & Qualifica \emph{delta}, decisa caso per
+  caso.\\
+C & Prodotto a catalogo con modifiche di progetto (progetto, parti, materiali, strumenti,
+  processi, procedure, fornitore o costruttore). & Qualifica delta o completa, decisa caso
+  per caso secondo l'impatto della modifica.\\
+D & Prodotto progettato e sviluppato ex novo. & Qualifica completa.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{I modelli secondo l'ECSS}
+\label{sec:modelli-tipi-ecss}
+
+L'handbook descrive i modelli usati nel processo di verifica. Possono essere fisici,
+virtuali (simulatori software e modelli analitici) o una combinazione dei due (modelli
+ibridi); sono mantenuti in configurazione controllata, tranne quelli usati per lo sviluppo
+\cite[§5.2.5.2.1, p.~28]{ecss-e-hb-10-02a}. Le linee guida sono
+\enquote{\foreignlanguage{english}{relevant mainly to flight elements}}
+\cite[§5.2.5.1, p.~28]{ecss-e-hb-10-02a}. Tre modelli contano più degli altri per le fasi
+iniziali: il modello di sviluppo, il modello ingegneristico e il modello protoflight. Sono
+definiti nei riquadri che seguono; gli altri modelli descritti dall'handbook sono riassunti
+nella \cref{tab:modelli-ecss}, con le sigle senza voce nel glossario scritte per esteso.
+
+\begin{table}[!htbp]
+\centering
+\caption{Altri modelli descritti dall'ECSS-E-HB-10-02A (sintesi in italiano). Fonte:
+\cite[§5.2.5.2, pp.~28--31; Tab.~5-2, pp.~32--33]{ecss-e-hb-10-02a}.}
+\label{tab:modelli-ecss}
+\small
+\begin{tabularx}{\textwidth}{L{3.6cm}YL{1.4cm}}
+\toprule
+\theadrow\thd{Modello} & \thd{Scopo e rappresentatività} & \thd{Pagina}\\
+\midrule
+Mock-up (MU) & Supporto alla definizione del progetto: architettura, configurazione,
+  interfacce, fattori umani, disposizione. Bassa o alta fedeltà; può essere aggiornato per
+  incrementi. & p.~28\\
+Structural Model (SM) & Pienamente rappresentativo per gli aspetti strutturali; qualifica
+  del progetto strutturale e correlazione dei modelli matematici. & p.~29\\
+Thermal Model (ThM) & Pienamente rappresentativo per le proprietà termiche; qualifica del
+  progetto termico. & p.~29\\
+Structural-Thermal Model (STM) & Unisce gli scopi di SM e ThM. & p.~29\\
+Electrical and Functional Model (EFM) & Rappresentativo in termini elettrici e software;
+  prove funzionali e di interfaccia, indagine dei modi di guasto. A volte detto modello di
+  integrazione. & p.~29\\
+Engineering Qualification Model (EQM) & Riflette in pieno il progetto finale salvo lo
+  standard delle parti; qualifica delle prestazioni funzionali e prove EMC. & p.~29\\
+Qualification Model (QM) & Riflette il progetto finale in tutti gli aspetti; prove
+  complete di qualifica funzionale e ambientale. Non è destinato al volo. & p.~30\\
+Life Test Model (LTM) & Dimostra con prove la vita richiesta; richiesto per i meccanismi
+  in un approccio protoflight con molti cicli di funzionamento. & p.~30\\
+Flight Model (FM) & Il prodotto finale di volo; prove formali di accettazione. & p.~30\\
+Flight Spare (FS) & Il ricambio di volo; prove formali di accettazione. & p.~30\\
+Modelli virtuali e ibridi & Simulatori software o combinazioni di software e hardware; la
+  composizione può cambiare durante il ciclo di vita. & p.~31\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{definizione}{Modello di sviluppo (ingl.\ \emph{Development Model}, DM)}{ECSS-E-HB-10-02A~\cite[§5.2.5.2.3, p.~28]{ecss-e-hb-10-02a}}
+\label{def:modelli-dm}
+\testooriginale{In general the Development Models are used in the development areas of new
+design or where substantial redesign is performed. They are applicable to every type of
+product (e.g. electronic box, mechanisms, structural parts and thermal equipment) and can be
+subjected to functional and/or environmental testing. [\ldots] The DM is sometimes also
+called Bread Board model (BB)}
+\traduzione In generale i modelli di sviluppo si usano nelle aree di sviluppo di un progetto
+nuovo o dove si fa una riprogettazione sostanziale. Si applicano a ogni tipo di prodotto
+(per esempio scatole elettroniche, meccanismi, parti strutturali, apparecchiature termiche)
+e possono essere sottoposti a prove funzionali e/o ambientali. [\ldots] Il \gls{dm} è a volte
+chiamato anche modello breadboard (BB).
+\end{definizione}
+
+\begin{definizione}{Modello ingegneristico (ingl.\ \emph{Engineering Model}, EM)}{ECSS-E-HB-10-02A~\cite[§5.2.5.2.9, p.~29]{ecss-e-hb-10-02a}}
+\label{def:modelli-em}
+\testooriginale{The Engineering Model is flight representative in form, fit and function,
+without high reliability parts and usually without full redundancy. The Engineering Model
+is used for functional qualification, failure survival demonstration (and parameter drift
+checking if military parts are used). The Engineering Model is also used for final
+validation of test facilities and GSE and the related procedures.}
+\traduzione Il modello ingegneristico è rappresentativo del volo per forma, ingombro e
+funzione, senza parti ad alta affidabilità e di solito senza ridondanza completa. Si usa per
+la qualifica funzionale, la dimostrazione di sopravvivenza ai guasti (e il controllo della
+deriva dei parametri se si usano parti militari). Si usa anche per la validazione finale
+delle strutture di prova, delle attrezzature di supporto a terra (GSE) e delle relative
+procedure.
+\end{definizione}
+
+\begin{definizione}{Modello protoflight (ingl.\ \emph{Proto-Flight Model}, PFM)}{ECSS-E-HB-10-02A~\cite[§5.2.5.2.13, p.~30]{ecss-e-hb-10-02a}}
+\label{def:modelli-pfm}
+\testooriginale{The Proto-Flight Model is the flight end product on which a partial or
+complete protoflight qualification test campaign is performed before flight. The protoflight
+models only see acceptance or protoflight test levels and durations as specified in
+ECSS-E-ST-10-03.}
+\traduzione Il modello protoflight è il prodotto finale di volo sul quale, prima del volo,
+si esegue una campagna di prove di qualifica protoflight, parziale o completa. I modelli
+protoflight sono sottoposti soltanto ai livelli e alle durate di prova di accettazione o
+protoflight specificati nella ECSS-E-ST-10-03.
+\end{definizione}
+
+\begin{attenzione}[DM non è sempre development model]
+  Nel vocabolario ECSS \gls{dm} è il \emph{development model}. Nel NASA SEH la stessa sigla
+  indica il \emph{Data Management} \cite[p.~151]{nasa-seh-2016}. In un documento che cita
+  entrambe le istituzioni la sigla va sciolta.
+\end{attenzione}
+
+
+
+% -----------------------------------------------------------------------------
+\section{Prototype, protoflight, ibrida: le tre filosofie}
+\label{sec:modelli-protoflight}\index{Protoflight}
+
+L'handbook descrive tre filosofie principali e una variante con modelli virtuali
+\cite[§5.2.5.3.2--5.2.5.3.5, pp.~35--39]{ecss-e-hb-10-02a}. Per ciascuna indica a quali
+progetti si applica, vantaggi e svantaggi (\cref{tab:modelli-filosofie}).
+
+\paragraph{Filosofia prototype.}
+Si usa \enquote{\foreignlanguage{english}{in projects for which all affordable measures are
+taken to achieve minimum risk}} \cite[§5.2.5.3.2, p.~35]{ecss-e-hb-10-02a}. Le
+caratteristiche tipiche di questi progetti sono: progetto nuovo o complesso, impossibilità
+di recupero o riparazione dopo il lancio, requisiti di missione speciali. Fa largo uso dei
+modelli descritti sopra. Lo svantaggio è il costo elevato.
+
+\paragraph{Filosofia protoflight.}
+È la filosofia con meno modelli, e per questo ha condizioni precise.
+
+\begin{concettochiave}{Le condizioni della filosofia protoflight}
+  \testooriginale{This approach is applied to projects whose characteristics are: a. no
+  critical technology is employed in the design, b. qualified products are extensively used,
+  and c. compromise is permitted to reduce cost by accepting a moderate level of risk.}
+  \traduzione Questo approccio si applica a progetti con queste caratteristiche: a.~nel
+  progetto non si impiega alcuna tecnologia critica; b.~si usano in modo esteso prodotti
+  qualificati; c.~è ammesso un compromesso per ridurre i costi accettando un livello di
+  rischio moderato.\par
+  Fonte: \cite[§5.2.5.3.3, p.~37]{ecss-e-hb-10-02a}. Le tre condizioni sono una verifica
+  utile: un progetto con tecnologie critiche non soddisfa la condizione~a. Le tecnologie
+  critiche si identificano in Fase~A (\enquote{\foreignlanguage{english}{Identify critical
+  technologies and propose pre-development activities}}, \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c});
+  la maturità tecnologica è trattata nel \cref{cap:maturita-tecnologica}.
+\end{concettochiave}
+
+L'approccio protoflight puro si basa su un solo modello, che vola dopo una campagna di
+qualifica protoflight e di accettazione \cite[§5.2.5.3.3, p.~37]{ecss-e-hb-10-02a}. Il
+vantaggio è il costo più basso. Gli svantaggi sono quattro: rischio maggiore, attività in
+serie sullo stesso modello, qualifica e accettazione mescolate, nessun ricambio per
+l'integrazione.
+
+\paragraph{Filosofia ibrida.}
+\enquote{\foreignlanguage{english}{The hybrid philosophy is a compromise between prototype
+and protoflight approaches}} \cite[§5.2.5.3.4, p.~38]{ecss-e-hb-10-02a}. Si usa quando si
+svolgono attività di qualifica anticipate nelle aree di progetto nuovo o con impatto critico
+sul programma di verifica. Le prove di qualifica specifiche delle aree critiche si fanno su
+modelli dedicati; alla fine vola comunque un modello protoflight, con una campagna di prove
+ridotta rispetto all'approccio protoflight puro. Secondo l'handbook
+\enquote{\foreignlanguage{english}{It represents a good compromise; in fact this is the
+reason why it is often selected}}.
+
+\paragraph{Filosofia ibrida con modelli virtuali.}
+Il sistema parte come rappresentazione numerica pura; i componenti critici sono poi
+sostituiti gradualmente da hardware (breadboard o \gls{em})
+\cite[§5.2.5.3.5, p.~39]{ecss-e-hb-10-02a}. Il vantaggio è un flusso continuo dal progetto
+alla verifica, senza interruzioni per hardware non disponibile. Lo svantaggio:
+\enquote{\foreignlanguage{english}{there always remains a level of uncertainty no matter how
+well the simulation represents the actual final product}}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Le tre filosofie dei modelli a confronto. Fonte:
+\cite[§5.2.5.3.2--5.2.5.3.4, pp.~35--39]{ecss-e-hb-10-02a}.}
+\label{tab:modelli-filosofie}
+\small
+\begin{tabularx}{\textwidth}{L{2.0cm}YYY}
+\toprule
+\theadrow & \thd{Prototype} & \thd{Protoflight} & \thd{Ibrida}\\
+\midrule
+Quando & Progetto nuovo o complesso; nessun recupero o riparazione dopo il lancio;
+  requisiti di missione speciali (p.~35) & Nessuna tecnologia critica; prodotti qualificati
+  in modo esteso; rischio moderato accettato per ridurre i costi (p.~37) & Qualifica
+  anticipata nelle aree di progetto nuovo o con impatto critico sulla verifica (p.~38)\\
+Vantaggi & Rischio basso; attività parallele su modelli diversi; qualifica completata
+  prima dell'accettazione; QM o EQM come ricambi per l'integrazione (p.~35) & Costo più
+  basso (p.~37) & Alcune attività parallele; QM ed EQM come ricambi per l'integrazione, se
+  previsti; adattamento alle date di consegna delle parti ad alta affidabilità
+  (pp.~38--39)\\
+Svantaggi & Costo elevato (p.~35) & Rischio maggiore; attività in serie sullo stesso
+  modello; qualifica e accettazione mescolate; nessun ricambio per l'integrazione (p.~37) &
+  Fra prototype e protoflight per rischi, costi e tempi (p.~38)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Il tipo di progetto orienta la scelta \cite[§5.2.5.3.6, p.~39]{ecss-e-hb-10-02a}. Nei
+progetti unici, tipicamente le missioni scientifiche, la tendenza è verso un approccio
+protoflight puro sostenuto da modelli virtuali. Per una serie di satelliti, come una
+costellazione, si usa di norma un approccio prototype: un QM fa la qualifica completa e i
+modelli di volo ricorrenti vedono solo una campagna di accettazione limitata.
+
+% -----------------------------------------------------------------------------
+\section{I tipi di hardware secondo la NASA}
+\label{sec:modelli-nasa}\index{Breadboard}\index{Unità ingegneristica}
+
+L'espressione \enquote{model philosophy} non compare nel NASA SEH (ricerca sul testo
+estratto). Descrive invece i tipi di
+hardware in un riquadro del processo di verifica \cite[riquadro «Types of Hardware»,
+p.~124]{nasa-seh-2016}, e le forme che un prodotto può assumere durante lo sviluppo:
+simulato, mock-up, descrizione concettuale, unità ingegneristica, prototipo
+\cite[p.~124]{nasa-seh-2016}.
+
+\begin{definizione}{Breadboard}{NASA SEH~\cite[riquadro «Types of Hardware», p.~124]{nasa-seh-2016}}
+\testooriginale{A low fidelity unit that demonstrates function only without considering form
+or fit in the case of hardware or platform in the case of software. It often uses commercial
+and/or ad hoc components and is not intended to provide definitive information regarding
+operational performance.}
+\traduzione Un'unità a bassa fedeltà che dimostra solo la funzione, senza considerare forma
+o ingombro nel caso dell'hardware, o la piattaforma nel caso del software. Usa spesso
+componenti commerciali e/o realizzati ad hoc e non ha lo scopo di fornire informazioni
+definitive sulle prestazioni operative.
+\end{definizione}
+Il glossario dello stesso manuale ha un testo leggermente diverso:
+\enquote{\foreignlanguage{english}{without respect to form or fit}} invece di
+\enquote{\foreignlanguage{english}{without considering form or fit}}
+\cite[App.~B, p.~177]{nasa-seh-2016}. Il significato non cambia.
+
+\begin{definizione}{Unità ingegneristica (ingl.\ \emph{Engineering Unit})}{NASA SEH~\cite[riquadro «Types of Hardware», p.~124]{nasa-seh-2016}}
+\testooriginale{A high fidelity unit that demonstrates critical aspects of the engineering
+processes involved in the development of the operational unit. Engineering test units are
+intended to closely resemble the final product (hardware/software) to the maximum extent
+possible and are built and tested so as to establish confidence that the design will
+function in the expected environments. In some cases, the engineering unit will become the
+final product, assuming proper traceability has been exercised over the components and
+hardware handling.}
+\traduzione Un'unità ad alta fedeltà che dimostra aspetti critici dei processi di
+ingegneria coinvolti nello sviluppo dell'unità operativa. Le unità ingegneristiche di prova
+devono somigliare il più possibile al prodotto finale (hardware/software) e sono costruite e
+provate per stabilire la fiducia che il progetto funzionerà negli ambienti previsti. In
+alcuni casi l'unità ingegneristica diventa il prodotto finale, a condizione che sia stata
+mantenuta un'adeguata tracciabilità dei componenti e della manipolazione dell'hardware.
+\end{definizione}
+Anche qui il glossario ha un testo leggermente diverso:
+\enquote{\foreignlanguage{english}{assuming that proper traceability}} invece di
+\enquote{\foreignlanguage{english}{assuming proper traceability}}
+\cite[App.~B, p.~181]{nasa-seh-2016}. Il significato non cambia.
+
+Gli altri tipi del riquadro sono \cite[p.~124]{nasa-seh-2016}:
+\begin{description}
+  \item[Brassboard:] unità funzionale a media fedeltà, che usa quanto più possibile hardware
+        e software operativo e comincia ad affrontare i problemi di scala; può operare in
+        ambienti operativi simulati per valutare le funzioni critiche.
+  \item[Prototype Unit:] dimostra forma, ingombro e funzione a una scala ritenuta
+        rappresentativa del prodotto finale nel suo ambiente operativo.
+  \item[Qualification Unit:] identica all'unità di volo, esposta agli estremi dei criteri
+        ambientali; di solito non vola.
+  \item[Protoflight Unit:] \enquote{\foreignlanguage{english}{In projects that will not
+        develop a qualification unit, the flight unit may be designated as a protoflight
+        unit and a limited version of qualification test ranges will be applied. This unit
+        will be flown.}}
+  \item[Flight Unit:] il prodotto finale che vola; di solito passa prove di livello di
+        accettazione.
+\end{description}
+
+\subsection{Breadboard e unità ingegneristiche in Fase A}
+
+Il riquadro della Fase~A del NASA SEH elenca, fra le attività tipiche legate
+all'architettura di missione, \enquote{\foreignlanguage{english}{Develop breadboards,
+engineering units or models identify and reduce high risk concepts}} (testo originale,
+senza \enquote{to}) \cite[§3.4, p.~24]{nasa-seh-2016}. La descrizione della fase aggiunge
+che i progetti concettuali e le analisi, \enquote{\foreignlanguage{english}{including
+engineering units and physical models, as appropriate}}, mostrano più dettaglio
+ingegneristico che nella Pre-Fase~A \cite[§3.4, p.~25]{nasa-seh-2016}. Per la NASA,
+quindi, costruire hardware di sviluppo in Fase~A serve a ridurre il rischio dei concetti.
+
+\richiamo{sec:ciclo-fasi-nasa}{Le fasi NASA, da Pre-Fase~A a Fase~F, e lo scopo della
+Fase~A sono descritti nel capitolo sul ciclo di vita.}
+\richiamo{sec:maturita-trl-nasa}{La scala TRL della NASA usa gli stessi termini
+(breadboard, prototipo) per descrivere i livelli di maturità
+\cite[App.~G, Fig.~G.4-1, p.~211]{nasa-seh-2016}.}
+
+\begin{attenzione}[i nomi dei modelli non sono universali]
+  Lo dice la NASA stessa, a proposito dei livelli di maturità:
+  \enquote{\foreignlanguage{english}{everyone knows what a breadboard is, but not everyone
+  has the same definition}} \cite[App.~G, p.~210]{nasa-seh-2016}. Per questo lo schema del
+  piano di verifica e validazione chiede di definire i termini usati:
+  \enquote{\foreignlanguage{english}{A definition of what is meant by these terms needs to be
+  included to ensure clear understanding of the expected pedigree of each type of test
+  article}} \cite[App.~I, p.~219]{nasa-seh-2016}.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{ECSS e NASA: una corrispondenza indicativa}
+\label{sec:modelli-corrispondenza}
+
+La \cref{tab:modelli-ecss-nasa} accosta i modelli ECSS e i tipi di hardware NASA. È una
+\textbf{corrispondenza indicativa} costruita dagli autori sul confronto dei testi: nessuna
+delle due fonti la propone. Ogni colonna ha la propria fonte.
+
+\begin{table}[!htbp]
+\centering
+\caption{Modelli ECSS e tipi di hardware NASA: corrispondenza indicativa. Colonna ECSS:
+\cite[§5.2.5.2, pp.~28--30]{ecss-e-hb-10-02a}. Colonna NASA:
+\cite[riquadro «Types of Hardware», p.~124]{nasa-seh-2016}. Colonna note: analisi degli
+autori.}
+\label{tab:modelli-ecss-nasa}
+\small
+\begin{tabularx}{\textwidth}{L{3.1cm}L{3.0cm}Y}
+\toprule
+\theadrow\thd{ECSS-E-HB-10-02A} & \thd{NASA SEH} & \thd{Note (analisi degli autori)}\\
+\midrule
+\gls{dm}, detto anche Bread Board model (BB) & Breadboard & L'handbook ECSS usa il nome
+  breadboard come sinonimo. La NASA qualifica il breadboard come \enquote{low fidelity} e
+  \enquote{function only}; la descrizione ECSS del DM (§5.2.5.2.3) non usa questi
+  termini.\\
+--- & Brassboard & \valnoeq{} nell'elenco dei modelli ECSS.\\
+\gls{em} & Engineering Unit & Differenza: per l'ECSS l'EM è
+  \enquote{\foreignlanguage{english}{flight representative in form, fit and function}};
+  per la NASA l'unità ingegneristica è \enquote{\foreignlanguage{english}{fully functional
+  but may not be same form/fit}} (p.~124).\\
+QM & Qualification Unit & ECSS: \enquote{\foreignlanguage{english}{not intended to be used for
+  flight}} (p.~30); NASA: \enquote{\foreignlanguage{english}{will typically not be
+  flown}}.\\
+\gls{pfm} & Protoflight Unit & Entrambi volano. ECSS: campagna di qualifica protoflight
+  parziale o completa; NASA: \enquote{\foreignlanguage{english}{a limited version of
+  qualification test ranges}}.\\
+FM & Flight Unit & Entrambi passano prove di accettazione (ECSS: formali, funzionali e
+  ambientali; NASA: \enquote{\foreignlanguage{english}{typically}}).\\
+--- (filosofia \emph{prototype}) & Prototype Unit & Falso amico: per l'ECSS
+  \enquote{prototype} è una filosofia (\cref{sec:modelli-protoflight}); per la NASA è
+  un'unità.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{insintesi}
+  \begin{itemize}
+    \item La filosofia dei modelli è la definizione del numero ottimale e delle
+          caratteristiche dei modelli fisici necessari alla verifica, con la pianificazione
+          più breve e un bilanciamento di costi e rischi
+          \cite[§3.2.6, p.~9]{ecss-e-hb-10-02a}.
+    \item L'handbook raccomanda (\enquote{should}) di definirla e congelarla in Fase~A o~B
+          \cite[p.~18]{ecss-e-hb-10-02a}; la ECSS-M-ST-10C la colloca nei compiti di Fase~A,
+          nella PRR, in Fase~B e nella PDR \cite[pp.~22--24]{ecss-m-st-10c}.
+    \item La scelta è sempre un equilibrio fra costo, tempo e rischio accettabile; lo stato
+          di sviluppo (tecnologie nuove, eredità) è il punto di partenza
+          \cite[pp.~34--35]{ecss-e-hb-10-02a}.
+    \item La filosofia protoflight presuppone nessuna tecnologia critica, uso esteso di
+          prodotti qualificati e rischio moderato accettato; la prototype minimizza il
+          rischio a costo elevato; l'ibrida sta in mezzo ed è spesso scelta
+          \cite[pp.~35--38]{ecss-e-hb-10-02a}.
+    \item La NASA indica breadboard, unità ingegneristiche o modelli in Fase~A per
+          identificare e ridurre i concetti ad alto rischio \cite[p.~24]{nasa-seh-2016}.
+    \item I nomi dei modelli ECSS e NASA si somigliano ma non coincidono: ogni progetto
+          deve definire i termini che usa \cite[p.~219]{nasa-seh-2016}.
+  \end{itemize}
+\end{insintesi}

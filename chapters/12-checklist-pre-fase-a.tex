@@ -1,0 +1,806 @@
+% =============================================================================
+%  Checklist prima della Fase A
+%  Proprietario: orchestratore. Vedi notes/registro.md per concetti, fonti e label.
+%  Nessun concetto proprio: ogni voce rimanda al paragrafo proprietario (\richiamo) e
+%  cita la fonte con la pagina. Ogni affermazione e citazione e' registrata in
+%  notes/int-verifica.md (testo | fonte | §/pagina | citazione | esito).
+%  Fonti web senza sezioni (comunicati): localizzatore "corpo del comunicato".
+% =============================================================================
+\chapter{Checklist prima della Fase A}
+\label{cap:checklist-pre-fase-a}
+
+\chapterintro{Questo capitolo non introduce concetti nuovi. Raccoglie in forma di domande
+le indicazioni dei capitoli precedenti che servono prima di entrare nella fase di
+fattibilità. Ogni voce dichiara il tipo di enunciato, cita la fonte con la pagina e rimanda
+al paragrafo che la spiega. L'ultima sezione applica la checklist a un dimostratore laser a
+energia diretta, usando solo i fatti pubblici riportati nei capitoli sulla maturità
+tecnologica e sui casi di studio.}
+
+% -----------------------------------------------------------------------------
+\section{Come usare la checklist}
+\label{sec:check-uso}
+
+\paragraph{Quale momento.} Il titolo parla di \enquote{Fase~A} senza scegliere
+un'istituzione. Per la NASA il momento è la fine della Pre-Phase~A:
+\enquote{\foreignlanguage{english}{The purpose of Pre-Phase A is to produce a broad spectrum
+of ideas and alternatives for missions from which new programs/projects can be selected.}}
+\cite[§3.3, p.~21]{nasa-seh-2016}. Per l'ECSS è la fine della Fase~0 (\emph{Mission
+analysis/needs identification}), che precede la Fase~A (\emph{Feasibility})
+\cite[§4.4.1, p.~19]{ecss-m-st-10c}. Le due fasi non coincidono: l'accostamento è una
+corrispondenza indicativa, con fonte per colonna, nella \cref{tab:ciclo-nasa-ecss}. Il
+PMBOK~7 non ha una fase con questo nome: le sue voci valgono per l'avvio del progetto in
+qualunque approccio (\cref{sec:ciclo-pmbok}).
+
+\richiamo{sec:ciclo-confronto}{Fasi e revisioni NASA ed ECSS a confronto.}
+
+\paragraph{Che cosa contiene una voce.} Ogni voce ha quattro elementi:
+\begin{enumerate}
+  \item una \textbf{domanda} a cui rispondere prima di entrare nella Fase~A;
+  \item il \textbf{tipo di enunciato} della fonte (\cref{sec:intro-fonti}):
+        \textsf{N} requisito normativo (ECSS, \emph{shall}); \textsf{L} raccomandazione o
+        linea guida (handbook, PMBOK, articoli); \textsf{P} pratica osservata (GAO, CRS);
+        \textsf{A} affermazione aziendale o governativa; \textsf{Au} analisi degli autori
+        di questo handbook;
+  \item la \textbf{fonte}, con paragrafo e pagina;
+  \item il \textbf{rimando} al paragrafo del capitolo che tratta il concetto.
+\end{enumerate}
+Il tipo di enunciato conta per la risposta. Un requisito ECSS vale se il contratto rende
+applicabile la norma. Una linea guida NASA non è una direttiva, come dichiara lo stesso
+manuale: \enquote{\foreignlanguage{english}{Finally, it should be noted that this handbook
+provides top-level guidance for good systems engineering practices; it is not intended in
+any way to be a directive.}} \cite[Preface, p.~viii]{nasa-seh-2016}. Una pratica osservata
+dal GAO descrive ciò che è successo nei programmi esaminati.
+
+\paragraph{Una risposta negativa è un rischio, non un fallimento.} Nel riquadro del
+libro sull'ICSM che descrive il contenuto della \emph{Feasibility Evidence Description},
+l'evidenza di fattibilità deve fra l'altro risolvere tutti i rischi principali, trattando
+le carenze di evidenza come rischi e coprendole con piani di gestione del rischio
+\cite[risguardo \enquote{Feasibility Evidence Description Content}]{boehm-2014-icsm}. Applicato
+alla checklist (analisi degli autori): ogni \enquote{no} e ogni \enquote{non so} va
+scritto nel registro dei rischi del progetto, con un responsabile e una data, invece di
+essere nascosto.
+
+\richiamo{sec:rischio-icsm}{L'evidenza di fattibilità e le lacune di evidenza trattate come
+rischi.}
+
+La \cref{fig:check-uso} riassume questo uso della checklist.
+
+\input{figures/12-check-uso}
+
+\begin{attenzione}[che cosa la checklist non è]
+  La checklist non è una norma e non è completa. Raccoglie solo ciò che le fonti della
+  cartella dicono; dove le fonti tacciono lo segnala con \TBC{} o \TBW{}, con
+  l'identificativo del punto aperto (\cref{app:D}) e con un rimando alla lacuna
+  dell'\cref{app:C}. L'ordine e il raggruppamento delle voci sono una scelta degli autori.
+  Nessuna fonte usa il termine \emph{derisking} (lacuna G-19): il termine è del
+  documento, spiegato nel \cref{cap:introduzione}.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Le voci della checklist}
+\label{sec:check-voci}
+
+Le voci sono raggruppate per tema, nell'ordine dei capitoli. La \cref{tab:check-lista}, a
+fine sezione, le riepiloga con la loro traccia.
+
+\subsection{Incertezza e ambiente d'impiego}
+\label{sec:check-incertezza}
+
+\begin{itemize}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em,align=left]
+  \item[\textbf{C-01}] \textbf{Abbiamo dato un nome a ogni incertezza principale del
+        programma (volatilità, incertezza, complessità o ambiguità) prima di scegliere il
+        rimedio?} \textsf{L}. Bennett e Lemoine propongono un rimedio diverso per ogni
+        componente: riserve e agilità per la volatilità, informazione per l'incertezza,
+        ristrutturazione per la complessità, sperimentazione per l'ambiguità
+        \cite[Tab.~1, p.~3]{bennett-lemoine-2014}. Gli autori avvertono:
+        \enquote{\foreignlanguage{english}{Failure to use the right label will lead to a
+        misallocation of what could be considerable corporate resources.}}
+        \cite[p.~2]{bennett-lemoine-2014}. La fonte è una bozza non corretta e non tratta
+        programmi di sviluppo.
+        \richiamo{sec:compl-vuca-rimedi}{I rimedi per componente e la loro sintesi in
+        tabella.}
+  \item[\textbf{C-02}] \textbf{Sappiamo in quale ambiente il sistema dovrà dimostrare di
+        servire, e quanto è diverso dal laboratorio e dal poligono?} \textsf{L},
+        \textsf{P}. Per la NASA
+        \enquote{\foreignlanguage{english}{Validation of a product shows that the product
+        accomplishes the intended purpose in the intended environment---that it meets the
+        expectations of the customer and other stakeholders as shown through performance
+        of a test, analysis, inspection, or demonstration.}}
+        \cite[§2.4, p.~11]{nasa-seh-2016}. Il CRS riporta un caso in cui il divario fra
+        poligono e ambiente tattico è emerso tardi (\cref{sec:check-dew}).
+        \richiamo{sec:compl-lab-tattico}{Laboratorio e ambiente tattico; validazione
+        nell'ambiente previsto.}
+\end{itemize}
+
+\subsection{Ciclo di vita e punti di decisione}
+\label{sec:check-ciclo}
+
+\begin{itemize}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em,align=left]
+  \item[\textbf{C-03}] \textbf{Abbiamo esplorato un ventaglio ampio di alternative, con
+        un'attenzione mirata alle aree ad alto rischio o ad alto sviluppo tecnologico?}
+        \textsf{L}. È lo scopo della Pre-Phase~A NASA, citato sopra
+        \cite[§3.3, p.~21]{nasa-seh-2016}; il lavoro può comprendere esami mirati delle
+        aree ad alto rischio, e l'accento è sulla fattibilità, non sull'ottimo
+        \cite[§3.3, pp.~21, 23]{nasa-seh-2016}.
+        \richiamo{sec:ciclo-nasa-prea}{Scopo e attività tipiche della Pre-Phase~A.}
+  \item[\textbf{C-04}] \textbf{Sono definiti i punti di decisione, chi decide e con quali
+        criteri di passaggio?} \textsf{L}. Nel ciclo NASA
+        \enquote{\foreignlanguage{english}{Phase boundaries are defined so that they
+        provide natural points for \enquote{go} or \enquote{no-go} decisions.}}
+        \cite[§3.0, p.~17]{nasa-seh-2016}. Nella norma ECSS il cliente decide il passaggio
+        di fase sulla base dell'esito della revisione di fine fase (requisito
+        \textsf{N}, \cite[§5.4, p.~34]{ecss-m-st-10c}).
+        \richiamo{sec:ciclo-kdp}{Key Decision Point e decisioni go/no-go; requisiti ECSS
+        sulle fasi in \cref{sec:ciclo-ecss-requisiti}.}
+  \item[\textbf{C-05}] \textbf{Le decisioni che bloccano gran parte del costo del ciclo di
+        vita sono prese con le informazioni necessarie?} \textsf{L}. Il NASA SEH osserva
+        che \enquote{\foreignlanguage{english}{FIGURE 2.5-1 shows that the life cycle costs
+        of a program or project tend to get \enquote{locked in} early in design and
+        development.}} \cite[§2.5, p.~12]{nasa-seh-2016}. La figura è di provenienza esterna
+        (Defense Acquisition University secondo il testo, INCOSE secondo la didascalia:
+        lacuna G-15).
+        \richiamo{sec:ciclo-costi}{Perché le prime fasi contano di più.}
+  \item[\textbf{C-06}] \textbf{Abbiamo scelto l'approccio di sviluppo (predittivo, ibrido,
+        adattivo) motivandolo fattore per fattore?} \textsf{L}. Il PMBOK~7 raggruppa i
+        fattori di scelta in prodotto, progetto e organizzazione
+        \cite[§2.3.4, p.~116]{pmbok-7}; per un prodotto innovativo con requisiti di
+        sicurezza e forte regolamentazione i fattori tirano in direzioni opposte
+        \cite[§2.3.4.1, pp.~117--118]{pmbok-7}.
+        \richiamo{sec:ciclo-pmbok-scelta}{Come scegliere l'approccio secondo il PMBOK~7.}
+  \item[\textbf{C-07}] \textbf{Abbiamo deciso e documentato che cosa adattare (tailoring),
+        e su quale base?} \textsf{N}, \textsf{L}. Nella norma ECSS
+        \enquote{\foreignlanguage{english}{Each customer shall specify by tailoring the
+        minimum requirements within the applicable standards necessary for his supplier(s)
+        to achieve the project objectives.}} \cite[§5.1.2~d, p.~29]{ecss-m-st-10c}. Il NASA
+        SEH distingue \emph{tailoring} e \emph{customization}
+        \cite[§3.11.1, p.~34]{nasa-seh-2016}; il PMBOK~7 dedica al \emph{tailoring} una
+        sezione della Guida \cite[sez.~3, pp.~197--216]{pmbok-7}. Le tre accezioni non
+        coincidono e la definizione ECSS manca (\TBW[Q-12-001 | definizione ECSS di \emph{tailoring}: il
+        glossario ECSS non è nella cartella (lacuna G-06) | testo della definizione di \emph{tailoring} nel
+        glossario ECSS | ECSS-S-ST-00-01 \emph{ECSS system -- Glossary of terms}, riferimento
+        normativo di ECSS-M-ST-10C (§2, p.~9; §3.1, p.~10)], lacuna G-06).
+        \richiamo{sec:ciclo-tailoring}{Adattare il ciclo di vita al progetto: NASA, ECSS,
+        PMBOK~7.}
+\end{itemize}
+
+\subsection{Maturità tecnologica e transizione}
+\label{sec:check-maturita}
+
+\begin{itemize}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em,align=left]
+  \item[\textbf{C-08}] \textbf{Esiste un processo di valutazione tecnologica, avviato
+        adesso e non a ridosso della PDR?} \textsf{L}. Per la NASA
+        \enquote{\foreignlanguage{english}{It is extremely important that a TA process be
+        defined at the beginning of the program/project and that it be performed at the
+        earliest possible stage (concept development) and throughout the program/project
+        through PDR.}} \cite[App.~G, §G.2, p.~207]{nasa-seh-2016}.
+        \richiamo{sec:maturita-ta-pre-a}{Che cosa serve prima della Pre-Phase~A.}
+  \item[\textbf{C-09}] \textbf{Abbiamo elencato le tecnologie critiche?} \textsf{P},
+        \textsf{L}. Secondo il GAO, identificarle il prima possibile aiuta a capire quali
+        tecnologie devono riuscire per soddisfare il bisogno operativo e avvia la
+        valutazione della loro maturità; dal 2018, 11 programmi MTA sono partiti senza
+        identificarle \cite[p.~22]{gao-26-108457}. Fra i compiti della Fase~A ECSS c'è
+        \enquote{\foreignlanguage{english}{Identify critical technologies and propose
+        pre-development activities.}} (testo descrittivo, clausola~4)
+        \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}.
+        \richiamo{sec:maturita-gao-2026-mta}{Tecnologie critiche e programmi rapidi
+        secondo il GAO; per l'ECSS vedi \cref{sec:maturita-ecss}.}
+  \item[\textbf{C-10}] \textbf{Ogni elemento della scomposizione di prodotto ha un TRL,
+        con la scala dichiarata e i termini definiti?} \textsf{L}. Il SEH chiede di
+        valutare dai componenti verso l'alto e di prendere il minimo come TRL del sistema;
+        un elemento già usato, in una nuova architettura o in un nuovo ambiente, riparte da
+        TRL~5; l'integrazione va considerata a parte
+        \cite[App.~G, pp.~209, 212--213]{nasa-seh-2016}. Le scale NASA e DOD non vanno
+        fuse.
+        \richiamo{sec:maturita-trl-integrazione}{Il TRL di un sistema e l'integrazione; le
+        scale a confronto in \cref{tab:maturita-trl}.}
+  \item[\textbf{C-11}] \textbf{Quale maturità chiediamo prima dell'impegno sullo sviluppo,
+        e da quale fonte prendiamo la soglia?} \textsf{L}, \textsf{P}. Le soglie hanno
+        contesti precisi: TRL~6 per integrare una tecnologia in un processo di ingegneria
+        dei sistemi \cite[App.~B, p.~195]{nasa-seh-2016}; per il GAO
+        \enquote{\foreignlanguage{english}{Leading practices call for programs to have
+        mature technologies prior to beginning development.}}
+        \cite[Highlights]{gao-26-108457}, con TRL~7 come esempio di maturità all'avvio
+        dello sviluppo del prodotto \cite[p.~24]{gao-26-108457}. Nessuna fonte dà una soglia
+        generale per un progetto critico fuori da questi contesti
+        \TBC[Q-12-002 | soglia di TRL per l'avvio dello sviluppo fuori dai contesti NASA, DOD e
+        GAO: nessuna fonte nella cartella (lacuna G-27) | una fonte che indichi una soglia di
+        TRL per un progetto critico di piccola dimensione, con il suo contesto | da
+        individuare].
+        \richiamo{sec:maturita-gao-soglie}{Quale TRL al momento dell'impegno; il riquadro
+        \enquote{Le soglie non sono universali} in \cref{sec:maturita-progetto-critico}.}
+  \item[\textbf{C-12}] \textbf{Il piano contiene riserve di costo e di tempo per far
+        maturare le tecnologie?} \textsf{L}. Il SEH attribuisce gran parte
+        dell'incertezza iniziale alla scarsa comprensione della maturità tecnologica e
+        delle riserve necessarie per farla avanzare, e aggiunge:
+        \enquote{\foreignlanguage{english}{Although this uncertainty cannot be eliminated,
+        it can be substantially reduced through the early application of good systems
+        engineering practices focused on understanding the technological requirements; the
+        maturity of the required technology; and the technological advancement required to
+        meet program/project goals, objectives, and requirements.}}
+        \cite[App.~G, §G.1, p.~206]{nasa-seh-2016}.
+        \richiamo{sec:maturita-ta-nasa}{La valutazione tecnologica nel SEH: TMA e AD2.}
+  \item[\textbf{C-13}] \textbf{Per ogni prototipo, è scritto quale decisione futura deve
+        informare e quali dati produrrà?} \textsf{L} (guida DOD riportata dal GAO). Secondo il
+        GAO, la guida del DOD sulla prototipazione afferma che una prototipazione riuscita
+        comincia con una pianificazione efficace, e il GAO prosegue:
+        \enquote{\foreignlanguage{english}{Planning should include a clear articulation of
+        the problem or need to be addressed, a description of the future decision to be
+        made, the data to be generated by the project, and an explanation of how the data
+        will be used to inform a future decision.}} \cite[p.~8]{gao-23-105868}. La guida
+        non è nella cartella (lacuna G-24).
+        \richiamo{sec:maturita-prototipo}{Il prototipo come strumento.}
+  \item[\textbf{C-14}] \textbf{Se il dimostratore dovrà diventare un programma, sono già
+        individuati il partner di transizione e la forma dell'accordo?} \textsf{P},
+        \textsf{L}. Il GAO scrive: \enquote{\foreignlanguage{english}{For prototypes that a
+        military department expects to eventually transition to a new or existing
+        acquisition program, it needs to identify a transition partner that can support
+        the further development of the new technology.}} \cite[Highlights]{gao-23-105868-hl}.
+        Secondo il GAO, la versione~2.0 della guida DOD chiedeva un accordo di transizione
+        entro il primo anno del progetto \cite[p.~24, nota~26]{gao-23-105868}.
+        \richiamo{sec:maturita-valle}{La \enquote{valle della morte}; le pratiche osservate
+        sui programmi DE in \cref{sec:casi-gao}.}
+\end{itemize}
+
+\subsection{Alternative e trade-off}
+\label{sec:check-trade}
+
+\begin{itemize}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em,align=left]
+  \item[\textbf{C-15}] \textbf{Gli studi di trade-off precedono le decisioni di progetto
+        del sistema?} \textsf{L}. Il SEH lo scrive fra parentesi:
+        \enquote{\foreignlanguage{english}{(Trade studies should precede---rather than
+        follow---system design decisions.)}} \cite[§3.4, p.~25]{nasa-seh-2016}.
+        \richiamo{sec:trade-nasa-precedere}{Prima le alternative, poi la decisione.}
+  \item[\textbf{C-16}] \textbf{Teniamo aperte più alternative dove la fattibilità non è
+        ancora stabilita, e sappiamo quanto costa tenerle aperte?} \textsf{L}. Il terzo
+        principio della SBCE si intitola \emph{Establish Feasibility before Commitment}
+        \cite[sez.\ \enquote{Principle 3 --- Establish Feasibility before
+        Commitment}]{sobek-1999-sbce}: restringere gli insiemi di soluzioni gradualmente,
+        aumentando il dettaglio, e impegnarsi solo quando la fattibilità è stabilita
+        \cite[sez.\ \enquote{Narrow Sets Gradually While Increasing Detail}]{sobek-1999-sbce}. Gli
+        autori studiano però un prodotto maturo con tecnologia provata, e nessuna fonte
+        quantifica il costo di alternative hardware in parallelo
+        \TBC[Q-12-003 | costo delle alternative hardware in parallelo: nessuna fonte nella
+        cartella (lacuna G-28) | dati sul costo di mantenere aperte più alternative hardware,
+        anche a basso TRL, fino alla scelta | da individuare].
+        \richiamo{sec:trade-sbce-principi}{I tre principi della SBCE e i loro limiti in
+        \cref{sec:trade-sbce-limiti}.}
+\end{itemize}
+
+\subsection{Rischio}
+\label{sec:check-rischio}
+
+\begin{itemize}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em,align=left]
+  \item[\textbf{C-17}] \textbf{Esiste una prima valutazione del rischio, e sappiamo come
+        sarà ampliata nella Fase~A?} \textsf{L} (ECSS, testo descrittivo). Fra i compiti
+        della Fase~0 ECSS c'è \enquote{\foreignlanguage{english}{Perform preliminary risk
+        assessment.}} \cite[§4.4.3.2.2, p.~22]{ecss-m-st-10c}; fra quelli della Fase~A
+        \enquote{\foreignlanguage{english}{Elaborate the risk assessment.}}
+        \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}. La norma aggiunge che
+        \enquote{\foreignlanguage{english}{Comprehensive risk assessments are conducted at
+        each major project review.}} \cite[§4.1.6, p.~13]{ecss-m-st-10c}.
+        \richiamo{sec:rischio-ecss}{La valutazione del rischio nelle norme ECSS, fase per
+        fase.}
+  \item[\textbf{C-18}] \textbf{Per i rischi principali sono fissate le soglie che fanno
+        scattare la mitigazione?} \textsf{L}. Nel processo NASA la preparazione alla
+        mitigazione è descritta così: \enquote{\foreignlanguage{english}{This includes
+        selecting the risks that will be mitigated and more closely monitored, identifying
+        the risk level or threshold that will trigger a risk mitigation action plan, and
+        identifying for each risk which stakeholders will need to be informed that a
+        mitigation/contingency action is determined as well as which organizations will
+        need to become involved to perform the mitigation/contingency action.}}
+        \cite[§6.4.1.2.4, p.~143]{nasa-seh-2016}.
+        Il PMBOK~7 lega le soglie di rischio alla propensione al rischio dell'organizzazione
+        \cite[§3.10, p.~76]{pmbok-7}.
+        \richiamo{sec:rischio-nasa}{Il processo di gestione del rischio tecnico; soglie e
+        propensione nel PMBOK~7 in \cref{sec:rischio-pmbok}.}
+  \item[\textbf{C-19}] \textbf{Lo sforzo e il dettaglio di ogni attività sono decisi dal
+        rischio?} \textsf{L} (fonte \emph{software-intensive}). La terza invariante della
+        spirale usa il rischio per rispondere alla domanda \emph{how much is enough} di
+        ogni attività \cite[§2.3, p.~11]{boehm-2000-spiral}; la quarta decide il grado di
+        dettaglio delle specifiche secondo il rischio \cite[§2.4, p.~13]{boehm-2000-spiral}.
+        Il trasferimento all'hardware è un'analisi degli autori (lacuna G-16).
+        \richiamo{sec:rischio-spirale-2000}{La rilettura del 2000 e le sei invarianti; il
+        trasferimento all'hardware in \cref{sec:rischio-trasferibilita}.}
+  \item[\textbf{C-20}] \textbf{Il lavoro nuovo o rischioso è pianificato per primo?}
+        \textsf{L}. Il PMBOK~7 scrive: \enquote{\foreignlanguage{english}{Work that is
+        unique, significant, risky, or novel can be prioritized to reduce the uncertainty
+        associated with project scope at the start of the project before significant
+        investment has taken place.}} \cite[§2.4.2.1, p.~131]{pmbok-7}.
+        \richiamo{sec:pianif-pmbok}{Affrontare prima il lavoro più incerto.}
+  \item[\textbf{C-21}] \textbf{Abbiamo deciso se sviluppare per cicli iterativi o in modo
+        lineare, e con quali cicli di prova con gli utenti?} \textsf{P}, \textsf{L}. Il GAO
+        riferisce che le aziende di riferimento usano cicli iterativi per progettare,
+        validare e consegnare con rapidità prodotti complessi, confronta i due modi di
+        sviluppare in una tabella e raccomanda al DOD di incorporare lo sviluppo iterativo
+        nelle sue politiche \cite[Highlights; pp.~8--9, Tab.~1]{gao-26-108457}.
+        \richiamo{sec:rischio-iterativo}{Sviluppo iterativo e sviluppo lineare secondo il
+        GAO.}
+\end{itemize}
+
+\subsection{Modelli e prove}
+\label{sec:check-modelli}
+
+\begin{itemize}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em,align=left]
+  \item[\textbf{C-22}] \textbf{È proposta una filosofia dei modelli, da congelare entro la
+        Fase~A o~B?} \textsf{L}. L'handbook ECSS raccomanda:
+        \enquote{\foreignlanguage{english}{Model philosophy should be defined and frozen in
+        project Phase A or B.}} \cite[§5.2.1.3.2, p.~18]{ecss-e-hb-10-02a}. La ECSS-M-ST-10C
+        mette la filosofia dei modelli fra le soluzioni da proporre in Fase~A
+        \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}.
+        \richiamo{sec:modelli-filosofia}{Che cos'è la filosofia dei modelli e quando si
+        decide.}
+  \item[\textbf{C-23}] \textbf{Se si pensa a un approccio protoflight, le sue condizioni
+        sono soddisfatte?} \textsf{L}. L'handbook scrive:
+        \enquote{\foreignlanguage{english}{This approach is applied to projects whose
+        characteristics are: a. no critical technology is employed in the design, b.
+        qualified products are extensively used, and c. compromise is permitted to reduce
+        cost by accepting a moderate level of risk.}}
+        \cite[§5.2.5.3.3, p.~37]{ecss-e-hb-10-02a}. Le linee guida riguardano soprattutto
+        gli elementi di volo (lacuna G-32).
+        \richiamo{sec:modelli-protoflight}{Prototype, protoflight, ibrida: le tre
+        filosofie.}
+  \item[\textbf{C-24}] \textbf{Ogni prodotto ha una categoria di eredità (A--D) che ne
+        decide la qualifica?} \textsf{L} (tabella di una norma riprodotta nell'handbook).
+        La Tab.~5-1 di ECSS-E-ST-10-02, riprodotta dall'handbook, classifica i prodotti in
+        quattro categorie, dal prodotto a catalogo già qualificato (A) al prodotto
+        progettato e sviluppato ex novo (D)
+        \cite[§5.2.4.2, Tab.~5-1, p.~25]{ecss-e-hb-10-02a}.
+        \richiamo{tab:modelli-categorie}{Categorie di prodotto secondo l'eredità.}
+  \item[\textbf{C-25}] \textbf{Sono previsti breadboard o unità ingegneristiche per i
+        concetti ad alto rischio?} \textsf{L}. Il riquadro della Fase~A NASA elenca
+        \enquote{\foreignlanguage{english}{Develop breadboards, engineering units or models
+        identify and reduce high risk concepts}} (testo originale, senza \enquote{to})
+        \cite[§3.4, p.~24]{nasa-seh-2016}.
+        \richiamo{sec:modelli-nasa}{I tipi di hardware secondo la NASA.}
+\end{itemize}
+
+\subsection{Pianificazione, riserve e ordini}
+\label{sec:check-pianif}
+
+\begin{itemize}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em,align=left]
+  \item[\textbf{C-26}] \textbf{Esiste una prima scomposizione del lavoro che comprenda la
+        fabbricazione, l'integrazione e la prova di tutti i modelli?} \textsf{N}. Nella
+        norma ECSS \enquote{\foreignlanguage{english}{Work related to manufacturing,
+        assembly, integration and test of all product models shall be shown in the WBS.}}
+        \cite[§5.3~i, p.~33]{ecss-m-st-10c}. L'albero di prodotto va stabilito all'inizio
+        della Fase~B \cite[§5.3~b, p.~33]{ecss-m-st-10c}: prima della Fase~A ne basta una
+        bozza (lettura degli autori).
+        \richiamo{sec:pianif-strutture}{Le strutture di scomposizione e i requisiti
+        normativi.}
+  \item[\textbf{C-27}] \textbf{Abbiamo elencato gli acquisti a lungo termine e la data
+        entro cui ordinarli?} \textsf{L}. Fra i compiti della Fase~B ECSS c'è
+        \enquote{\foreignlanguage{english}{Initiate any long-lead item procurement required
+        to meet project schedule needs.}} \cite[§4.4.3.4.1, p.~23]{ecss-m-st-10c}; il SEH
+        mette i \emph{long-lead items} fra i vincoli da pianificare in anticipo
+        \cite[p.~114]{nasa-seh-2016}.
+        \richiamo{sec:pianif-long-lead}{Gli ordini a lungo termine.}
+  \item[\textbf{C-28}] \textbf{Le riserve di tempo e di budget sono esplicite, e sappiamo
+        a che cosa serve ciascuna?} \textsf{L}. Il PMBOK~7 scrive:
+        \enquote{\foreignlanguage{english}{The project budget should include contingency
+        reserve funds to allow for uncertainty.}} \cite[§2.4.2.4, p.~138]{pmbok-7}. La CCPM
+        raccoglie invece la sicurezza delle stime in buffer di progetto e di
+        alimentazione \cite[Abstract, p.~1; p.~8]{leach-1999-ccpm}. Riserve e buffer non sono sinonimi;
+        la norma ECSS-M-ST-10C non tratta margini di schedula (lacuna G-04).
+        \richiamo{sec:pianif-ccpm}{Critical Chain Project Management; le riserve del
+        PMBOK~7 in \cref{sec:pianif-pmbok}.}
+  \item[\textbf{C-29}] \textbf{Il piano è dettagliato per il breve termine e più
+        sommario per il seguito, con una regola per aggiornarlo?} \textsf{L}. Il PMBOK~7
+        nomina la pianificazione a onde e l'elaborazione progressiva nel paragrafo sulle
+        interazioni del dominio dell'approccio di sviluppo \cite[§2.3.7, p.~126]{pmbok-7} e
+        le definisce nel glossario \cite[pp.~318, 323]{pmbok-7}. Non dice quanto lungo
+        debba essere l'orizzonte dettagliato (lacuna G-02).
+        \richiamo{sec:pianif-rolling-wave}{Rolling wave planning e progressive
+        elaboration.}
+\end{itemize}
+
+\subsection{Squadre e misure}
+\label{sec:check-squadre-misure}
+
+\begin{itemize}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em,align=left]
+  \item[\textbf{C-30}] \textbf{È chiaro chi svolge le funzioni di ingegneria dei sistemi,
+        anche se non c'è un system engineer dedicato?} \textsf{L}. Il SEH scrive:
+        \enquote{\foreignlanguage{english}{For small projects, the project manager may
+        sometimes perform these practices. But whoever assumes those responsibilities, the
+        systems engineering functions should be performed.}}
+        \cite[§2.0, p.~4]{nasa-seh-2016}.
+        \richiamo{sec:squadre-nasa}{Il system engineer e il gruppo tecnico secondo NASA.}
+  \item[\textbf{C-31}] \textbf{Abbiamo deciso quante persone servono davvero e quanti
+        rapporti chiederemo?} \textsf{A}. La regola~3 di Kelly dice:
+        \enquote{\foreignlanguage{english}{The number of people having any connection with
+        the project must be restricted in an almost vicious manner.}}
+        \cite[regola~3]{lm-kelly-14}. La regola~5 chiede pochi rapporti, ma la
+        registrazione accurata del lavoro importante \cite[regola~5]{lm-kelly-14}. È un'affermazione aziendale nata in un contesto
+        militare e contrattuale preciso.
+        \richiamo{sec:squadre-kelly}{Le 14 regole di Kelly e la loro natura.}
+  \item[\textbf{C-32}] \textbf{Sono scelti i parametri tecnici da seguire (MOE, MOP, TPM),
+        con i valori attesi nel tempo?} \textsf{L}. Le TPM si monitorano confrontando il
+        valore raggiunto con quello previsto per la data corrente e per le date future, e
+        servono a individuare presto le carenze \cite[App.~B, p.~194]{nasa-seh-2016}; le
+        carenze possono mettere il progetto a rischio di costo o di tempo
+        \cite[§4.2.1.2.5, p.~61]{nasa-seh-2016}.
+        \richiamo{sec:avanz-tpm}{Le misure tecniche secondo NASA: MOE, MOP e TPM.}
+  \item[\textbf{C-33}] \textbf{Le revisioni hanno criteri d'ingresso, e siamo disposti a
+        spostarle se non sono soddisfatti?} \textsf{L}. Il SEH raccomanda:
+        \enquote{\foreignlanguage{english}{Conduct milestone reviews to enable a critical
+        and valuable assessment to be performed. These reviews are not to be solely used to
+        meet contractual or scheduling incentives. These reviews have specific entrance
+        criteria and should be conducted when these are met.}}
+        \cite[riquadro \enquote{Crosscutting Technical Management Keys},
+        p.~114]{nasa-seh-2016}.
+        \richiamo{sec:avanz-revisioni}{La valutazione tecnica e le revisioni.}
+  \item[\textbf{C-34}] \textbf{Abbiamo indicatori anticipatori e piani di eccezione per
+        quando una misura esce dalla soglia?} \textsf{L}. Il PMBOK~7 distingue indicatori
+        anticipatori e a consuntivo \cite[§2.7.1.1, p.~166]{pmbok-7} e definisce il piano
+        di eccezione come un insieme concordato di azioni da attuare se una soglia è
+        superata o si prevede che lo sia \cite[§2.7.5, pp.~182--183]{pmbok-7}.
+        \richiamo{sec:avanz-pmbok}{Il Measurement performance domain del PMBOK~7.}
+\end{itemize}
+
+\subsection{Lezioni dai casi}
+\label{sec:check-casi}
+
+\begin{itemize}[leftmargin=3.4em,labelwidth=3em,labelsep=0.4em,align=left]
+  \item[\textbf{C-35}] \textbf{Abbiamo verificato presto che la piattaforma possa
+        fornire potenza, raffreddamento e spazio al sistema?} \textsf{P}. Il CRS chiama
+        questi effetti \emph{ship impact}: un laser di bordo occupa spazio, usa capacità di
+        peso e carica i sistemi elettrici e di raffreddamento della nave
+        \cite[sez.\ \enquote{Potential Advantages and Limitations of Shipboard
+        Lasers}]{crs-r41526}. Il GAO riferisce che la Navy indica ventilazione,
+        antincendio e raffreddamento come problemi da pianificare presto
+        \cite[p.~26]{gao-23-105868}.
+        \richiamo{sec:casi-laws}{LaWS e le sfide rimaste aperte; gli ostacoli osservati
+        dal GAO in \cref{tab:casi-gao-barriere}.}
+  \item[\textbf{C-36}] \textbf{Il calendario delle prove tiene conto delle autorizzazioni
+        di sicurezza e regolamentari?} \textsf{P}, \textsf{A}. Il GAO osserva che negli
+        Stati Uniti il tiro sopra l'orizzonte richiede il parere di un centro di
+        coordinamento e che il vincolo può impedire un tiro in poligono
+        \cite[p.~20]{gao-23-105868}; il comunicato britannico del 2024 riporta che altre
+        agenzie governative hanno reso possibile la prova assicurando le approvazioni
+        regolamentari e di sicurezza \cite[corpo del comunicato]{govuk-2024-dragonfire}.
+        \richiamo{sec:casi-dragonfire}{DragonFire e il confronto con le prove negli Stati
+        Uniti.}
+  \item[\textbf{C-37}] \textbf{È scritto come raccoglieremo, tracceremo e incorporeremo il
+        riscontro degli utenti?} \textsf{P}. Il GAO raccomanda a Navy e Air Force di
+        documentarlo \cite[p.~32]{gao-23-105868}, dopo aver osservato pratiche diverse nei
+        tre dipartimenti \cite[pp.~28--31]{gao-23-105868}.
+        \richiamo{sec:casi-gao}{Il riscontro degli utenti e le raccomandazioni del GAO.}
+  \item[\textbf{C-38}] \textbf{Ogni numero del dossier di avvio ha la sua fonte, e i valori
+        discordanti sono riportati tutti?} \textsf{Au}. La potenza di LaWS è di
+        \SI{33}{\kilo\watt} nel corpo del CRS R41526; in nota lo stesso rapporto aggiunge
+        \enquote{\foreignlanguage{english}{Another source puts the total power of LaWS at 32
+        kW.}} \cite[sez.\ \enquote{Appendix C}; \enquote{Footnotes}, nota~71]{crs-r41526}; il
+        valore è di
+        \SI{30}{\kilo\watt} nel CRS R46925 \cite[p.~13]{crs-r46925}.
+        \richiamo{sec:casi-lettura}{Come leggere i casi: lo stesso dato, valori diversi.}
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+% Tabella di tracciabilita'
+% -----------------------------------------------------------------------------
+\begingroup\small
+\begin{xltabular}{\textwidth}{@{}L{0.07\textwidth}L{0.09\textwidth}YL{0.3\textwidth}@{}}
+  \caption{Tracciabilità delle voci della checklist: tipo di enunciato, fonte con pagina e
+  paragrafo proprietario. Tipi: \textsf{N} requisito normativo; \textsf{L} raccomandazione
+  o linea guida; \textsf{P} pratica osservata; \textsf{A} affermazione aziendale o
+  governativa; \textsf{Au} analisi degli autori.}
+  \label{tab:check-lista}\\
+  \toprule
+  \theadrow \thd{Voce} & \thd{Tipo} & \thd{Fonte} & \thd{Paragrafo proprietario} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \theadrow \thd{Voce} & \thd{Tipo} & \thd{Fonte} & \thd{Paragrafo proprietario} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{4}{r}{\footnotesize\itshape continua nella pagina seguente}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  C-01 & L & \cite[Tab.~1, p.~3; p.~2]{bennett-lemoine-2014} & \cref{sec:compl-vuca-rimedi} \\
+  C-02 & L, P & \cite[§2.4, p.~11]{nasa-seh-2016}; \cite[p.~10]{crs-r46925} & \cref{sec:compl-lab-tattico} \\
+  C-03 & L & \cite[§3.3, pp.~21, 23]{nasa-seh-2016} & \cref{sec:ciclo-nasa-prea} \\
+  C-04 & L, N & \cite[§3.0, p.~17]{nasa-seh-2016}; \cite[§5.4, p.~34]{ecss-m-st-10c} & \cref{sec:ciclo-kdp} \\
+  C-05 & L & \cite[§2.5, p.~12]{nasa-seh-2016} & \cref{sec:ciclo-costi} \\
+  C-06 & L & \cite[§2.3.4, pp.~116--118]{pmbok-7} & \cref{sec:ciclo-pmbok-scelta} \\
+  C-07 & N, L & \cite[§5.1.2~d, p.~29]{ecss-m-st-10c}; \cite[§3.11.1, p.~34]{nasa-seh-2016}; \cite[sez.~3, pp.~197--216]{pmbok-7} & \cref{sec:ciclo-tailoring} \\
+  C-08 & L & \cite[App.~G, §G.2, p.~207]{nasa-seh-2016} & \cref{sec:maturita-ta-pre-a} \\
+  C-09 & P, L & \cite[p.~22]{gao-26-108457}; \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c} & \cref{sec:maturita-gao-2026-mta} \\
+  C-10 & L & \cite[App.~G, pp.~209, 212--213]{nasa-seh-2016} & \cref{sec:maturita-trl-integrazione} \\
+  C-11 & L, P & \cite[App.~B, p.~195]{nasa-seh-2016}; \cite[Highlights; p.~24]{gao-26-108457} & \cref{sec:maturita-gao-soglie} \\
+  C-12 & L & \cite[App.~G, §G.1, p.~206]{nasa-seh-2016} & \cref{sec:maturita-ta-nasa} \\
+  C-13 & L & \cite[p.~8]{gao-23-105868} & \cref{sec:maturita-prototipo} \\
+  C-14 & P, L & \cite[Highlights]{gao-23-105868-hl}; \cite[p.~24, nota~26]{gao-23-105868} & \cref{sec:maturita-valle} \\
+  C-15 & L & \cite[§3.4, p.~25]{nasa-seh-2016} & \cref{sec:trade-nasa-precedere} \\
+  C-16 & L & \cite[sez.\ \enquote{Principle 3 --- Establish Feasibility before Commitment}]{sobek-1999-sbce} & \cref{sec:trade-sbce-principi} \\
+  C-17 & L & \cite[§4.4.3.2.2, §4.4.3.3.2, p.~22; §4.1.6, p.~13]{ecss-m-st-10c} & \cref{sec:rischio-ecss} \\
+  C-18 & L & \cite[§6.4.1.2.4, p.~143]{nasa-seh-2016}; \cite[§3.10, p.~76]{pmbok-7} & \cref{sec:rischio-nasa} \\
+  C-19 & L & \cite[§2.3, p.~11; §2.4, p.~13]{boehm-2000-spiral} & \cref{sec:rischio-spirale-2000} \\
+  C-20 & L & \cite[§2.4.2.1, p.~131]{pmbok-7} & \cref{sec:pianif-pmbok} \\
+  C-21 & P, L & \cite[Highlights; pp.~8--9, Tab.~1]{gao-26-108457} & \cref{sec:rischio-iterativo} \\
+  C-22 & L & \cite[§5.2.1.3.2, p.~18]{ecss-e-hb-10-02a}; \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c} & \cref{sec:modelli-filosofia} \\
+  C-23 & L & \cite[§5.2.5.3.3, p.~37]{ecss-e-hb-10-02a} & \cref{sec:modelli-protoflight} \\
+  C-24 & L & \cite[§5.2.4.2, Tab.~5-1, p.~25]{ecss-e-hb-10-02a} & \cref{tab:modelli-categorie} \\
+  C-25 & L & \cite[§3.4, p.~24]{nasa-seh-2016} & \cref{sec:modelli-nasa} \\
+  C-26 & N & \cite[§5.3~b, i, p.~33]{ecss-m-st-10c} & \cref{sec:pianif-strutture} \\
+  C-27 & L & \cite[§4.4.3.4.1, p.~23]{ecss-m-st-10c}; \cite[p.~114]{nasa-seh-2016} & \cref{sec:pianif-long-lead} \\
+  C-28 & L & \cite[§2.4.2.4, p.~138]{pmbok-7}; \cite[Abstract, p.~1; p.~8]{leach-1999-ccpm} & \cref{sec:pianif-ccpm} \\
+  C-29 & L & \cite[§2.3.7, p.~126; pp.~318, 323]{pmbok-7} & \cref{sec:pianif-rolling-wave} \\
+  C-30 & L & \cite[§2.0, p.~4]{nasa-seh-2016} & \cref{sec:squadre-nasa} \\
+  C-31 & A & \cite[regole~3, 5]{lm-kelly-14} & \cref{sec:squadre-kelly} \\
+  C-32 & L & \cite[App.~B, p.~194; §4.2.1.2.5, p.~61]{nasa-seh-2016} & \cref{sec:avanz-tpm} \\
+  C-33 & L & \cite[p.~114]{nasa-seh-2016} & \cref{sec:avanz-revisioni} \\
+  C-34 & L & \cite[§2.7.1.1, p.~166; §2.7.5, pp.~182--183]{pmbok-7} & \cref{sec:avanz-pmbok} \\
+  C-35 & P & \cite[sez.\ \enquote{Potential Advantages and Limitations of Shipboard Lasers}]{crs-r41526}; \cite[p.~26]{gao-23-105868} & \cref{sec:casi-laws} \\
+  C-36 & P, A & \cite[p.~20]{gao-23-105868}; \cite[corpo del comunicato]{govuk-2024-dragonfire} & \cref{sec:casi-dragonfire} \\
+  C-37 & P & \cite[pp.~28--32]{gao-23-105868} & \cref{sec:casi-gao} \\
+  C-38 & Au & \cite[sez.\ \enquote{Appendix C}; \enquote{Footnotes}, nota~71]{crs-r41526}; \cite[p.~13]{crs-r46925} & \cref{sec:casi-lettura} \\
+\end{xltabular}
+\endgroup
+
+% -----------------------------------------------------------------------------
+\section{Applicazione: un dimostratore laser a energia diretta}
+\label{sec:check-dew}
+
+Questa sezione applica la checklist a un caso tipico per i destinatari del manuale: un
+dimostratore di arma laser a energia diretta (\glsxtrshort{dew}) da portare dalla prova a terra
+alla prova a bordo. Il dimostratore non è un progetto reale e non ha dati propri. Le
+domande sono quelle della checklist; i fatti sono soltanto quelli pubblici già riportati
+nel \cref{cap:maturita-tecnologica} e nel \cref{cap:casi-di-studio}, ciascuno con la sua
+fonte. Il collegamento fra un fatto e una voce, e la domanda che ne ricaviamo, sono
+un'\textbf{analisi degli autori}: nessuna delle fonti usa questa checklist.
+
+\begin{attenzione}[limiti dei fatti disponibili]
+  I casi documentano date, prove e decisioni, non dati di progetto: comunicati e rapporti
+  non riportano criteri di successo, budget di prova o problemi incontrati (lacune G-18,
+  G-37, G-38). Le fonti DEW non contengono passi su piani, buffer, squadre o metriche
+  (lacuna G-35). Per le voci C-26--C-34 non c'è quindi un fatto DEW da riportare, e non
+  ne inventiamo.
+\end{attenzione}
+
+\subsection{Ambiente d'impiego e ambiguità (C-01, C-02)}
+
+Il CRS riporta il primo impiego da parte dei soldati di quattro prototipi DE M-SHORAD su
+Stryker, nel febbraio 2024, e il loro giudizio:
+\begin{quote}
+  \enquote{\foreignlanguage{english}{Initial soldier feedback was characterized as
+  \enquote{not overwhelmingly positive,} with officials suggesting that \enquote{results
+  from the lab environment and test ranges are very different from the tactical
+  environment.}}} \cite[p.~10]{crs-r46925}
+\end{quote}
+La frase sul laboratorio è di funzionari citati dal CRS, che a sua volta cita la stampa
+(nota~54; lacuna G-22). Le fonti non dicono quali cause abbiano prodotto il divario
+\TBC[Q-12-004 | cause del riscontro negativo sul DE M-SHORAD: non riportate dal CRS né
+da altre fonti della cartella (lacuna G-26) | resoconto delle cause del giudizio iniziale
+dei soldati e del divario fra laboratorio e ambiente tattico | A.~Roque, \emph{Breaking
+Defense}, 16/05/2024, citato da CRS R46925 (p.~10, nota~54); da verificare se riporta le
+cause]. Per un dimostratore la domanda C-02 diventa quindi
+concreta: in quali condizioni il sistema dovrà dimostrare di servire, e che cosa ancora
+non sappiamo di quelle condizioni? La domanda C-01 aiuta a decidere se la risposta richiede
+più informazione (incertezza) o sperimentazione (ambiguità).
+
+\richiamo{sec:compl-vuca-dew}{La lettura del caso DE M-SHORAD con le quattro componenti di
+VUCA.}
+
+\subsection{Maturità dei componenti e ambiente di bordo (C-09--C-11)}
+
+LaWS è nato da laser industriali. Secondo il CRS:
+\enquote{\foreignlanguage{english}{The Navy's approach to developing LaWS was to maximize
+reliance on existing technology and components so as to minimize development and
+procurement costs.}} \cite[sez.\ \enquote{Appendix C}]{crs-r41526}. Il rapporto riporta
+anche l'obiezione dei sostenitori di un laser concorrente:
+\enquote{\foreignlanguage{english}{Supporters of MLD argue that the industrial environments
+in which commercial fiber SSLs have operated are not characterized by shocks or high
+humidity---two features that characterize the shipboard operating environment---whereas MLD
+was designed from the start with eventual ship operations in mind.}}
+\cite[sez.\ \enquote{Relative Merits of Laser Types}]{crs-r41526}.
+
+Sulla maturità, il CRS riporta la dichiarazione della Navy:
+\enquote{\foreignlanguage{english}{The Navy stated that as of June 2010, the Technology
+Readiness Level (TRL) of the LaWS prototype \enquote{is approaching 6, based on a system
+prototype demonstration in a relevant (maritime) environment.}}}
+\cite[sez.\ \enquote{Fiber Solid State Lasers (Fiber SSLs)}]{crs-r41526}. E il passo
+successivo: \enquote{\foreignlanguage{english}{The Navy estimated that it might cost roughly
+\$150 million to develop LaWS to TRL 7, meaning the demonstration of a system prototype in an
+operational environment.}} \cite[sez.\ \enquote{Fiber Solid State Lasers (Fiber
+SSLs)}]{crs-r41526}. La scala è quella del DOD, da non confondere con quella NASA
+(\cref{tab:maturita-trl}).
+
+Che cosa ne ricaviamo per il dimostratore (analisi degli autori):
+\begin{itemize}
+  \item una tecnologia matura in fabbrica non è per questo matura a bordo: per la voce
+        C-10 il SEH fa ripartire da TRL~5 un elemento già usato in un nuovo ambiente
+        \cite[App.~G, p.~212]{nasa-seh-2016};
+  \item la voce C-11 chiede di dichiarare la scala e la soglia: la Navy ragionava in
+        termini di TRL~6 e~7 della scala DOD, con un costo stimato per il passaggio;
+  \item la voce C-12 chiede riserve per far maturare la tecnologia: la stima della Navy è
+        un esempio di questo tipo di voce di costo, non un valore da riusare.
+\end{itemize}
+
+\subsection{Un'incertezza alla volta (C-19, C-20)}
+
+Per DragonFire il comunicato del Dstl del 2022 spiega che cosa serviva dimostrare:
+\enquote{\foreignlanguage{english}{The ability to deliver high levels of laser power with
+sufficient accuracy are two of the major areas that need to be demonstrated in order to
+provide confidence in the performance and viability of LDEW systems.}}
+\cite[corpo del comunicato]{govuk-2022-dragonfire}. E il partner tecnico del Dstl dice che
+cosa era già stato fatto: \enquote{\foreignlanguage{english}{DragonFire has already
+successfully demonstrated an ability to track targets with very high levels of precision
+and to maintain a laser beam on the selected aim-point.}} \cite[corpo del
+comunicato]{govuk-2022-dragonfire}. La prova del 2022 riguardava la potenza del laser
+\cite[corpo del comunicato]{govuk-2022-dragonfire}.
+
+Leggere questa sequenza come lavoro rischioso affrontato per primo (C-20) o come sforzo
+deciso dal rischio (C-19) è un'analisi degli autori: il comunicato non spiega come sia
+stato deciso l'ordine delle prove. Per il dimostratore la domanda utile è quale incertezza
+tecnica principale ciascuna prova deve ridurre, e in quale ordine.
+
+\richiamo{sec:casi-dragonfire}{DragonFire: dimostrazioni per passi.}
+
+\subsection{Il prototipo serve a una decisione (C-13, C-14)}
+
+Il GAO definisce la transizione in modo volutamente approssimato:
+\enquote{\foreignlanguage{english}{Although not precisely defined, technology transition to
+an acquisition program generally occurs at the point when advanced technology development
+ends and new product development begins.}} \cite[p.~9]{gao-23-105868}. Un prototipo,
+secondo il GAO, può avere tre esiti: \enquote{\foreignlanguage{english}{Prototyping efforts
+may result in different outcomes including transitioning successfully demonstrated
+technologies to operational use, leveraging the technology for other uses, or terminating
+unsuccessful efforts and associated technology research.}} \cite[p.~9]{gao-23-105868}.
+
+I casi mostrano due modi di dichiarare a che cosa servono i dati delle prove. Per LaWS, il
+comunicato dell'ONR riportato dal CRS: \enquote{\foreignlanguage{english}{Data regarding
+accuracy, lethality and other factors from the Ponce deployment will guide the development of
+weapons under ONR's Solid-State Laser-Technology Maturation program.}}
+\cite[sez.\ \enquote{LaWS Installed and Tested on USS Ponce, Declared
+Operational}]{crs-r41526}. Per il dimostratore sulla Sachsen, secondo Rheinmetall:
+\enquote{\foreignlanguage{english}{The test results and subsequent analysis will be used for
+minimizing risks in a possible next phase, i.e., the development of an operational laser
+weapon system.}} \cite[corpo del comunicato]{rheinmetall-2023}.
+
+Il GAO mostra che cosa succede quando la transizione non è pianificata. Per la Navy:
+\enquote{\foreignlanguage{english}{Without early transition planning and drafting transition
+agreements, the Navy risks developing technology that is misaligned with operational
+needs.}} \cite[p.~26]{gao-23-105868}. Per l'Air Force: \enquote{\foreignlanguage{english}{Specifically,
+one counter-UAS HEL prototype we reviewed was under development and testing for more than 3
+years---with the expectation of transitioning into an acquisition program when ready---before a
+transition partner was identified.}} \cite[p.~27]{gao-23-105868}.
+
+Per il dimostratore, le voci C-13 e C-14 si traducono in due righe da scrivere prima
+della Fase~A (analisi degli autori): quale decisione prenderemo con i dati delle prove; chi
+è il partner che dovrà trasformare il dimostratore in un sistema, e con quale accordo.
+
+\richiamo{sec:maturita-transizione}{Dal prototipo al programma: la transizione; le pratiche
+dei tre dipartimenti in \cref{sec:casi-gao}.}
+
+\subsection{La piattaforma come vincolo (C-35)}
+
+Il CRS stima che LaWS abbia un'efficienza di circa il 25\%: per una versione futura da
+\SI{100}{\kilo\watt} servirebbero circa \SI{400}{\kilo\watt} di potenza di bordo, e il
+resto diventerebbe calore \cite[sez.\ \enquote{Appendix C}]{crs-r41526}. Sulle navi
+esistenti il rapporto conclude: \enquote{\foreignlanguage{english}{No existing Navy surface
+combatant designs have enough electrical power or cooling capacity to support an SSL with a
+power level well above 100 kW.}} \cite[sez.\ \enquote{Implications for Ship Design and
+Acquisition}]{crs-r41526}. Otto anni dopo il GAO riferisce che, secondo la Navy, le navi
+attuali e future non potrebbero fornire potenza e raffreddamento a un'arma DE di potenza
+significativa, e aggiunge: \enquote{\foreignlanguage{english}{Specifically, the Navy cited
+several integration challenges that require early planning to address including
+ventilation, fire suppression, and cooling.}} \cite[p.~26]{gao-23-105868}.
+
+Nel caso Rheinmetall--MBDA, secondo l'azienda, la fase congiunta di integrazione e prova è
+iniziata a novembre 2021 e si è chiusa con un collaudo in fabbrica a Unterlüß; solo dopo il
+dimostratore è stato installato sulla Sachsen \cite[corpo del
+comunicato]{rheinmetall-2022}. Per il dimostratore la voce C-35 chiede di sapere, prima
+della Fase~A, quale piattaforma lo ospiterà e con quali margini di potenza, raffreddamento e
+spazio; la voce C-22 chiede di decidere quali prove fare a terra prima di salire a bordo.
+La filosofia dei modelli ECSS è scritta per gli elementi di volo e nessuna fonte la applica
+a sistemi navali o terrestri (lacuna G-32): usarla qui è un'analisi degli autori.
+
+\subsection{Prove, autorizzazioni e utenti (C-36, C-37)}
+
+Il GAO osserva: \enquote{\foreignlanguage{english}{Because of this, developers must consult
+a laser clearing house to determine when it is safe to shoot an HEL weapon above the horizon
+in a testing, training, or maintenance environment.}} \cite[p.~20]{gao-23-105868}. Nel
+Regno Unito il comunicato sulla prova del 2024 scrive: \enquote{\foreignlanguage{english}{The latest trial was sponsored by the MOD's
+Defence Science and Technology (DST) organisation and Strategic Programmes and enabled by many
+other agencies across government, ensuring all regulatory and safety approval requirements
+were satisfied.}} \cite[corpo del comunicato]{govuk-2024-dragonfire}.
+
+Sul riscontro degli utenti il GAO riporta un esempio dell'Army: un soldato aveva notato che
+il laser montato sul veicolo avrebbe sparato attraverso il percorso dei gas di scarico.
+\enquote{\foreignlanguage{english}{Officials said making this change at design would help
+them avoid costs associated with redesign had the issue been identified later.}}
+\cite[p.~30]{gao-23-105868}. Nel caso tedesco, un responsabile di MBDA Deutschland dichiara:
+\enquote{\foreignlanguage{english}{Close cooperation with the command team of the Sachsen
+enabled direct communication with the future user.}} \cite[corpo del
+comunicato]{rheinmetall-2022}. Per il dimostratore la voce C-36 chiede di mettere le
+autorizzazioni di prova nel calendario come attività con una durata; la voce C-37 chiede di
+scrivere chi raccoglie il riscontro degli utenti, come lo traccia e come decide di
+incorporarlo.
+
+\subsection{Piano annunciato e fatti dichiarati (C-04, C-38)}
+
+Nel gennaio 2021, l'articolo di Naval News che riprende il comunicato Rheinmetall
+annunciava: \enquote{\foreignlanguage{english}{The laser weapon demonstrator is to be
+fabricated, tested and integrated by the end of the 2021.}}
+\cite[testo dell'articolo]{navalnews-2021}. Secondo i comunicati successivi l'integrazione
+a bordo è avvenuta a giugno 2022 e le prove, in sei campagne durate quasi un anno, sono
+state dichiarate concluse il 22 settembre 2023 \cite[corpo del comunicato]{rheinmetall-2023}. Le fonti non commentano
+lo scarto. Per DragonFire il comunicato del 2025 dichiara:
+\enquote{\foreignlanguage{english}{DragonFire will be fitted to a Royal Navy Type 45
+destroyer by 2027 -- five years faster than originally planned.}} \cite[corpo del
+comunicato]{govuk-2025-dragonfire}. Nessuna fonte della cartella riporta il piano originale
+(lacuna G-38), e la data del 2027 è un impegno annunciato, non un fatto. Per la voce C-38 la regola è la stessa per date e potenze:
+riportare ciò che ciascuna fonte dichiara, distinguere il piano dal fatto e non scegliere
+fra valori discordanti.
+
+\richiamo{tab:casi-cronologia}{La cronologia dei casi di studio, dalla prova a terra alla
+prova in mare.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Il dimostratore DEW alla luce della checklist: fatti pubblici dei capitoli~4
+  e~11 e domanda che ne ricaviamo. La terza colonna è un'analisi degli autori.}
+  \label{tab:check-dew}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.1\textwidth}YL{0.33\textwidth}@{}}
+    \toprule
+    \theadrow \thd{Voci} & \thd{Fatto riportato e fonte} & \thd{Domanda per il dimostratore
+      (autori)} \\
+    \midrule
+    C-01, C-02 & Primo riscontro dei soldati sul DE M-SHORAD non del tutto positivo;
+      secondo funzionari, risultati di laboratorio e di poligono molto diversi dall'ambiente
+      tattico \cite[p.~10]{crs-r46925} & In quale ambiente dovrà servire? Che cosa non
+      sappiamo di quell'ambiente? \\
+    C-09--C-11 & LaWS da laser industriali \gls{cots}; obiezione su urti e umidità; TRL
+      dichiarato prossimo a~6 (scala DOD) nel 2010 \cite[sez.\ \enquote{Appendix
+      C}; \enquote{Relative Merits of Laser Types}; \enquote{Fiber Solid State Lasers
+      (Fiber SSLs)}]{crs-r41526} & Quale TRL ha ogni elemento nell'ambiente di bordo, con
+      quale scala? \\
+    C-19, C-20 & DragonFire: inseguimento e puntamento dimostrati prima della prova di
+      potenza \cite[corpo del comunicato]{govuk-2022-dragonfire} & Quale incertezza riduce
+      ogni prova, e in quale ordine? \\
+    C-13, C-14 & Tre esiti possibili di un prototipo; partner di transizione individuato
+      dopo più di tre anni in un caso dell'Air Force \cite[pp.~9, 27]{gao-23-105868} & Quale
+      decisione informeranno i dati? Chi è il partner, con quale accordo? \\
+    C-35 & Efficienza di LaWS circa 25\%; navi esistenti senza potenza e raffreddamento
+      per laser ben oltre \SI{100}{\kilo\watt} \cite[sez.\ \enquote{Appendix C};
+      \enquote{Implications for Ship Design and Acquisition}]{crs-r41526}; ventilazione,
+      antincendio, raffreddamento \cite[p.~26]{gao-23-105868} & Quali margini di potenza,
+      raffreddamento e spazio ha la piattaforma? \\
+    C-36 & Parere del \emph{laser clearing house} per il tiro sopra l'orizzonte
+      \cite[p.~20]{gao-23-105868}; approvazioni regolamentari e di sicurezza per la prova
+      britannica \cite[corpo del comunicato]{govuk-2024-dragonfire} & Quanto durano le
+      autorizzazioni, e sono nel calendario? \\
+    C-37 & Riscontro di un soldato che evita una riprogettazione
+      \cite[p.~30]{gao-23-105868}; comunicazione diretta con il futuro utente
+      \cite[corpo del comunicato]{rheinmetall-2022} & Chi raccoglie, traccia e incorpora il
+      riscontro? \\
+    C-04, C-38 & Piano 2021 (dimostratore pronto entro la fine del 2021) e fatti
+      dichiarati nel 2022--2023 \cite[testo dell'articolo]{navalnews-2021};
+      \cite[corpo del comunicato]{rheinmetall-2023} & Il dossier distingue piano e fatto, con la fonte di
+      ogni data? \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\begin{insintesi}
+  \begin{itemize}
+    \item La checklist raccoglie 38 domande tracciate: ognuna ha un tipo di enunciato, una
+          fonte con pagina e un rimando al paragrafo che la spiega
+          (\cref{tab:check-lista}).
+    \item \enquote{Prima della Fase~A} indica la fine della Pre-Phase~A NASA o della
+          Fase~0 ECSS: le due fasi non coincidono (\cref{tab:ciclo-nasa-ecss}).
+    \item Una risposta negativa non è un fallimento: è un rischio da registrare, come
+          chiede l'ICSM per le lacune di evidenza.
+    \item Le voci normative (\textsf{N}) vengono dalla ECSS-M-ST-10C; la maggior parte delle
+          altre sono linee guida (NASA SEH, handbook ECSS, PMBOK~7) o pratiche osservate
+          (GAO, CRS).
+    \item Applicata a un dimostratore laser, la checklist mette in primo piano l'ambiente
+          d'impiego, la maturità nell'ambiente di bordo, la piattaforma, le autorizzazioni
+          di prova, il riscontro degli utenti e il partner di transizione.
+    \item Per piani, buffer, squadre e metriche le fonti DEW non riportano fatti: le voci
+          C-26--C-34 restano domande da porsi senza un esempio pubblico.
+  \end{itemize}
+\end{insintesi}

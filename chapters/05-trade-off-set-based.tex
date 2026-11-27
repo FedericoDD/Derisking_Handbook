@@ -1,0 +1,685 @@
+% =============================================================================
+%  Studi di trade-off e progettazione set-based
+%  Proprietario: gruppo [04+05]. Vedi notes/registro.md per concetti, fonti e label.
+%  Verifica delle affermazioni: notes/g2-verifica.md
+% =============================================================================
+\chapter{Studi di trade-off e progettazione set-based}
+\label{cap:trade-off-set-based}
+
+\chapterintro{Nelle prime fasi le alternative sono molte e le informazioni poche. Questo
+capitolo presenta due modi di decidere in queste condizioni. Il primo è quello del manuale
+di ingegneria dei sistemi della \gls{nasa}: studi di trade-off prima delle decisioni di
+progetto e un processo formale di analisi delle decisioni. Il secondo è la progettazione
+\emph{set-based} osservata in Toyota da Sobek, Ward e Liker: mantenere aperti insiemi di
+soluzioni e restringerli gradualmente. Il capitolo indica anche dove la norma \gls{ecss}
+colloca gli studi di trade-off e chiude con un esempio di allocazione di un budget di
+puntamento.}
+
+% -----------------------------------------------------------------------------
+\section{Gli studi di trade-off nel SEH della NASA}
+\label{sec:trade-nasa}
+
+\begin{definizione}{Studio di trade-off (ingl.\ \emph{Trade Study})}{NASA SEH, App.~B
+  (glossario), p.~195~\cite[p.~195]{nasa-seh-2016}}
+\label{def:trade-study}
+\testooriginale{A means of evaluating system designs by devising alternative means to meet
+functional requirements, evaluating these alternatives in terms of the measures of
+effectiveness and system cost, ranking the alternatives according to appropriate selection
+criteria, dropping less promising alternatives, and proceeding to the next level of
+resolution, if needed.}
+\traduzione Un mezzo per valutare progetti di sistema ideando modi alternativi di soddisfare
+i requisiti funzionali, valutando queste alternative in termini di misure di efficacia e di
+costo del sistema, ordinandole secondo criteri di selezione appropriati, scartando le meno
+promettenti e passando, se serve, al livello di dettaglio successivo.
+\end{definizione}
+
+\begin{perchinizia}[Che cos'è un trade-off]
+Un trade-off \eng{trade-off} è uno scambio: per guadagnare qualcosa su un attributo si
+rinuncia a qualcosa su un altro. Uno studio di trade-off mette a confronto in modo
+ordinato più alternative, con criteri dichiarati prima, e documenta perché se ne sceglie
+una. La definizione NASA contiene già il metodo: generare alternative, valutarle, ordinarle,
+scartare le più deboli e, se serve, scendere di un livello di dettaglio
+\cite[p.~195]{nasa-seh-2016}.
+\end{perchinizia}
+
+\subsection{Prima le alternative, poi la decisione}
+\label{sec:trade-nasa-precedere}
+
+Nel descrivere la Fase~A, il SEH inserisce fra parentesi una frase che riassume il capitolo.
+
+\begin{concettochiave}{I trade-off precedono le decisioni di progetto}
+\testooriginale{(Trade studies should precede---rather than follow---system design
+decisions.)}
+\traduzione Gli studi di trade-off dovrebbero precedere, e non seguire, le decisioni di
+progetto del sistema.
+\par\smallskip\hfill{\footnotesize\color{guideframe}\textit{Fonte: NASA SEH, §3.4,
+p.~25~\cite[§3.4, p.~25]{nasa-seh-2016}}}
+\end{concettochiave}
+
+Il contesto della frase è questo. In Fase~A il lavoro si concentra sull'allocazione delle
+funzioni a elementi hardware, software e umani. I requisiti funzionali e di prestazione, le
+architetture e i progetti si consolidano mentre i trade-off di sistema e di sottosistema
+\enquote{iterate back and forth}, in collaborazione con gli esperti di dominio, alla ricerca
+di soluzioni più convenienti. Un modello del costo del ciclo di vita viene affinato per
+confrontare l'impatto sui costi delle diverse alternative \cite[§3.4, p.~25]{nasa-seh-2016}.
+La frase usa \enquote{should}: è una raccomandazione del manuale, non un requisito.
+
+Le attività tipiche della Fase~A, nel riquadro del SEH, comprendono \enquote{Perform and
+archive trade studies}, accanto a \enquote{Demonstrate that credible, feasible design(s)
+exist} \cite[§3.4, p.~24]{nasa-seh-2016}. In Fase~B il riquadro chiede di identificare uno o
+più progetti preliminari fattibili, analizzare i progetti candidati e riportarne i
+risultati, e poi selezionare una soluzione di progetto preliminare
+\cite[§3.5, p.~26]{nasa-seh-2016}. La sequenza è quella della definizione: prima più
+alternative, poi la scelta.
+
+\richiamo{sec:ciclo-fasi-nasa}{Scopo e attività delle fasi NASA Pre-A, A e B.}
+
+\subsection{Costo, efficacia, rischio e tempo}
+\label{sec:trade-nasa-costo-efficacia}
+
+Il SEH definisce l'obiettivo dell'ingegneria dei sistemi in termini di equilibrio: un sistema
+che raggiunge il suo scopo in sicurezza nel modo più conveniente, considerando prestazioni,
+costo, schedula e rischio \cite[§2.5, p.~11]{nasa-seh-2016}. Gli studi di trade-off di
+progetto cercano spesso la combinazione migliore di costo ed efficacia. Quando un'alternativa
+riduce i costi senza ridurre l'efficacia, o aumenta l'efficacia senza aumentare i costi, la
+decisione è facile; quando bisogna scambiare costo con efficacia, diventa più difficile
+\cite[§2.5, p.~11]{nasa-seh-2016}.
+
+Il riquadro \enquote{The Systems Engineer's Dilemma} formula il problema per le soluzioni già
+convenienti \cite[§2.5, p.~12]{nasa-seh-2016}:
+\begin{quote}\foreignlanguage{english}{%
+\textbullet\ To reduce cost at constant risk, performance must be reduced.\\
+\textbullet\ To reduce risk at constant cost, performance must be reduced.\\
+\textbullet\ To reduce cost at constant performance, higher risks must be accepted.\\
+\textbullet\ To reduce risk at constant performance, higher costs must be accepted.}
+\end{quote}
+Il riquadro aggiunge: \foreignlanguage{english}{\enquote{In this context, time in the schedule
+is often a critical resource, so that schedule behaves like a kind of cost.}} Il tempo di
+schedula è spesso una risorsa critica e si comporta come un costo
+\cite[§2.5, p.~12]{nasa-seh-2016}.
+
+Il SEH osserva che spesso gli attributi sono incompatibili e che le decisioni vanno prese
+comunque. Per aiutarle rimanda alle tecniche di analisi delle decisioni del §6.8 e ricorda
+che l'ingegnere di sistema deve tenere presenti le informazioni che servono a chi decide per
+scegliere l'opzione più conveniente \cite[§2.5, p.~12]{nasa-seh-2016}.
+
+\richiamo{cap:ciclo-di-vita-fasi}{La figura dei costi \enquote{locked in} nelle prime fasi
+(NASA SEH, Fig.~2.5-1, ripresa dalla Defense Acquisition University) è nel capitolo sul
+ciclo di vita.}
+
+\subsection{Il rapporto di trade-off e l'albero dei trade-off}
+\label{sec:trade-nasa-rapporto}
+
+Il glossario del SEH dice che cosa dovrebbe contenere il rapporto che documenta uno studio di
+trade-off \eng{Trade Study Report}: il sistema analizzato; obiettivi, requisiti e vincoli del
+sistema; le misure e i metodi di misura (modelli) usati; tutte le fonti di dati; le
+alternative scelte per l'analisi; i risultati di calcolo, compresi gli intervalli di
+incertezza e le analisi di sensibilità; la regola di selezione usata; l'alternativa
+raccomandata \cite[p.~195]{nasa-seh-2016}.
+
+Quando le varianti possibili sono molte, il SEH suggerisce un albero dei trade-off
+\eng{trade tree}: una rappresentazione delle alternative in cui ogni livello corrisponde a
+un aspetto del sistema da trattare \cite[p.~195]{nasa-seh-2016}. Secondo il SEH è un modo
+eccellente per sfoltire le varianti prima di un'analisi estesa e per spiegare agli altri
+portatori di interesse su che base lo si è fatto \cite[§6.8.1.2.2, p.~168]{nasa-seh-2016}.
+
+% -----------------------------------------------------------------------------
+\section{L'analisi delle decisioni nel SEH}
+\label{sec:trade-decision-analysis}
+
+\begin{definizione}{Analisi delle decisioni (ingl.\ \emph{Decision Analysis})}{NASA SEH,
+  §6.8, p.~160~\cite[§6.8, p.~160]{nasa-seh-2016}}
+\label{def:trade-decision-analysis}
+\testooriginale{Decision Analysis is a framework within which analyses of diverse types are
+applied to the formulation and characterization of decision alternatives that best implement
+the decision-maker's priorities given the decision-maker's state of knowledge.}
+\traduzione L'analisi delle decisioni è un quadro entro cui analisi di diverso tipo si
+applicano alla formulazione e alla caratterizzazione delle alternative di decisione che
+meglio attuano le priorità di chi decide, dato lo stato delle sue conoscenze.
+\end{definizione}
+
+Il processo serve agli organi decisionali per valutare questioni tecniche, di costo e di
+schedula, le alternative e le loro incertezze. I suoi risultati aiutano a scegliere fra
+alternative in concorrenza \foreignlanguage{english}{\enquote{without complete knowledge}}:
+per questo è essenziale documentare ipotesi e limiti di ogni strumento o metodo
+\cite[§6.8, p.~164]{nasa-seh-2016}.
+
+\subsection{I passi del processo}
+\label{sec:trade-da-passi}
+
+La Fig.~6.8-1 del SEH descrive il processo con le attività seguenti
+\cite[§6.8.1, Fig.~6.8-1, p.~165]{nasa-seh-2016}; il secondo passo corrisponde al
+§6.8.1.2.1, \enquote{Define the Criteria for Evaluating Alternative Solutions}
+\cite[p.~167]{nasa-seh-2016}:
+\begin{enumerate}
+  \item stabilire le linee guida per decidere quali questioni tecniche richiedono un
+        processo formale di analisi e valutazione;
+  \item definire i criteri per valutare le soluzioni alternative;
+  \item identificare le soluzioni alternative;
+  \item selezionare metodi e strumenti di valutazione;
+  \item valutare le alternative con i criteri e i metodi scelti;
+  \item selezionare le soluzioni raccomandate in base ai criteri;
+  \item riportare i risultati con raccomandazioni, impatti e azioni correttive;
+  \item conservare i prodotti di lavoro dell'analisi.
+\end{enumerate}
+Le alternative dovrebbero coprire l'intero spazio decisionale definito dalla comprensione
+della decisione e dai criteri \cite[§6.8.1, p.~164]{nasa-seh-2016}.
+
+\subsection{Quanta analisi serve}
+\label{sec:trade-da-quanta}
+
+Il SEH è esplicito: non tutte le decisioni richiedono lo stesso sforzo. Il livello di rigore
+dipende da quanto la decisione è netta \cite[§6.8.1, p.~165]{nasa-seh-2016}. Decisioni
+strategiche complesse possono richiedere settimane o mesi; altre si prendono in ore o in
+pochi giorni, \enquote{especially for smaller projects or activities}
+\cite[§6.8.1, p.~165]{nasa-seh-2016}. Un'analisi formale è di norma giustificata quando si
+presenta qualcuna di queste condizioni \cite[§6.8.1.1, pp.~166--167]{nasa-seh-2016}:
+\begin{description}
+  \item[Complessità:] le conseguenze delle alternative sono difficili da capire senza
+        un'analisi dettagliata.
+  \item[Incertezza:] l'incertezza sui dati chiave crea una forte incertezza
+        sull'ordinamento delle alternative.
+  \item[Molti attributi:] più attributi ci sono, più serve un'analisi formale.
+  \item[Varietà dei portatori di interesse:] valori, preferenze e prospettive diversi
+        richiedono più attenzione nel chiarire gli obiettivi.
+\end{description}
+Non serve che tutte le condizioni siano presenti: il bisogno di analisi cresce con esse
+\cite[§6.8.1.1, p.~167]{nasa-seh-2016}.
+
+\begin{concettochiave}{L'incertezza conta solo se può cambiare la scelta}
+\testooriginale{Uncertainty matters in a particular analysis only if there is a non-zero
+probability that uncertainty reduction could alter the ranking of alternatives. If this
+condition is obtained, then it is necessary to consider the value of reducing that
+uncertainty, and act accordingly.}
+\traduzione In una data analisi l'incertezza conta solo se c'è una probabilità non nulla
+che ridurla cambi l'ordinamento delle alternative. Se questa condizione si verifica, bisogna
+considerare il valore della riduzione di quell'incertezza e agire di conseguenza.
+\par\smallskip\hfill{\footnotesize\color{guideframe}\textit{Fonte: NASA SEH, §6.8.1.2.4,
+p.~168~\cite[p.~168]{nasa-seh-2016}}}
+\end{concettochiave}
+
+Ridurre l'incertezza ha un costo. Nella Fig.~6.8-2 il SEH chiede se sia
+\enquote{net beneficial} ridurre l'incertezza, e precisa che la domanda comprende tutti i
+fattori, anche la possibilità per il progetto di permettersi lo slittamento di schedula
+dovuto alla raccolta di altre informazioni e ad altre analisi
+\cite[§6.8.1, p.~166]{nasa-seh-2016}. Una decisione \emph{robusta} è basata su evidenze
+tecniche e su una caratterizzazione delle incertezze sufficienti a stabilire che
+l'alternativa scelta riflette meglio le preferenze di chi decide, dato lo stato delle
+conoscenze \cite[§6.8.1, pp.~165--166]{nasa-seh-2016}.
+
+\richiamo{sec:rischio-icsm}{L'idea di \enquote{comprare informazione} per ridurre il
+rischio, come la presenta il libro ICSM di Boehm et al.\ (scenario RPV del cap.~3), è nel
+capitolo sullo sviluppo guidato dal rischio.}
+
+\subsection{Criteri, alternative e metodi}
+\label{sec:trade-da-criteri}
+
+Il SEH dà indicazioni pratiche su ciascun elemento.
+\begin{itemize}
+  \item \textbf{Criteri.} Sono tipicamente costo, schedula, rischio, sicurezza, successo
+        della missione e supportabilità, più i criteri tecnici propri della decisione.
+        Dovrebbero essere oggettivi e misurabili e permettere di distinguere le opzioni.
+        Possono essere obbligatori (\enquote{shall have}) o migliorativi; un'opzione che non
+        soddisfa un criterio obbligatorio va scartata
+        \cite[§6.8.1.2.1, pp.~167--168]{nasa-seh-2016}.
+  \item \textbf{Alternative.} Possono venire da opzioni di progetto, operative, di costo o di
+        schedula. Si dovrebbero considerare tutte le opzioni possibili. Anche quelle scartate
+        presto vanno documentate. È una buona pratica documentare una matrice di decisione
+        per una decisione importante anche se una sola alternativa risulta praticabile; a
+        volte non fare nulla è un'opzione \cite[§6.8.1.2.2, p.~168]{nasa-seh-2016}.
+  \item \textbf{Metodi.} Fra i metodi tipici il SEH elenca simulazioni, matrici di
+        trade-off pesate, studi di trade-off di ingegneria, produzione e costo, prove con
+        l'uomo nel ciclo, estrapolazioni da esperienza sul campo e da prototipi, revisione
+        degli utenti e prove \cite[§6.8.1.2.3, p.~168]{nasa-seh-2016}. La complessità
+        dell'analisi dovrebbe essere commisurata a quella della missione, del sistema e
+        della decisione \cite[§6.8.1.2.3, p.~168]{nasa-seh-2016}.
+\end{itemize}
+
+\begin{attenzione}[Le scale qualitative vanno definite]
+Quando i criteri hanno unità diverse si normalizza, anche con scale informali (basso,
+medio, alto) o numeriche (1-3-9). Il SEH avverte che la cosa più importante è avere
+definizioni operative della scala. L'esempio del SEH: \enquote{high} potrebbe significare
+\enquote{a probability of 67 percent and above}, \enquote{low} \enquote{a probability of 33
+percent and below} \cite[§6.8.1.2.4, p.~169]{nasa-seh-2016}.
+\end{attenzione}
+
+\subsection{La raccomandazione e il rapporto}
+\label{sec:trade-da-rapporto}
+
+La raccomandazione a chi decide dovrebbe includere una valutazione della robustezza
+dell'ordinamento, cioè se ridurre le incertezze potrebbe cambiarlo in modo credibile. Di
+norma si raccomanda una sola alternativa; se le alternative non differiscono molto, o se
+ridurre l'incertezza potrebbe cambiarne l'ordine, si presentano tutte quelle vicine in
+classifica \cite[§6.8.1.2.5, p.~169]{nasa-seh-2016}. Se si raccomanda un'alternativa con
+punteggio più basso, bisogna spiegare perché; e se succede, il SEH suggerisce di rivedere i
+criteri, non solo i pesi \cite[§6.8.1.2.5, pp.~169--170]{nasa-seh-2016}.
+
+Il rapporto di decisione comprende: contesto della missione e del sistema; decisione
+necessaria e risultati attesi; criteri; alternative identificate; metodi e strumenti di
+valutazione; ipotesi, incertezze e sensibilità; risultati di tutte le valutazioni;
+raccomandazioni; decisione finale con le motivazioni; lezioni apprese
+\cite[§6.8.1.3.1, p.~170]{nasa-seh-2016}. Per le decisioni rapide o di emergenza le
+informazioni possono essere raccolte dopo la decisione \cite[§6.8.1, p.~165]{nasa-seh-2016}.
+
+\begin{attenzione}[I metodi di dettaglio non sono nella cartella]
+Per i metodi specifici di analisi delle decisioni (studi di trade-off, analisi
+costi-benefici, diagrammi di influenza, alberi di decisione, \emph{analytic hierarchy
+process}, conteggio di Borda, analisi di utilità) il SEH rimanda al §6.8.2 della
+\emph{NASA Expanded Guidance for Systems Engineering} \cite[§6.8.2, p.~170]{nasa-seh-2016},
+che non è nella cartella delle fonti.
+\TBW[metodi di dettaglio di decision analysis: NASA Expanded Guidance non disponibile]
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Gli studi di trade-off nelle fasi ECSS}
+\label{sec:trade-ecss}
+
+Anche la norma ECSS-M-ST-10C prevede il confronto fra alternative nelle prime fasi. I
+passaggi sono nella clausola~4, descrittiva: descrivono compiti tipici, non requisiti
+\enquote{shall}.
+
+\begin{itemize}
+  \item \textbf{Fase A.} \enquote{Elaborate possible system and operations concepts and
+        system architectures and compare these against the identified needs, to determine
+        levels of uncertainty and risks} \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}: elaborare
+        possibili concetti di sistema e di operazioni e possibili architetture, e confrontarli
+        con i bisogni per determinare i livelli di incertezza e di rischio.
+  \item \textbf{Revisione di fine Fase A} (\gls{prr}): fra gli obiettivi, la selezione dei
+        concetti di sistema e di operazioni e delle soluzioni tecniche, compresa la filosofia
+        dei modelli, da portare in Fase~B \cite[§4.4.3.3.4, p.~23]{ecss-m-st-10c}.
+  \item \textbf{Fase B.} \enquote{Conduct \enquote{trade-off} studies and select the preferred
+        system concept, together with the preferred technical solution(s) for this concept}
+        \cite[§4.4.3.4.1, p.~23]{ecss-m-st-10c}: condurre studi di trade-off e selezionare
+        il concetto di sistema preferito, con le soluzioni tecniche preferite.
+\end{itemize}
+
+La \cref{tab:trade-nasa-ecss} mette accanto i passaggi NASA ed ECSS. Le fasi delle due
+istituzioni non coincidono: la tabella è una corrispondenza indicativa.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dove NASA ed ECSS collocano il confronto fra alternative.
+    \textbf{Corrispondenza indicativa}: le righe accostano passaggi simili, non fasi
+    equivalenti. Ogni colonna ha la sua fonte.}
+  \label{tab:trade-nasa-ecss}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.17\textwidth}YY@{}}
+    \toprule
+    \theadrow \thd{Momento} & \thd{NASA SEH~\cite{nasa-seh-2016}} &
+      \thd{ECSS-M-ST-10C~\cite{ecss-m-st-10c}} \\
+    \midrule
+    Esplorazione dei concetti & Phase~A: \enquote{Perform and archive trade studies};
+      i trade-off precedono le decisioni di progetto (§3.4, pp.~24--25) & Phase~A: elaborare
+      concetti e architetture e confrontarli con i bisogni (§4.4.3.3.2, p.~22) \\
+    Selezione del concetto & -- & PRR: selezione dei concetti e delle soluzioni tecniche
+      da portare in Fase~B (§4.4.3.3.4, p.~23) \\
+    Definizione preliminare & Phase~B: identificare uno o più progetti preliminari fattibili,
+      analizzare i candidati, selezionare una soluzione (§3.5, p.~26) & Phase~B: studi di
+      trade-off e selezione del concetto preferito (§4.4.3.4.1, p.~23) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\richiamo{sec:ciclo-fasi-ecss}{Fasi e revisioni ECSS.}
+
+% -----------------------------------------------------------------------------
+\section{La progettazione set-based (SBCE)}
+\label{sec:trade-sbce}
+
+L'articolo di Durward Sobek, Allen Ward e Jeffrey Liker, pubblicato sulla \emph{MIT Sloan
+Management Review} nel 1999, descrive il processo di sviluppo prodotto di Toyota
+\cite{sobek-1999-sbce}. È un lavoro di ricerca: riporta pratiche osservate dagli autori,
+con interviste a ingegneri e manager di Toyota e dei suoi fornitori
+\cite[sez.\ «Background»]{sobek-1999-sbce}. Non è una norma né una linea guida di
+un'istituzione.
+
+\subsection{Il paradosso di Toyota}
+\label{sec:trade-sbce-paradosso}
+
+Gli autori partono da un paradosso. Toyota considera una gamma di progetti possibili più
+ampia e rimanda alcune decisioni più a lungo delle altre case automobilistiche, eppure ha
+quelli che possono essere i cicli di sviluppo più rapidi ed efficienti del settore
+\cite[introduzione]{sobek-1999-sbce}.
+
+La progettazione tradizionale, sequenziale o concorrente, tende a convergere presto su una
+soluzione, \enquote{a point in the solution space}, e poi a modificarla finché soddisfa gli
+obiettivi. Funziona, a meno che il punto di partenza sia sbagliato: allora le iterazioni
+successive possono richiedere molto tempo e portare a un progetto non ottimale
+\cite[introduzione]{sobek-1999-sbce}. Gli autori chiamano questo modo di lavorare
+\enquote{point-based concurrent engineering}
+\cite[sez.\ «What Is Set-Based Concurrent Engineering?»]{sobek-1999-sbce}.
+
+\begin{definizione}{Progettazione concorrente basata su insiemi (ingl.\ \emph{set-based
+  concurrent engineering}, SBCE)}{Sobek, Ward e Liker (1999),
+  introduzione~\cite{sobek-1999-sbce}}
+\label{def:trade-sbce}
+\testooriginale{By contrast, what we call \enquote{set-based concurrent engineering} (SBCE)
+begins by broadly considering sets of possible solutions and gradually narrowing the set of
+possibilities to converge on a final solution.}
+\traduzione Al contrario, quella che chiamiamo \enquote{progettazione concorrente basata su
+insiemi} (SBCE) comincia considerando in modo ampio insiemi di soluzioni possibili e
+restringe gradualmente l'insieme delle possibilità fino a convergere su una soluzione
+finale.
+\end{definizione}
+
+Gli autori ne indicano subito il vantaggio e il prezzo:
+\foreignlanguage{english}{\enquote{Toyota may take more time early on to define the
+solutions, but can then move more quickly toward convergence and, ultimately, production
+than its point-based counterparts.}} \cite[introduzione]{sobek-1999-sbce} Più tempo
+all'inizio, convergenza più rapida dopo.
+
+\begin{perchinizia}[Punto o insieme?]
+Un progetto \enquote{a punto} sceglie subito una soluzione e la corregge finché va bene.
+Un progetto \enquote{a insiemi} tiene aperte più soluzioni, le confronta e scarta via via
+quelle che non funzionano per qualcuno: progettazione, produzione, fornitori. Nel set-based
+ogni gruppo comunica un \emph{intervallo} di valori accettabili, non un valore solo; la
+soluzione finale si trova dove gli intervalli di tutti si sovrappongono
+\cite[sez.\ «What Is Set-Based Concurrent Engineering?»]{sobek-1999-sbce}.
+\end{perchinizia}
+
+\subsection{I tre principi}
+\label{sec:trade-sbce-principi}
+
+Gli autori organizzano la SBCE in tre principi, ciascuno con tre modi di attuarlo
+\cite[sez.\ «Principles of Set-Based Concurrent Engineering»]{sobek-1999-sbce}
+(\cref{tab:trade-sbce-principi}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{I tre principi della SBCE (titolo originale) e i rispettivi approcci, resi in
+    traduzione dagli autori. Fonte: Sobek, Ward e Liker (1999), riquadro \enquote{Principles
+    of Set-Based Concurrent Engineering}~\cite{sobek-1999-sbce}.}
+  \label{tab:trade-sbce-principi}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.36\textwidth}Y@{}}
+    \toprule
+    \theadrow \thd{Principio} & \thd{Approcci (traduzione)} \\
+    \midrule
+    1.\ \foreignlanguage{english}{Map the design space} (mappare lo spazio di progetto) &
+      Definire le regioni fattibili; esplorare i trade-off progettando più alternative;
+      comunicare insiemi di possibilità. \\
+    \midrule
+    2.\ \foreignlanguage{english}{Integrate by intersection} (integrare per intersezione) &
+      Cercare le intersezioni degli insiemi fattibili; imporre il vincolo minimo; cercare la
+      robustezza concettuale. \\
+    \midrule
+    3.\ \foreignlanguage{english}{Establish feasibility before commitment} (stabilire la
+      fattibilità prima dell'impegno) &
+      Restringere gli insiemi gradualmente, aumentando il dettaglio; restare negli insiemi una
+      volta presi gli impegni; controllare gestendo l'incertezza ai \emph{gate} del
+      processo. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[font=\sffamily\small,
+      setbox/.style={draw=dymaccent,fill=dymaccent!8,rounded corners=3pt},
+      dot/.style={circle,fill=dymblue,inner sep=1.4pt},
+      gone/.style={circle,draw=guideframe,inner sep=1.4pt},
+      lab/.style={align=center,text width=3.4cm}]
+    % fase 1: insieme ampio
+    \draw[setbox] (0,0) ellipse (1.6 and 1.15);
+    \foreach \p in {(-0.9,0.5),(-0.3,0.7),(0.5,0.6),(1.0,0.1),(-1.1,-0.2),(-0.4,0.0),
+                    (0.3,-0.1),(0.8,-0.6),(-0.6,-0.7),(0.0,-0.6)}
+      \node[dot] at \p {};
+    \node[lab] at (0,-1.75) {1. Mappare lo spazio\\ di progetto};
+    % fase 2: intersezione
+    \begin{scope}[xshift=4.6cm]
+      \draw[setbox] (-0.35,0) ellipse (1.05 and 0.85);
+      \draw[setbox,fill=exampleframe!8,draw=exampleframe] (0.35,0) ellipse (1.05 and 0.85);
+      \foreach \p in {(-0.1,0.3),(0.15,-0.2),(0.0,0.0)} \node[dot] at \p {};
+      \foreach \p in {(-1.0,0.2),(-0.8,-0.3),(1.0,0.3),(0.9,-0.35)} \node[gone] at \p {};
+      \node[lab] at (0,-1.75) {2. Integrare per\\ intersezione};
+    \end{scope}
+    % fase 3: convergenza
+    \begin{scope}[xshift=8.6cm]
+      \draw[setbox] (0,0) ellipse (0.6 and 0.5);
+      \node[dot] at (-0.15,0.05) {};
+      \node[gone] at (0.25,-0.1) {};
+      \node[lab] at (0,-1.75) {3. Fattibilità prima\\ dell'impegno};
+    \end{scope}
+    \draw[-{Stealth},thick,guideframe] (1.9,0) -- (3.0,0);
+    \draw[-{Stealth},thick,guideframe] (6.2,0) -- (7.7,0);
+  \end{tikzpicture}
+  \caption{Schema illustrativo, disegnato dagli autori di questo documento, della
+    progressione della SBCE descritta da Sobek, Ward e Liker: un insieme ampio di
+    alternative, l'intersezione degli insiemi fattibili di due funzioni, la convergenza
+    graduale. I cerchi vuoti sono alternative scartate. Non riproduce la Fig.~2
+    dell'articolo~\cite{sobek-1999-sbce}.}
+  \label{fig:trade-sbce}
+\end{figure}
+
+\subsubsection{Principio 1: mappare lo spazio di progetto}
+
+Ogni funzione (per esempio carrozzeria, telaio, ingegneria di produzione) definisce, in
+parallelo e in modo relativamente indipendente, i vincoli principali del proprio
+sottosistema: che cosa si può o non si può fare, in base a esperienza, analisi, sperimentazione
+e informazioni esterne \cite[sez.\ «Define Feasible Regions»]{sobek-1999-sbce}. Uno strumento
+tipico sono le \emph{checklist} di ingegneria: ogni funzione le mantiene e vi registra le
+capacità attuali, cioè l'insieme dei progetti fattibili \cite[sez.\ «Define Feasible
+Regions»]{sobek-1999-sbce}.
+
+Identificare le alternative non basta. Gli ingegneri di Toyota e dei fornitori esplorano i
+trade-off progettando e prototipando, o simulando, sistemi e sottosistemi alternativi. Ricorrono
+a \enquote{best guesses} solo quando la decisione è ovvia, poco importante o soggettiva;
+altrimenti investono quanto serve per raccogliere dati quantitativi
+\cite[sez.\ «Explore Trade-offs by Designing Multiple Alternatives»]{sobek-1999-sbce}. Spesso
+una curva di trade-off fra due o più parametri è più utile dei dati su due o tre
+alternative \cite[sez.\ «Explore Trade-offs by Designing Multiple Alternatives»]{sobek-1999-sbce}.
+
+Gli insiemi si comunicano esplicitamente. Possono essere alternative discrete, ma anche
+intervalli di parametri (l'esempio dell'articolo: la riduzione del rumore sarà fra quindici e
+trenta decibel) o intervalli aperti (questa parte richiederà almeno un certo volume), curve
+di trade-off, diagrammi di prestazione, stime con \enquote{tolleranze di progetto}
+\cite[sez.\ «Communicate Sets of Possibilities»]{sobek-1999-sbce}. Toyota usa anche matrici
+standard con le alternative su un asse e i criteri sull'altro
+\cite[sez.\ «Communicate Sets of Possibilities»]{sobek-1999-sbce}.
+
+\subsubsection{Principio 2: integrare per intersezione}
+
+Una volta comunicati gli insiemi, i gruppi cercano dove le regioni fattibili si
+sovrappongono. Le organizzazioni che non comunicano insiemi finiscono spesso per cercare di
+unire componenti ottimizzati ciascuno per conto proprio
+\cite[sez.\ «Look for Intersections of Feasible Sets»]{sobek-1999-sbce}.
+
+Il secondo approccio è il vincolo minimo. Toyota impone spesso solo il vincolo necessario
+in quel momento, per lasciare spazio a esplorazioni o aggiustamenti. Gli autori riassumono:
+\foreignlanguage{english}{\enquote{Make each decision in its time}}, in contrasto con la
+pratica statunitense di decidere il prima possibile per evitare confusione
+\cite[sez.\ «Impose Minimum Constraint»]{sobek-1999-sbce}. Un esempio sono i requisiti
+\enquote{black box} ai fornitori: prestazioni, interfacce, obiettivi di costo e di massa;
+il fornitore completa i dettagli \cite[sez.\ «Impose Minimum Constraint»]{sobek-1999-sbce}.
+
+Il terzo approccio è la robustezza concettuale: progettare soluzioni che funzionino
+qualunque cosa decidano gli altri membri del gruppo. Se una funzione crea un progetto
+compatibile con tutte le possibilità dell'insieme di un'altra, può procedere senza
+aspettarne le decisioni \cite[sez.\ «Seek Conceptual Robustness»]{sobek-1999-sbce}.
+
+\subsubsection{Principio 3: stabilire la fattibilità prima dell'impegno}
+
+Il processo elimina gradualmente le possibilità fino a quella finale. Mentre l'insieme si
+riduce, il dettaglio di ogni alternativa cresce: da schizzi a disegni CAD, simulazioni,
+prototipi non funzionanti e prototipi funzionanti
+\cite[sez.\ «Narrow Sets Gradually While Increasing Detail»]{sobek-1999-sbce}. Gli autori
+riconoscono il limite: per finire in tempo serve decisione. Sapere quando decidere è un
+compito centrale del responsabile del progetto, a Toyota il \emph{chief engineer}, che a
+volte rimanda una decisione per raccogliere dati e a volte la impone per rispettare la
+schedula \cite[sez.\ «Narrow Sets Gradually While Increasing Detail»]{sobek-1999-sbce}.
+
+Chi si è impegnato su un insieme non ne esce, così gli altri possono procedere senza
+rischio di rifacimenti. Una tecnica per avere insiemi robusti è tenere sempre un progetto di
+ripiego: se una soluzione nuova non funziona entro una data limite, si passa a quella di
+riserva \cite[sez.\ «Stay within Sets Once Committed»]{sobek-1999-sbce}. Secondo gli autori,
+il fornitore Denso, per ogni sotto-problema di uno sviluppo strategico, sviluppa più
+alternative, una delle quali deve essere conservativa, per esempio un progetto esistente o
+simile; alla data limite, se la soluzione radicale non ha funzionato, si adotta quella
+conservativa \cite[sez.\ «Stay within Sets Once Committed»]{sobek-1999-sbce}.
+
+L'ultimo approccio riguarda il controllo. Toyota gestisce il processo con una serie di
+\emph{gate}, ciascuno legato a un evento di integrazione, per esempio un prototipo del
+veicolo, e riduce l'incertezza a ogni gate successivo. L'incertezza comprende sia la
+dimensione dell'insieme ancora in esame sia la profondità delle conoscenze acquisite
+\cite[sez.\ «Control by Managing Uncertainty at Process Gates»]{sobek-1999-sbce}.
+
+\begin{esempio}[Quando chiudere un insieme: trasmissione e scarico]
+Gli autori citano due casi estremi \cite[sez.\ «Control by Managing Uncertainty at Process
+Gates»]{sobek-1999-sbce}. Le trasmissioni sono elementi molto costosi e a lungo tempo di
+approvvigionamento \eng{long lead-time items}: per la maggior parte dei programmi si decidono
+molto presto, già allo stadio del concetto del veicolo, anni prima della produzione. Gli
+impianti di scarico sono relativamente semplici da progettare e produrre: al primo
+prototipo del veicolo possono essere ancora aperti, con l'incertezza ridotta entro il 5\,\%
+della specifica finale, e si chiudono solo pochi mesi prima della produzione.
+
+Gli autori ne traggono che ogni area del veicolo ha requisiti di incertezza diversi in
+stadi diversi. Lettura degli autori di questo documento: nell'esempio, il momento in cui
+chiudere un insieme dipende anche dal tempo di approvvigionamento dell'elemento.
+\end{esempio}
+
+\richiamo{sec:pianif-long-lead}{Gli ordini a lungo termine nella pianificazione ECSS e NASA.}
+
+\begin{esempio}[Un fornitore e cinque idee]
+Lo sviluppo del condizionatore per un programma Toyota, come lo descrivono gli autori
+\cite[sez.\ «Narrow Sets Gradually While Increasing Detail»]{sobek-1999-sbce}. Il fornitore
+riceve requisiti generali e nei mesi successivi genera di solito da cinque a sette idee. Alla
+approvazione dello stile Toyota ha ristretto il campo a tre o quattro. Il fornitore prototipa
+e prova le alternative rimaste e consegna progetti, risultati di prova e dati di trade-off.
+Toyota restringe di solito a due e poi sceglie. Spesso il chief engineer chiede al fornitore
+di mantenere un secondo progetto di riserva fino a prove del veicolo avanzate. Lo stesso
+fornitore lavora per una casa statunitense: lì gli ingegneri, viste le idee preliminari,
+scelgono quasi subito quella che sembra la migliore, e seguono modifiche di progetto, a
+volte tardive e costose.
+\end{esempio}
+
+\subsection{Il contesto e i limiti della SBCE}
+\label{sec:trade-sbce-limiti}
+
+Gli autori stessi delimitano la portata delle loro osservazioni. Tre punti sono rilevanti per
+chi sviluppa un sistema ad alta incertezza tecnologica.
+
+\begin{itemize}
+  \item \textbf{Prodotto maturo, tecnologia provata.} L'articolo dichiara:
+        \foreignlanguage{english}{\enquote{we focus on Toyota's detailed development of a
+        mature product using proven technology, not fundamental technological
+        discontinuities.}} \cite[sez.\ «Related Research»]{sobek-1999-sbce}
+  \item \textbf{Non è una ricetta.} I principi \foreignlanguage{english}{\enquote{are not
+        steps, prescriptions, or recipes}}; i chief engineer li applicano in modo diverso a
+        ogni progetto, e attuarne solo alcuni in modo isolato spesso fallisce, perché il
+        sistema è strettamente integrato \cite[sez.\ «Conclusion»]{sobek-1999-sbce}.
+  \item \textbf{Contesto organizzativo.} La SBCE funziona in una cultura ingegneristica che
+        gli autori considerano per molti aspetti unica, con competenze tecniche profonde nei
+        ranghi tecnici e manageriali, fornitori di alto livello e il sistema del chief engineer,
+        che controlla il restringimento degli insiemi e risolve i disaccordi fra funzioni
+        \cite[sez.\ «The Context of SBCE»]{sobek-1999-sbce}.
+\end{itemize}
+
+Gli autori riportano anche una ricerca che indica quando conviene il modello a punto
+iterativo: una strategia iterativa \enquote{may be optimal} quando i cicli di iterazione sono
+rapidi, il costo del rifacimento è basso e la qualità del punto di partenza è alta
+\cite[sez.\ «What Is Set-Based Concurrent Engineering?»]{sobek-1999-sbce}. È un'indicazione
+riportata da Sobek, Ward e Liker da un caso di studio di altri autori (Terwiesch e colleghi),
+quindi di seconda mano.
+
+\begin{attenzione}[Trasferire la SBCE a un sistema con tecnologie immature]
+Analisi degli autori di questo documento, non delle fonti. La SBCE è stata osservata su un
+prodotto maturo con tecnologia provata \cite[sez.\ «Related Research»]{sobek-1999-sbce}. In
+un sistema con tecnologie a basso \gls{trl} l'idea di tenere aperte più alternative e di
+avere sempre un progetto di ripiego conservativo è coerente con le posizioni di ripiego e i
+percorsi alternativi chiesti dal Technology Development Plan della NASA
+\cite[p.~194]{nasa-seh-2016}. Non è invece documentato nelle fonti quanto costi mantenere
+più alternative hardware in parallelo quando ogni prototipo è lento e costoso da realizzare.
+\TBC[costo delle alternative parallele in hardware a basso TRL: nessuna fonte nella cartella]
+\end{attenzione}
+
+\richiamo{sec:maturita-ta-nasa}{Technology Development Plan, percorsi alternativi e
+posizioni di ripiego nel SEH.}
+
+% -----------------------------------------------------------------------------
+\section{Trade-off NASA e SBCE a confronto}
+\label{sec:trade-confronto}
+
+Le due fonti hanno nature diverse. Il SEH della NASA è un manuale che raccomanda un processo;
+l'articolo di Sobek, Ward e Liker descrive pratiche osservate in un'azienda. La
+\cref{tab:trade-confronto} accosta alcune idee simili; la tabella è una corrispondenza
+indicativa, non un'equivalenza.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Idee simili nel SEH e nell'articolo sulla SBCE. \textbf{Corrispondenza
+    indicativa}: ogni colonna ha la sua fonte; l'accostamento è degli autori di questo
+    documento.}
+  \label{tab:trade-confronto}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.2\textwidth}YY@{}}
+    \toprule
+    \theadrow \thd{Idea} & \thd{NASA SEH~\cite{nasa-seh-2016}} &
+      \thd{Sobek, Ward e Liker~\cite{sobek-1999-sbce}} \\
+    \midrule
+    Esplorare prima di decidere & \enquote{Trade studies should precede---rather than
+      follow---system design decisions} (§3.4, p.~25) & \enquote{Establish feasibility
+      before commitment} (principio~3) \\
+    Scartare gradualmente & \enquote{dropping less promising alternatives, and proceeding
+      to the next level of resolution} (glossario, p.~195) & \enquote{Narrow sets gradually
+      while increasing detail} \\
+    Quando raccogliere altri dati & L'incertezza conta solo se può cambiare l'ordinamento
+      delle alternative (§6.8.1.2.4, p.~168) & Il chief engineer rimanda una decisione per
+      raccogliere dati o la impone per la schedula \\
+    Alternative di riserva & Posizioni di ripiego e percorsi alternativi nel Technology
+      Development Plan (glossario, p.~194) & Un progetto di ripiego e una soluzione
+      conservativa per ogni sotto-problema \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Esempio: allocare un budget di puntamento}
+\label{sec:trade-esempio-budget}
+
+L'\emph{ESA Pointing Error Engineering Handbook} (ESSB-HB-E-003) è usato qui solo come
+esempio di come un budget tecnico si costruisce per gradi mentre il progetto matura.
+
+\begin{esempio}[Due modi di ripartire un errore di puntamento]
+Per ripartire l'errore di puntamento complessivo fra i sottosistemi, il manuale ESA descrive
+due approcci \cite[§6.4, p.~31]{esa-pointing-hb}:
+\begin{itemize}
+  \item \textbf{ripartizione lineare semplice}: l'errore complessivo è diviso linearmente
+        fra i sistemi. Il manuale nota che è conservativa, perché i contributi reali si
+        combinano in modo lineare, quadratico o correlato;
+  \item \textbf{ripartizione secondo le caratteristiche di probabilità}: si può fare solo
+        dopo aver analizzato il sistema con i passi di analisi AST-1--AST-3 del manuale.
+\end{itemize}
+Il manuale aggiunge che le caratteristiche di trasferimento di ogni sistema sono regolabili
+entro certi limiti e quindi si possono usare per fare trade-off, con lo scopo di rendere gli
+errori di puntamento conformi ai requisiti \cite[§5.2, p.~19]{esa-pointing-hb}; e che la
+metodologia di analisi si adatta ai dati e agli strumenti disponibili man mano che il
+progetto del sistema di puntamento matura \cite[§7.1, p.~32]{esa-pointing-hb}.
+
+Lettura degli autori di questo documento: nelle prime fasi, quando i dati mancano, si parte
+da un'allocazione semplice e conservativa; quando l'analisi del sistema lo permette, la
+ripartizione si affina. È un caso concreto di dettaglio che cresce con la maturità del
+progetto.
+\end{esempio}
+
+% -----------------------------------------------------------------------------
+\begin{insintesi}
+\begin{itemize}
+  \item Per la NASA uno studio di trade-off genera alternative, le valuta su efficacia e
+        costo, le ordina, scarta le più deboli e scende di dettaglio. Gli studi di trade-off
+        \enquote{should precede---rather than follow---system design decisions} (SEH, §3.4).
+  \item Costo, prestazioni e rischio si scambiano fra loro; il tempo di schedula si comporta
+        come un costo (SEH, §2.5).
+  \item L'analisi delle decisioni del SEH va commisurata alla decisione: è necessaria in
+        presenza di complessità, incertezza, molti attributi e molti portatori di interesse.
+        L'incertezza conta solo se ridurla può cambiare la scelta.
+  \item Criteri oggettivi e misurabili, scale con definizioni operative, rapporto con ipotesi,
+        incertezze e motivazioni: sono le condizioni per una decisione documentata.
+  \item ECSS colloca il confronto fra concetti in Fase~A, la selezione alla PRR e gli studi
+        di trade-off in Fase~B, in modo descrittivo.
+  \item La SBCE (Sobek, Ward e Liker) mantiene aperti insiemi di soluzioni e li restringe
+        gradualmente: mappare lo spazio, integrare per intersezione, stabilire la
+        fattibilità prima dell'impegno. Più tempo all'inizio, convergenza più rapida.
+  \item La SBCE è stata osservata su prodotti maturi con tecnologia provata: il trasferimento
+        a sistemi con tecnologie immature è un'analisi degli autori, da verificare.
+\end{itemize}
+\end{insintesi}

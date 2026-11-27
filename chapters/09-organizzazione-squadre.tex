@@ -1,0 +1,604 @@
+% =============================================================================
+%  Organizzazione delle squadre
+%  Proprietario: gruppo [08+09+10]. Vedi notes/registro.md per concetti, fonti e label.
+%  Verifica delle affermazioni: notes/g4-verifica.md
+% =============================================================================
+\chapter{Organizzazione delle squadre}
+\label{cap:organizzazione-squadre}
+
+\chapterintro{Un piano funziona solo se qualcuno lo porta avanti. Nello standard ECSS
+l'organizzazione di progetto si costruisce a ogni livello di una catena
+cliente--fornitore~\cite[§4.2.1, p.~15]{ecss-m-st-10c}. Questo capitolo raccoglie ciò che le fonti
+dicono su come organizzare le persone: il ruolo del system engineer secondo NASA,
+l'organizzazione di progetto secondo ECSS, il Team performance domain del PMBOK~7, le
+regole di Kelly Johnson per lo Skunk Works di Lockheed Martin e alcune pratiche
+dell'handbook aziendale di Ultralytics (OKR, responsabilità, inserimento dei nuovi membri).
+Le cinque fonti sono di tipo molto diverso: un handbook di agenzia, uno standard, una guida
+generale di project management, un decalogo aziendale e un handbook di un'azienda software.
+Il tipo di enunciato è indicato ogni volta.}
+
+\begin{perchinizia}[perché parlare di organizzazione in un documento sul rischio]
+  Molti rischi di un progetto non sono tecnici. Una decisione che nessuno può prendere, un
+  pacchetto di lavoro senza responsabile, un'informazione che non arriva a chi serve: sono
+  ritardi che nessuna analisi tecnica fa vedere. Le fonti di questo capitolo rispondono a
+  domande semplici. Chi decide? Chi è responsabile di che cosa? Quante persone servono?
+  Come si inserisce una persona nuova?
+\end{perchinizia}
+
+% -----------------------------------------------------------------------------
+\section{Il system engineer e il gruppo tecnico secondo NASA}
+\label{sec:squadre-nasa}
+
+\subsection{Un ruolo che cambia con la dimensione del progetto}
+
+Il NASA SEH non lega le funzioni di ingegneria dei sistemi a una persona con un titolo
+preciso. Il ruolo cambia con la dimensione e la complessità del progetto e con la
+fase~\cite[§2.0, p.~4]{nasa-seh-2016}. Per i progetti piccoli il SEH scrive:
+
+\begin{quote}
+  \foreignquote{english}{For small projects, the project manager may sometimes perform
+  these practices. But whoever assumes those responsibilities, the systems engineering
+  functions should be performed.}~\cite[§2.0, p.~4]{nasa-seh-2016}
+\end{quote}
+
+\noindent In un progetto piccolo, quindi, il project manager può svolgere anche le
+pratiche di ingegneria dei sistemi. Le funzioni, però, vanno svolte comunque.
+
+Il SEH descrive i compiti tipici del system engineer. Di solito guida lo sviluppo del
+concetto operativo e dell'architettura, definisce e alloca i requisiti, valuta i
+compromessi di progetto, bilancia il rischio tecnico fra i sistemi, definisce e verifica le
+interfacce e sorveglia verifica e validazione~\cite[§2.0, p.~4]{nasa-seh-2016}. Guida
+inoltre la pianificazione tecnica~\cite[§2.0, p.~4]{nasa-seh-2016}. Il SEH aggiunge che
+\foreignquote{english}{The entire technical team is involved in the systems engineering
+process.}~\cite[§2.0, p.~4]{nasa-seh-2016}
+
+\subsection{Tre funzioni di gestione}
+
+Secondo il SEH, gestire un progetto ha tre obiettivi principali: gestire gli aspetti
+tecnici, gestire il gruppo di progetto, gestire costi e tempi~\cite[§2.0,
+p.~4]{nasa-seh-2016}. Le tre funzioni sono collegate (Fig.~2.0-1 del SEH, p.~5).
+\begin{itemize}
+  \item L'ingegneria dei sistemi si occupa delle caratteristiche tecniche delle decisioni
+    e le fornisce al project manager.
+  \item La funzione di pianificazione e controllo del progetto \eng{Project Planning and
+    Control, PP\&C} identifica e controlla costi e tempi.
+  \item Il project manager ha la responsabilità complessiva del gruppo e della consegna di
+    un sistema tecnicamente corretto entro costi e tempi~\cite[§2.0, p.~4]{nasa-seh-2016}.
+\end{itemize}
+
+\subsection{Il gruppo tecnico}
+
+\begin{definizione}{Gruppo tecnico (ingl.\ \emph{Technical Team}), secondo NASA}{NASA SEH,
+  App.~B (glossario), p.~194~\cite{nasa-seh-2016}}
+  \label{def:squadre-gruppo-tecnico}\index{Gruppo tecnico (NASA)}%
+  \testooriginale{A group of multidisciplinary individuals with appropriate domain
+  knowledge, experience, competencies, and skills who are assigned to a specific technical
+  task.}
+  \traduzione Un gruppo di persone di più discipline, con adeguate conoscenze del dominio,
+  esperienza, competenze e abilità, assegnate a uno specifico compito tecnico.
+\end{definizione}
+
+Il SEH collega la chiarezza dei ruoli alla pianificazione precoce. Il lavoro di
+pianificazione tecnica parte presto, in Pre-Fase~A: \foreignquote{english}{With this
+early planning, technical team members will understand the roles and responsibilities of
+each team member, and can establish cost and schedule goals and
+objectives.}~\cite[§6.1, pp.~113--114]{nasa-seh-2016}
+
+Il SEH riassume inoltre un modello di competenze per i system engineer (Tab.~2.7-1), con
+quattro livelli di competenza: \foreignquote{english}{Team Practitioner/Technical
+Engineer}, \foreignquote{english}{Team Lead/Subsystem Lead}, \foreignquote{english}{Project
+Systems Engineer} e \foreignquote{english}{Chief Engineer}~\cite[§2.7, p.~13]{nasa-seh-2016}.
+
+\richiamo{sec:ciclo-tailoring}{Il SEH dedica il §3.11 all'adattamento dei requisiti ai
+progetti piccoli; è trattato nel \cref{cap:ciclo-di-vita-fasi}.}
+
+% -----------------------------------------------------------------------------
+\section{L'organizzazione di progetto secondo ECSS}
+\label{sec:squadre-ecss}
+
+\subsection{Gruppo autonomo o nucleo con supporto esterno}
+
+ECSS-M-ST-10C descrive due modi di costruire l'organizzazione di progetto, a ogni livello
+della catena cliente--fornitore:
+
+\begin{quote}
+  \foreignquote{english}{a project organization can be built as a self-standing project
+  team containing all necessary disciplines within the team structure or, more often, can
+  be built around a core project team containing key project functions with other
+  necessary functions being provided from outside the project team as external
+  support.}~\cite[§4.2.1, p.~15]{ecss-m-st-10c}
+\end{quote}
+
+\noindent Il secondo modo, un nucleo di progetto con supporto esterno, è secondo lo
+standard il più frequente. Qualunque sia la scelta, per lo standard è essenziale che la
+struttura includa tutte le discipline necessarie, con funzioni ben definite e linee di
+riporto chiare. La struttura fornisce una definizione univoca di ruoli, responsabilità e
+autorità di ciascuno~\cite[§4.2.2,
+p.~15]{ecss-m-st-10c}. Lo standard descrive anche comunicazione e reporting:
+\foreignquote{english}{Regular reporting is an important tool for exchanging information
+concerning the progress of the project.}~\cite[§4.2.3, p.~15]{ecss-m-st-10c}
+Questa parte è descrittiva (clausola~4).
+
+\subsection{I requisiti sul fornitore}
+
+La clausola~5.2 contiene i requisiti normativi. Quelli sull'organizzazione del fornitore
+riguardano chi guida un progetto per conto di un fornitore~\cite[§5.2.1.2, p.~30]{ecss-m-st-10c}.
+\begin{itemize}
+  \item Il fornitore organizza la gestione del progetto in modo che al progetto siano
+    allocate risorse adeguate a completare l'accordo nei tempi (a).
+  \item \foreignquote{english}{The supplier shall nominate a project manager with a
+    project team under his authority and reporting directly to him.} (b)
+  \item Il project manager ha l'autorità per eseguire tutti i compiti e accesso diretto
+    alla direzione dell'azienda per risolvere i conflitti al livello giusto (c).
+  \item Il fornitore identifica il personale chiave e dimostra che ha qualifica,
+    competenze ed esperienza adeguate (d, e).
+\end{itemize}
+A questi si aggiunge un requisito della clausola~5.3:
+\foreignquote{english}{Each WP shall have a single responsible WP
+manager.}~\cite[§5.3 o, p.~33]{ecss-m-st-10c} La struttura di scomposizione
+dell'organizzazione (OBS) mostra il personale chiave e i responsabili di ogni pacchetto di
+lavoro~\cite[§4.3.7, p.~18]{ecss-m-st-10c}.
+
+\richiamo{sec:pianif-strutture}{WBS, WP e OBS sono definiti nel
+\cref{cap:pianificazione-buffer}.}
+
+\subsection{Riunioni e azioni}
+
+I requisiti sulle riunioni fra cliente e fornitore sono molto concreti. Le riunioni
+formali servono \foreignquote{english}{to review progress against approved project
+planning}; hanno un ordine del giorno scritto e concordato; i risultati vanno nel verbale
+firmato; le azioni concordate vanno in una lista~\cite[§5.2.2.1 c--h,
+p.~31]{ecss-m-st-10c}. Ogni azione ha otto attributi (\cref{tab:squadre-azione-ecss}) e
+\foreignquote{english}{Action items shall be reviewed at each meeting.}~\cite[§5.2.2.1 j,
+p.~31]{ecss-m-st-10c}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Attributi di un'azione secondo ECSS-M-ST-10C, §5.2.2.1 i, p.~31 (requisito
+  normativo).}
+  \label{tab:squadre-azione-ecss}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c L{6cm} Y@{}}
+    \toprule
+    \theadrow\thd{N.} & \thd{Testo originale} & \thd{Traduzione}\\
+    \midrule
+    1 & \foreignlanguage{english}{a unique identification} & un identificativo univoco\\
+    2 & \foreignlanguage{english}{the identification of the origin (e.g.\ meeting)} &
+      l'origine (per esempio la riunione)\\
+    3 & \foreignlanguage{english}{the initiator} & chi l'ha proposta\\
+    4 & \foreignlanguage{english}{the description of the action (clear and concise)} & la
+      descrizione, chiara e concisa\\
+    5 & \foreignlanguage{english}{the person responsible for the action} & il
+      responsabile\\
+    6 & \foreignlanguage{english}{the close-out date} & la data di chiusura\\
+    7 & \foreignlanguage{english}{the current status} & lo stato attuale\\
+    8 & \foreignlanguage{english}{the close-out reference (e.g.\ document, letter)} & il
+      riferimento di chiusura (documento, lettera)\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{esempio}[una lista di azioni anche senza cliente esterno]
+  Gli attributi della \cref{tab:squadre-azione-ecss} sono richiesti fra cliente e
+  fornitore. Nulla impedisce di usarli anche nelle riunioni interne della squadra: un
+  responsabile e una data di chiusura per ogni azione rendono visibile ciò che
+  resta aperto. Questa è un'indicazione degli autori, non un requisito ECSS per le
+  riunioni interne.
+\end{esempio}
+
+% -----------------------------------------------------------------------------
+\section{Il Team performance domain del \texorpdfstring{PMBOK~7}{PMBOK 7}}
+\label{sec:squadre-pmbok}
+
+\subsection{Natura della fonte e definizioni}
+
+Il \gls{pmbok}~7 è una guida generale di project management del Project Management
+Institute~\cite{pmbok-7}. I suoi enunciati sono linee guida, non requisiti. Il Team performance domain è uno degli
+otto domini della guida.
+
+\begin{definizione}{Team performance domain, secondo il PMBOK~7}{PMBOK~7, §2.2,
+  p.~96~\cite{pmbok-7}}
+  \label{def:squadre-team-domain}\index{Team performance domain (PMBOK 7)}%
+  \testooriginale{This performance domain entails establishing the culture and environment
+  that enables a collection of diverse individuals to evolve into a high-performing
+  project team.}
+  \traduzione Questo dominio comporta il creare la cultura e l'ambiente che permettono a
+  un insieme di persone diverse di evolvere in un gruppo di progetto ad alte prestazioni.
+\end{definizione}
+
+\begin{definizione}{Gruppo di progetto (ingl.\ \emph{Project Team}), secondo il PMBOK~7}{PMBOK~7,
+  §2.2, p.~96~\cite{pmbok-7}}
+  \label{def:squadre-project-team}\index{Project team (PMBOK 7)}%
+  \testooriginale{A set of individuals performing the work of the project to achieve its
+  objectives.}
+  \traduzione Un insieme di persone che svolgono il lavoro del progetto per raggiungerne
+  gli obiettivi.
+\end{definizione}
+
+\begin{attenzione}[gruppo tecnico NASA e gruppo di progetto PMBOK: non fonderli]
+  Il \emph{Technical Team} del NASA SEH (\cref{def:squadre-gruppo-tecnico}) è assegnato a
+  uno specifico compito tecnico; il \emph{Project Team} del PMBOK~7 svolge il lavoro del
+  progetto. Le due fonti non si citano a vicenda e le definizioni hanno ambiti diversi.
+\end{attenzione}
+
+\subsection{Gestione e leadership: accentrata o distribuita}
+
+La guida distingue due tipi di attività. Le attività di gestione riguardano i mezzi per
+raggiungere gli obiettivi (processi, pianificazione, coordinamento, misura); le attività di
+leadership riguardano le persone~\cite[§2.2.1, pp.~96--97]{pmbok-7}. La leadership va
+praticata da tutti i membri del gruppo; la gestione può essere accentrata o
+distribuita~\cite[§2.2.1.1, p.~97]{pmbok-7}.
+\begin{itemize}
+  \item \textbf{Accentrata.} La responsabilità di rispondere di un risultato
+    \eng{accountability} è di solito assegnata a una persona, come il project manager; un
+    \emph{project charter} o un altro documento di autorizzazione può dargli il mandato
+    di formare il gruppo~\cite[§2.2.1.1, p.~97]{pmbok-7}.
+  \item \textbf{Distribuita.} Le attività di gestione sono condivise in un gruppo di
+    gestione; a volte il gruppo si auto-organizza e una persona fa da facilitatore. La
+    guida descrive in questo contesto la \emph{servant leadership}, che mette al centro i
+    bisogni e la crescita dei membri del gruppo~\cite[§2.2.1.2, p.~97]{pmbok-7}.
+\end{itemize}
+
+\begin{attenzione}[PMBOK e ECSS sulla responsabilità: analisi degli autori]
+  Il requisito ECSS di un solo responsabile per WP (\cref{sec:squadre-ecss}) è un
+  \foreignquote{english}{shall} su una struttura del piano. La gestione accentrata del
+  PMBOK~7 descrive invece una situazione frequente, non un obbligo, e la guida ammette
+  anche la gestione distribuita. Chi lavora in una catena cliente--fornitore ECSS deve
+  rispettare il requisito, qualunque stile di leadership scelga.
+\end{attenzione}
+
+\subsection{Squadre fra organizzazioni diverse}
+
+La guida dedica un passo ai gruppi che nascono fra organizzazioni diverse, per un
+contratto, una partnership strategica o un altro rapporto d'affari. In questi casi i
+ruoli possono essere più formali e meno flessibili, a seconda del contratto; serve più
+lavoro iniziale per costruire una mentalità \enquote{da squadra unica} e far capire a
+ciascuno come contribuisce al progetto~\cite[§2.2.1.3, p.~99]{pmbok-7}.
+
+\subsection{Cultura del gruppo e fattori di prestazione}
+
+Ogni gruppo sviluppa una propria cultura, in modo deliberato con norme di gruppo o in
+modo informale con i comportamenti dei membri~\cite[§2.2.2, p.~99]{pmbok-7}. La guida
+osserva che le persone hanno pregiudizi \eng{biases}, consci e inconsci, anche sul modo di
+pianificare: c'è chi considera valida solo una schedula a diagramma di Gantt prodotta da
+un software e chi ritiene uno spreco pianificare in dettaglio oltre 30
+giorni~\cite[§2.2.2, p.~99]{pmbok-7}. Dichiararli apertamente all'inizio crea apertura e
+fiducia; il project manager ha un ruolo chiave nel mantenere un ambiente sicuro e
+rispettoso~\cite[§2.2.2, p.~99]{pmbok-7}.
+
+La guida elenca alcuni fattori associati ai gruppi ad alte prestazioni, precisando che
+l'elenco non è completo~\cite[§2.2.3, p.~101]{pmbok-7}: comunicazione aperta,
+comprensione condivisa, \emph{ownership} condivisa, fiducia, collaborazione,
+adattabilità, resilienza, \emph{empowerment} e riconoscimento. Sulla resilienza scrive che
+\foreignquote{english}{When issues or failures occur, high-performing project teams
+recover quickly.}~\cite[§2.2.3, p.~101]{pmbok-7}
+
+\subsection{Adattare lo stile di leadership}
+
+Anche lo stile di leadership va adattato \eng{tailored} al progetto, all'ambiente e agli
+stakeholder~\cite[§2.2.5, p.~108]{pmbok-7}. Fra le variabili, la guida indica
+l'esperienza con quel tipo di progetto: \foreignquote{english}{When a project is new to
+an organization, the tendency is to provide more oversight and to use a more directive
+leadership style.}~\cite[§2.2.5, p.~108]{pmbok-7} Contano anche la maturità tecnica dei
+membri, la struttura di governo dell'organizzazione e la distribuzione geografica del
+gruppo~\cite[§2.2.5, pp.~108--109]{pmbok-7}. Per i gruppi distribuiti la guida suggerisce,
+fra l'altro, almeno un incontro di persona per costruire le relazioni~\cite[§2.2.5,
+p.~109]{pmbok-7}.
+
+La guida lega questo dominio agli altri due trattati in questo handbook:
+\foreignquote{english}{Accountability for outcomes is demonstrated throughout the Planning
+and Measurement Performance Domains.}~\cite[§2.2.6, p.~109]{pmbok-7}
+
+\richiamo{sec:pianif-pmbok}{Il Planning performance domain è trattato nel
+\cref{cap:pianificazione-buffer}; il Measurement performance domain nel
+\cref{cap:misurare-avanzamento} (\cref{sec:avanz-pmbok}).}
+
+\begin{attenzione}[che cosa manca nel testo estratto]
+  Gli esiti attesi del dominio e il modo di verificarli sono nella Tab.~2-3 della guida
+  (p.~110), che nel file della cartella è un'immagine senza testo estratto.
+  Il PMBOK~7 non usa la sigla VUCA: ogni accostamento con il quadro del
+  \cref{cap:complessita-incertezza} è un'analisi degli autori.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Le 14 regole di Kelly}
+\label{sec:squadre-kelly}
+
+\subsection{Natura della fonte}
+
+Le \emph{Kelly's 14 Rules} sono un documento di una pagina pubblicato da Lockheed Martin
+per lo Skunk Works, firmato da C.~L.~\enquote{Kelly} Johnson~\cite{lm-kelly-14}. Tre
+avvertenze.
+\begin{itemize}
+  \item È un'\textbf{affermazione aziendale}: un insieme di regole di gestione, senza dati
+    o studi a supporto.
+  \item Il \textbf{contesto è militare e contrattuale}: molte regole parlano del rapporto
+    fra organizzazione militare e appaltatore \eng{contractor}.
+  \item Nel PDF i \textbf{numeri delle regole} sono resi come grafica e mancano nel testo
+    estratto. La numerazione usata qui è stata letta sull'immagine del PDF (\cref{app:C},
+    lacuna G-12). Il documento non riporta una data.
+\end{itemize}
+
+\subsection{Le regole}
+
+La \cref{tab:squadre-kelly} riporta le 14 regole in sintesi. Il testo originale integrale è
+nella fonte~\cite{lm-kelly-14}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kelly's 14 Rules in sintesi (affermazione aziendale, Lockheed Martin Skunk
+  Works~\cite{lm-kelly-14}). Le parole fra virgolette sono testo originale.}
+  \label{tab:squadre-kelly}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}c L{3.2cm} Y@{}}
+    \toprule
+    \theadrow\thd{N.} & \thd{Tema} & \thd{Che cosa dice la regola}\\
+    \midrule
+    1 & Autorità del manager & al manager va delegato il controllo
+      \foreignquote{english}{practically complete} del programma; riporta a un presidente
+      di divisione o più in alto\\
+    2 & Uffici di progetto piccoli & \foreignquote{english}{Strong but small project
+      offices}, sia militari sia industriali\\
+    3 & Poche persone & il numero di persone collegate al progetto va ristretto
+      \foreignquote{english}{in an almost vicious manner}; poche persone valide, il
+      \foreignquote{english}{10\% to 25\%} rispetto ai sistemi \enquote{normali}\\
+    4 & Rilascio dei disegni & un sistema semplice, con grande flessibilità per le
+      modifiche\\
+    5 & Pochi rapporti & \foreignquote{english}{a minimum number of reports required, but
+      important work must be recorded thoroughly}\\
+    6 & Revisione mensile dei costi & speso, impegnato e costi previsti fino alla fine del
+      programma\\
+    7 & Subforniture & l'appaltatore cerca buone offerte; le procedure commerciali sono
+      spesso migliori di quelle militari\\
+    8 & Ispezione & usare il sistema di ispezione dello Skunk Works; spostare più
+      responsabilità sui fornitori; non duplicare le ispezioni\\
+    9 & Prove in volo & l'appaltatore prova il prodotto finale in volo
+      \foreignquote{english}{in the initial stages}; se non lo fa perde la competenza a
+      progettare\\
+    10 & Specifiche & concordate \foreignquote{english}{well in advance of contracting},
+      con una sezione che dichiara quali requisiti militari non saranno rispettati e
+      perché\\
+    11 & Finanziamento & tempestivo\\
+    12 & Fiducia reciproca & fra organizzazione militare e appaltatore, cooperazione
+      quotidiana; riduce incomprensioni e corrispondenza\\
+    13 & Accesso & accesso di esterni controllato con misure di sicurezza\\
+    14 & Premi & premiare le buone prestazioni con una retribuzione non legata al numero
+      di persone dirette\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Che cosa interessa a chi guida un progetto critico}
+
+Alcune regole parlano di temi trattati anche dalle altre fonti di questo documento.
+\begin{itemize}
+  \item \textbf{Autorità e piccoli numeri (regole 1--3).} La regola~3 dice:
+    \foreignquote{english}{Use a small number of good people (10\% to 25\% compared to the
+    so-called normal systems).}~\cite[regola~3]{lm-kelly-14} La percentuale è
+    un'affermazione di Kelly, senza base dichiarata nella fonte.
+  \item \textbf{Documentazione essenziale (regole 4--5).} Pochi rapporti, ma il lavoro
+    importante va registrato \foreignquote{english}{thoroughly}~\cite[regola~5]{lm-kelly-14}.
+  \item \textbf{Provare presto (regola 9).} \foreignquote{english}{He can and must test it
+    in the initial stages. If he doesn't, he rapidly loses his competency to design other
+    vehicles.}~\cite[regola~9]{lm-kelly-14}
+  \item \textbf{Specifiche concordate prima (regola 10).} Le specifiche dell'hardware sono
+    concordate molto prima del contratto~\cite[regola~10]{lm-kelly-14}.
+  \item \textbf{Costi a finire (regola 6).} Ripresa nel \cref{cap:misurare-avanzamento}
+    (\cref{sec:avanz-buffer}).
+\end{itemize}
+
+\begin{attenzione}[accostamenti fra fonti: analisi degli autori]
+  La regola~5 di Kelly (pochi rapporti) e l'Annex~H di ECSS-M-ST-10C (\enquote{più dati
+  di gestione non significano più controllo}, \cref{sec:pianif-strutture}) puntano nella
+  stessa direzione. La regola~9 (provare presto) è coerente con l'idea di ridurre il
+  rischio con prove precoci trattata nel \cref{cap:filosofia-modelli}. Sono accostamenti
+  degli autori: le fonti non si citano fra loro e hanno natura diversa (regola aziendale,
+  allegato informativo di uno standard, handbook).
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{OKR e responsabilità secondo Ultralytics}
+\label{sec:squadre-okr}
+
+\subsection{Natura della fonte}
+
+Ultralytics è un'azienda software che sviluppa modelli di visione artificiale (la
+famiglia YOLO)~\cite[sez.\ «Product Roadmap»]{ultralytics-product-dev}. Il suo handbook
+pubblico si presenta come una guida a missione, visione, valori e pratiche operative
+dell'azienda~\cite{ultralytics-home}. Ogni pratica
+riportata qui è un'\textbf{affermazione aziendale}: descrive come Ultralytics dice di
+lavorare, non come si dovrebbe lavorare in generale. Per ogni principio un riquadro
+\enquote{Attenzione} dice che cosa, secondo gli autori di questo documento, si
+trasferisce all'hardware e che cosa no (\cref{app:C}, lacuna G-16).
+
+\subsection{Che cosa sono gli OKR}
+
+\begin{definizione}{Obiettivi e risultati chiave (ingl.\ \emph{Objectives and Key
+  Results}, OKR), secondo Ultralytics}{Ultralytics Handbook, pagina \enquote{OKRs}, sez.\
+  «What Are OKRs?»~\cite{ultralytics-okrs}}
+  \label{def:squadre-okr}\index{OKR (Ultralytics)}%
+  \testooriginale{OKRs (Objectives and Key Results) are our framework for aligning teams
+  and measuring progress.}
+  \traduzione Gli OKR (obiettivi e risultati chiave) sono il nostro quadro per allineare
+  le squadre e misurare l'avanzamento.
+\end{definizione}
+
+La definizione è aziendale: dice \enquote{il \emph{nostro} quadro}. L'handbook distingue
+tre componenti~\cite[sez.\ «What Are OKRs?»]{ultralytics-okrs}:
+\begin{itemize}
+  \item \textbf{Objectives}: \foreignquote{english}{Qualitative, ambitious goals
+    describing what we want to achieve};
+  \item \textbf{Key Results}: \foreignquote{english}{3--5 quantitative, time-bound metrics
+    measuring progress toward objectives};
+  \item \textbf{Initiatives}: \foreignquote{english}{The specific projects and tasks
+    executed to achieve key results}.
+\end{itemize}
+
+\subsection{Tre livelli e trasparenza}
+
+Gli OKR hanno tre livelli~\cite[sez.\ «OKR Structure»]{ultralytics-okrs}. Gli OKR
+aziendali sono fissati dalla direzione per il trimestre o l'anno e
+\foreignquote{english}{cascade down to teams and individuals}. Ogni squadra sviluppa i
+propri OKR allineati a quelli aziendali. Ogni persona fissa i propri OKR con il suo
+responsabile.
+
+Tutti gli OKR sono visibili in tutta l'azienda~\cite[sez.\ «Transparency \&
+Visibility»]{ultralytics-okrs}. L'handbook motiva così: \foreignquote{english}{Transparency
+drives accountability and enables cross-functional collaboration.}~\cite[sez.\
+«Transparency \& Visibility»]{ultralytics-okrs}
+
+\subsection{Responsabilità e ownership}
+
+Il tema della responsabilità \eng{ownership} torna in più pagine dell'handbook.
+\begin{itemize}
+  \item Fra gli errori da evitare negli OKR c'è \foreignquote{english}{Lack of
+    Ownership}: \foreignquote{english}{OKRs without clear owners and
+    accountability}~\cite[sez.\ «Common Pitfalls to Avoid»]{ultralytics-okrs}.
+  \item Fra gli errori c'è anche usare gli OKR come valutazione individuale:
+    \foreignquote{english}{OKRs measure team progress, not individual
+    performance}~\cite[sez.\ «Common Pitfalls to Avoid»]{ultralytics-okrs}.
+  \item Fra i valori, nella parte sulle operazioni, il valore \enquote{Actions} si traduce
+    in \foreignquote{english}{Clear accountability and ownership}~\cite[sez.\ «Living Our
+    Values»]{ultralytics-values}.
+\end{itemize}
+
+\richiamo{sec:avanz-okr}{Il ciclo trimestrale, i check-in e la scala di valutazione degli
+OKR sono trattati nel \cref{cap:misurare-avanzamento}.}
+
+\begin{attenzione}[OKR e responsabilità: che cosa si trasferisce all'hardware]
+  \emph{Analisi degli autori, non della fonte.}
+  \begin{itemize}
+    \item \textbf{Si trasferisce}: separare l'obiettivo (qualitativo) dalla misura
+      (quantitativa, con scadenza) e dalle attività; dare a ogni obiettivo un responsabile
+      chiaro; rendere visibili a tutti gli obiettivi. Questo è coerente con il requisito
+      ECSS di un solo responsabile per WP (\cref{sec:squadre-ecss}), che però è un
+      requisito normativo su un'altra struttura.
+    \item \textbf{Non si trasferisce così com'è}: il ritmo trimestrale e le metriche
+      dell'handbook (stelle su GitHub, download) nascono da un prodotto software pubblicato
+      di continuo. In un progetto hardware molti risultati arrivano solo a valle di
+      fabbricazione e prove, con tempi più lunghi di un trimestre.
+    \item \textbf{Non sostituisce} la WBS né il piano: l'handbook stesso indica come errore
+      confondere gli OKR con i piani di progetto (\cref{sec:avanz-okr}).
+  \end{itemize}
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{L'inserimento dei nuovi membri secondo Ultralytics}
+\label{sec:squadre-onboarding}
+
+Nessuna fonte istituzionale della cartella (NASA, ECSS, GAO, CRS) tratta l'inserimento
+\eng{onboarding} di nuove persone in un gruppo di progetto. L'unica fonte è l'handbook di
+Ultralytics, che descrive i primi 90 giorni~\cite{ultralytics-onboarding}. È
+un'affermazione aziendale.
+
+\subsection{Una crescita a tappe}
+
+La \cref{tab:squadre-onboarding} riassume le tappe e mostra come cresce la responsabilità
+affidata alla persona nuova.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tappe dell'inserimento secondo l'handbook di Ultralytics (affermazione
+  aziendale)~\cite{ultralytics-onboarding}.}
+  \label{tab:squadre-onboarding}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{2.6cm} Y L{3.2cm}@{}}
+    \toprule
+    \theadrow\thd{Tappa} & \thd{Che cosa chiede l'handbook} & \thd{Sezione}\\
+    \midrule
+    Prima dell'inizio & materiali di inserimento ricevuti 5--7 giorni lavorativi prima
+      dell'inizio & «Before Your First Day»\\
+    Prima settimana & conoscere azienda e squadra, imparare gli strumenti; consegnare un
+      primo contributo piccolo (\foreignquote{english}{documentation fix, test addition,
+      or bug fix}) & «First Week»\\
+    Primo mese & settimana~3: \foreignquote{english}{Take on project ownership with
+      defined scope and timeline}; settimana~4: consegnare il progetto o una milestone e
+      fissare con il responsabile gli obiettivi a 90 giorni & «First Month»\\
+    Primi 90 giorni & \foreignquote{english}{Own Your Domain}; guidare funzioni dal
+      progetto al rilascio; \foreignquote{english}{Help onboard the next new team member}
+      & «First 90 Days»\\
+    Fine dei 90 giorni & revisione con il responsabile rispetto agli obiettivi a 90 giorni;
+      obiettivi del trimestre successivo & «End of 90 Days»\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Per i ruoli di ingegneria l'handbook indica una progressione simile: nelle settimane 3--4
+\foreignquote{english}{Own small feature, participate in design reviews}; nel terzo mese
+\foreignquote{english}{Drive architecture decisions, contribute to technical
+roadmap}~\cite[sez.\ «Engineering Roles»]{ultralytics-onboarding}. Gli obiettivi a 90
+giorni sono definiti con il responsabile e devono essere \foreignquote{english}{specific,
+measurable}~\cite[sez.\ «90-Day Goals Framework»]{ultralytics-onboarding}.
+
+\begin{attenzione}[inserimento: che cosa si trasferisce all'hardware]
+  \emph{Analisi degli autori, non della fonte.}
+  \begin{itemize}
+    \item \textbf{Si trasferisce}: la responsabilità affidata per gradi, prima su un
+      compito piccolo, poi su un progetto con \enquote{ambito e tempi definiti}; obiettivi
+      a 90 giorni concordati e misurabili; il compito di aiutare il prossimo nuovo membro.
+    \item \textbf{Non si trasferisce così com'è}: il primo contributo in una settimana
+      (una correzione di codice) presuppone che il lavoro si possa integrare e annullare
+      in poche ore. In hardware un pezzo lavorato, un ordine o una prova distruttiva non
+      si annullano con un \emph{rollback}: il primo compito di una persona nuova va scelto
+      in modo che un errore resti economico.
+    \item \textbf{Da verificare caso per caso}: i tempi (settimana~3, 90 giorni) sono
+      quelli di Ultralytics e non hanno base in altre fonti della cartella.
+  \end{itemize}
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Le fonti a confronto}
+\label{sec:squadre-confronto}
+
+La \cref{tab:squadre-confronto} affianca le fonti sui temi comuni. Ogni colonna ha la sua
+fonte e il suo tipo di enunciato. Non è una tabella di equivalenze.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Organizzazione delle squadre: che cosa dice ciascuna fonte. Confronto
+  indicativo, con fonte e tipo di enunciato per colonna.}
+  \label{tab:squadre-confronto}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{2.0cm} Y Y Y Y@{}}
+    \toprule
+    \theadrow\thd{Tema} & \thd{NASA SEH (handbook, \emph{should})} &
+      \thd{ECSS-M-ST-10C (§5: \emph{shall})} & \thd{Kelly (aziendale)} &
+      \thd{Ultralytics (aziendale, software)}\\
+    \midrule
+    Chi guida & nei progetti piccoli il PM può svolgere le funzioni di SE (p.~4) & un
+      project manager con il gruppo sotto la sua autorità (§5.2.1.2 b) & controllo
+      \enquote{practically complete} al manager (r.~1) & OKR con responsabili chiari
+      («Common Pitfalls»)\\
+    Responsabilità & ruoli e responsabilità chiari dalla pianificazione precoce
+      (pp.~113--114) & un solo responsabile per WP (§5.3 o) & -- & \enquote{Clear
+      accountability and ownership} (valori)\\
+    Dimensione & -- & gruppo autonomo o nucleo con supporto esterno (§4.2.1, descrittivo)
+      & poche persone, \enquote{10\% to 25\%} (r.~3) & --\\
+    Rapporti & misure tecniche riportate in formato coerente a tutti i livelli
+      (§6.7.1.2.1, p.~159) & rapporti di
+      avanzamento secondo Annex~E (§5.2.2.2 a) & minimo numero di rapporti (r.~5) & OKR
+      visibili a tutti («Transparency»)\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\begin{insintesi}
+  \begin{itemize}
+    \item NASA: nei progetti piccoli il project manager può svolgere le pratiche di
+      ingegneria dei sistemi, ma le funzioni vanno svolte comunque; tutto il gruppo
+      tecnico partecipa~\cite[p.~4]{nasa-seh-2016}.
+    \item ECSS: l'organizzazione è più spesso un nucleo di progetto con supporto esterno;
+      i requisiti chiedono un project manager con autorità, personale chiave qualificato,
+      un solo responsabile per WP e azioni tracciate con responsabile e data~\cite{ecss-m-st-10c}.
+    \item PMBOK~7 (linea guida): il Team performance domain mira a un gruppo ad alte
+      prestazioni; la gestione può essere accentrata o distribuita, la leadership è di
+      tutti; i gruppi fra organizzazioni diverse richiedono più lavoro iniziale; lo stile
+      di leadership si adatta al progetto~\cite{pmbok-7}.
+    \item Kelly: poche persone valide, pochi rapporti ma lavoro registrato, prove precoci,
+      specifiche concordate prima. Sono regole aziendali in contesto militare~\cite{lm-kelly-14}.
+    \item Ultralytics: OKR come quadro di allineamento, con responsabili e trasparenza;
+      inserimento con responsabilità crescente in 90 giorni. Sono pratiche di un'azienda
+      software: tempi e reversibilità non si trasferiscono così come sono all'hardware.
+  \end{itemize}
+\end{insintesi}

@@ -1,0 +1,422 @@
+% =============================================================================
+%  Bibliografia (biblatex / biber) -- proprietario: orchestratore
+%  Regole: autori, titoli e date presi dai file stessi (notes/sources/*.txt);
+%  se un dato manca nel file e' omesso. urldate = data di scaricamento.
+%  Nel campo note: il nome del file nella cartella delle fonti
+%  /home/dedo/ISPsym/docs/1 - System Level/pdf/Project Management
+%  (i PDF non sono copiati nel progetto).
+% =============================================================================
+
+% --- NASA ------------------------------------------------------------------
+@manual{nasa-seh-2016,
+  author       = {{National Aeronautics and Space Administration}},
+  title        = {NASA Systems Engineering Handbook},
+  number       = {NASA SP-2016-6105 Rev2},
+  url          = {https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf},
+  urldate      = {2026-11-24},
+  organization = {NASA Headquarters, Office of the Chief Engineer},
+  location     = {Washington, D.C.},
+  note         = {Data di pubblicazione non riportata nel file (sostituisce la SP-2007-6105 Rev~1
+                  del dicembre 2007). File: \path{NASA_SP-2016-6105_Rev2_Systems_Engineering_Handbook.pdf}}
+}
+
+% --- ECSS ------------------------------------------------------------------
+@manual{ecss-m-st-10c,
+  author       = {{ECSS Secretariat}},
+  title        = {Space project management -- Project planning and implementation},
+  number       = {ECSS-M-ST-10C Rev.~1},
+  organization = {ESA-ESTEC, Requirements \& Standards Division},
+  location     = {Noordwijk},
+  date         = {2009-03-06},
+  url          = {https://ecss.nl/wp-content/uploads/standards/ecss-m/ECSS-M-ST-10C_Rev.16March2009.pdf},
+  urldate      = {2026-11-24},
+  note         = {File: \path{ECSS-M-ST-10C_Rev1_Project_planning_and_implementation.pdf}}
+}
+
+@manual{ecss-e-hb-10-02a,
+  author       = {{ECSS Secretariat}},
+  title        = {Space engineering -- Verification guidelines},
+  number       = {ECSS-E-HB-10-02A},
+  organization = {ESA-ESTEC, Requirements \& Standards Division},
+  location     = {Noordwijk},
+  date         = {2010-12-17},
+  url          = {https://ecss.nl/wp-content/uploads/handbooks/ecss-e-hb/ECSS-E-HB-10-02A17December2010.pdf},
+  urldate      = {2026-11-24},
+  note         = {File: \path{ECSS-E-HB-10-02A_Verification_guidelines_model_philosophy.pdf}}
+}
+
+@manual{esa-pointing-hb,
+  author       = {{ESSB-HB-E-003 Working Group}},
+  title        = {ESA pointing error engineering handbook},
+  number       = {ESSB-HB-E-003, Issue~1, Revision~0},
+  organization = {ESA},
+  date         = {2011-07-19},
+  note         = {Usato solo per esempi di budget di puntamento. URL non riportato
+                  nella cartella delle fonti. File: ESA pointing error engineering
+                  handbook (19July2011).pdf, nella cartella superiore
+                  1 - System Level/pdf/}
+}
+
+% --- Sviluppo guidato dal rischio ---------------------------------------------
+@report{boehm-2000-spiral,
+  author       = {Boehm, Barry},
+  title        = {Spiral Development: Experience, Principles, and Refinements},
+  subtitle     = {Spiral Development Workshop, February 9, 2000},
+  type         = {Special Report},
+  number       = {CMU/SEI-2000-SR-008},
+  institution  = {Software Engineering Institute, Carnegie Mellon University},
+  location     = {Pittsburgh, PA},
+  date         = {2000-07},
+  url          = {https://www.sei.cmu.edu/documents/5439/2000_003_001_13655.pdf},
+  urldate      = {2026-11-24},
+  note         = {A cura di Wilfred J. Hansen. File: \path{Boehm_2000_Spiral_Development_CMU-SEI-2000-SR-008.pdf}}
+}
+
+@online{infoq-2014-icsm,
+  author       = {Linders, Ben},
+  title        = {Q\&A with Barry Boehm and Richard Turner on The Incremental Commitment Spiral Model},
+  organization = {InfoQ},
+  date         = {2014-08-27},
+  url          = {https://www.infoq.com/articles/boehm-turner-icsm},
+  urldate      = {2026-11-24},
+  note         = {Intervista; fonte secondaria sul libro di Boehm, Lane, Koolmanojwong
+                  e Turner. File: \path{web/InfoQ_2014_Boehm_Turner_ICSM.html}}
+}
+
+% --- GAO ---------------------------------------------------------------------
+@report{gao-nsiad-99-162,
+  author       = {{United States General Accounting Office}},
+  title        = {Best Practices: Better Management of Technology Development Can Improve Weapon System Outcomes},
+  type         = {Report},
+  number       = {GAO/NSIAD-99-162},
+  institution  = {United States General Accounting Office},
+  location     = {Washington, D.C.},
+  date         = {1999-07},
+  url          = {https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-99-162/pdf/GAOREPORTS-NSIAD-99-162.pdf},
+  urldate      = {2026-11-24},
+  note         = {File: \path{GAO-NSIAD-99-162_Best_Practices_Technology_Maturity.pdf}}
+}
+
+@report{gao-26-108457,
+  author       = {{United States Government Accountability Office}},
+  title        = {Weapon Systems Annual Assessment: Requiring Mature Technologies Could Enable Shift to Rapid Delivery},
+  type         = {Report},
+  number       = {GAO-26-108457},
+  institution  = {United States Government Accountability Office},
+  location     = {Washington, D.C.},
+  date         = {2026-07},
+  url          = {https://www.gao.gov/products/gao-26-108457},
+  urldate      = {2026-11-24},
+  note         = {File: gao-26-108457.pdf}
+}
+
+@report{gao-23-105868,
+  author       = {{United States Government Accountability Office}},
+  title        = {Directed Energy Weapons: DOD Should Focus on Transition Planning},
+  type         = {Report},
+  number       = {GAO-23-105868},
+  institution  = {United States Government Accountability Office},
+  location     = {Washington, D.C.},
+  date         = {2023-04},
+  url          = {https://www.gao.gov/assets/gao-23-105868.pdf},
+  urldate      = {2026-11-24},
+  note         = {Rapporto completo. File: gao-23-105868.pdf}
+}
+
+@report{gao-23-105868-hl,
+  author       = {{United States Government Accountability Office}},
+  title        = {Highlights of GAO-23-105868: Directed Energy Weapons: DOD Should Focus on Transition Planning},
+  type         = {Highlights},
+  number       = {GAO-23-105868},
+  institution  = {United States Government Accountability Office},
+  date         = {2023-04},
+  url          = {https://www.gao.gov/products/gao-23-105868},
+  urldate      = {2026-11-24},
+  note         = {Sintesi di 1 pagina. File: gao-23-105868-highlights.pdf}
+}
+
+% --- CRS ---------------------------------------------------------------------
+@report{crs-r46925,
+  author       = {Sayler, Kelley M. and DiMascio, Jennifer and Feickert, Andrew and O'Rourke, Ronald},
+  title        = {Department of Defense Directed Energy Weapons: Background and Issues for Congress},
+  type         = {CRS Report},
+  number       = {R46925},
+  institution  = {Congressional Research Service},
+  date         = {2024-07-11},
+  url          = {https://www.everycrsreport.com/files/2024-07-11_R46925_4c1e5a38ad3d6906a3ea03e0972e08d8979659f3.pdf},
+  urldate      = {2026-11-24},
+  note         = {Aggiornato al 11/07/2024. File: \path{CRS_R46925_DoD_Directed_Energy_Weapons_2024.pdf}}
+}
+
+@report{crs-r41526,
+  author       = {{Congressional Research Service}},
+  title        = {Navy Shipboard Lasers for Surface, Air, and Missile Defense: Background and Issues for Congress},
+  type         = {CRS Report},
+  number       = {R41526},
+  institution  = {Congressional Research Service},
+  date         = {2015-06-12},
+  url          = {https://www.everycrsreport.com/files/20150612_R41526_92640d8da4efffda27f05a9e6b155d1a6e5c926f.html},
+  urldate      = {2026-11-24},
+  note         = {Autore non riportato nella copia HTML; CRS R46925 (p.~19, nota~99) attribuisce il
+                  rapporto R41526 a Ronald O'Rourke, senza indicarne la versione. Copia HTML di
+                  everycrsreport.com. File: \path{web/CRS_R41526_Navy_Shipboard_Lasers_2015-06-12.html}}
+}
+
+% --- Pianificazione e organizzazione ------------------------------------------
+@unpublished{leach-1999-ccpm,
+  author       = {Leach, Larry P.},
+  title        = {Critical Chain Project Management Improves Project Performance},
+  note         = {Preprint; frontespizio \textcopyright\ Advanced Projects Institute 1997, pagine
+                  interne \textcopyright\ 2000. Rivista e anno di pubblicazione non riportati nel
+                  file (metadati PDF \enquote{PMJOURN\_R7}). Numero di pagina in testa alla pagina:
+                  pagina stampata = pagina PDF $-$ 1. Fonte secondaria su Goldratt.
+                  File: \path{Leach_1999_Critical_Chain_Project_Management.pdf}},
+  url          = {https://www.cin.ufpe.br/~gmp/docs/papers/The%20critical%20chain.pdf},
+  urldate      = {2026-11-24}
+}
+
+@online{lm-kelly-14,
+  author       = {{Lockheed Martin Skunk Works}},
+  title        = {Kelly's 14 Rules},
+  url          = {https://sustainability.lockheedmartin.com/content/dam/lockheed-martin/aero/photo/skunkworks/kellys-14-rules.pdf},
+  urldate      = {2026-11-24},
+  note         = {Poster di una pagina; data non riportata nel file; numerazione delle regole
+                  verificata sull'immagine. Affermazione aziendale. File: \path{Lockheed_Martin_Kellys_14_Rules.pdf}}
+}
+
+@online{sobek-1999-sbce,
+  author       = {Sobek II, Durward K. and Ward, Allen C. and Liker, Jeffrey K.},
+  title        = {Toyota's Principles of Set-Based Concurrent Engineering},
+  organization = {MIT Sloan Management Review},
+  date         = {1999-01-15},
+  url          = {https://sloanreview.mit.edu/article/toyotas-principles-of-setbased-concurrent-engineering/},
+  urldate      = {2026-11-24},
+  note         = {Magazine Winter 1999. File: \path{web/Sobek_Ward_Liker_1999_MIT_SMR_set-based.html}}
+}
+
+% --- Siemens -----------------------------------------------------------------
+@manual{siemens-wp-se,
+  author       = {{Siemens PLM Software}},
+  title        = {Getting started with systems engineering},
+  subtitle     = {Key capabilities and benefits of systems engineering},
+  type         = {White paper},
+  year         = {2017},
+  url          = {https://www.plm.automation.siemens.com/en_us/Images/Siemens-PLM-Teamcenter-Getting-Started-With-Systems-Engineering-wp_tcm1023-206428.pdf},
+  urldate      = {2026-11-24},
+  note         = {Anno dal \textcopyright\ 2017 nel file. File: \path{Siemens_Getting_Started_With_Systems_Engineering_WP.pdf}}
+}
+
+@online{siemens-mbse-ep1,
+  author       = {Finberg, Nick},
+  title        = {The application of model-based systems engineering -- ep. 1 Transcript},
+  organization = {Siemens, Thought Leadership blog},
+  date         = {2021-09-17},
+  url          = {https://blogs.sw.siemens.com/thought-leadership/the-application-of-model-based-systems-engineering-ep-1-transcript/},
+  urldate      = {2026-11-24},
+  note         = {Trascrizione di podcast. File: \path{web/Siemens_MBSE_ep1_transcript_2021.html}}
+}
+
+@online{siemens-mbse-ep4,
+  author       = {Finberg, Nick},
+  title        = {The application of Model-Based Systems Engineering -- ep. 4 Transcript},
+  organization = {Siemens, Thought Leadership blog},
+  date         = {2021-11-29},
+  url          = {https://blogs.sw.siemens.com/thought-leadership/the-application-of-model-based-systems-engineering-ep-4-transcript/},
+  urldate      = {2026-11-24},
+  note         = {Trascrizione di podcast. File: \path{web/Siemens_MBSE_ep4_transcript_2021.html}}
+}
+
+@online{siemens-cole-2024,
+  author       = {Cole, Claire},
+  title        = {Take aerospace MBSE to the next level with a mission-driven approach},
+  organization = {Siemens, Aerospace \& Defense blog},
+  date         = {2024-04-12},
+  url          = {https://blogs.sw.siemens.com/aerospace-defense/2024/04/12/mission-driven-approach-to-aerospace-mbse/},
+  urldate      = {2026-11-24},
+  note         = {File: \path{web/Siemens_Cole_2024_Mission-driven_MBSE.html}}
+}
+
+% --- Casi di studio: comunicati e stampa --------------------------------------
+@online{navalnews-2021,
+  author       = {Vavasseur, Xavier},
+  title        = {Rheinmetall and MBDA win contract for Naval Laser Weapons System},
+  organization = {Naval News},
+  date         = {2021-01-28},
+  url          = {https://www.navalnews.com/naval-news/2021/01/rheinmetall-and-mbda-win-contract-for-naval-laser-weapons-system/},
+  urldate      = {2026-11-24},
+  note         = {File: \path{web/NavalNews_2021-01_Rheinmetall_MBDA_contract.html}}
+}
+
+@online{rheinmetall-2022,
+  author       = {{Rheinmetall}},
+  title        = {German Armed Forces conduct first operational tests of high-energy laser weapon against drones},
+  date         = {2022-10-27},
+  url          = {https://www.rheinmetall.com/en/media/news-watch/news/2022/2022-10-27_german-armed-forces-conduct-first-operational-tests-of-high-energy-laser-weapon-against-drones},
+  urldate      = {2026-11-24},
+  note         = {Comunicato stampa aziendale (press release). File: \path{web/Rheinmetall_2022-10-27_first_operational_tests_laser.html}}
+}
+
+@online{rheinmetall-2023,
+  author       = {{Rheinmetall}},
+  title        = {Bundeswehr successfully concludes laser weapon trials at sea},
+  date         = {2023-09-22},
+  url          = {https://www.rheinmetall.com/en/media/news-watch/news/2023/9/2023-09-22-laser-weapon-trials-at-sea},
+  urldate      = {2026-11-24},
+  note         = {Comunicato stampa aziendale (press release). File: \path{web/Rheinmetall_2023-09-22_laser_weapon_trials_at_sea.html}}
+}
+
+@online{govuk-2022-dragonfire,
+  author       = {{Defence Science and Technology Laboratory}},
+  title        = {Laser power moves a step closer for UK defence},
+  organization = {GOV.UK},
+  date         = {2022-11-08},
+  url          = {https://www.gov.uk/government/news/laser-power-moves-a-step-closer-for-uk-defence},
+  urldate      = {2026-11-24},
+  note         = {Comunicato stampa governativo (press release). File: \path{web/GOVUK_2022_DragonFire_laser_step_closer.html}}
+}
+
+@online{govuk-2024-dragonfire,
+  author       = {{Defence Science and Technology Laboratory} and {Ministry of Defence}},
+  title        = {Advanced future military laser achieves UK first},
+  organization = {GOV.UK},
+  date         = {2024-01-19},
+  url          = {https://www.gov.uk/government/news/advanced-future-military-laser-achieves-uk-first},
+  urldate      = {2026-11-24},
+  note         = {News story; ultimo aggiornamento 21/03/2024 (aggiunto un video). Comunicato
+                  governativo. File: \path{web/GOVUK_2024_DragonFire_UK_first.html}}
+}
+
+@online{govuk-2025-dragonfire,
+  author       = {{Ministry of Defence} and Pollard, Luke},
+  title        = {Boost for Armed Forces as new laser weapon takes down high-speed drones},
+  organization = {GOV.UK},
+  date         = {2025-11-20},
+  url          = {https://www.gov.uk/government/news/boost-for-armed-forces-as-new-laser-weapon-takes-down-high-speed-drones},
+  urldate      = {2026-11-24},
+  note         = {Comunicato governativo. File: \path{web/GOVUK_2025_DragonFire_high-speed_drones.html}}
+}
+
+% --- Ultralytics handbook (azienda software) ----------------------------------
+@online{ultralytics-home,
+  author       = {{Ultralytics}},
+  title        = {Welcome to the Ultralytics Handbook},
+  date         = {2025-08-27},
+  url          = {https://handbook.ultralytics.com/},
+  urldate      = {2026-11-24},
+  note         = {Data di creazione della pagina. Manuale aziendale. File: \path{web/Ultralytics_handbook_home.html}}
+}
+
+@online{ultralytics-okrs,
+  author       = {{Ultralytics}},
+  title        = {Objectives and Key Results (OKRs)},
+  date         = {2025-08-27},
+  url          = {https://handbook.ultralytics.com/goals/okrs},
+  urldate      = {2026-11-24},
+  note         = {Pagina goals/okrs; data di creazione. Manuale aziendale. File: \path{web/Ultralytics_handbook_goals_okrs.html}}
+}
+
+@online{ultralytics-product-dev,
+  author       = {{Ultralytics}},
+  title        = {Product Development Workflow},
+  url          = {https://handbook.ultralytics.com/workflows/product-development},
+  urldate      = {2026-11-24},
+  note         = {Pagina workflows/product-development; data non riportata nel file.
+                  Manuale aziendale. File: \path{web/Ultralytics_handbook_workflows_product-development.html}}
+}
+
+@online{ultralytics-values,
+  author       = {{Ultralytics}},
+  title        = {Ultralytics Mission, Vision, \& Values},
+  date         = {2025-08-27},
+  url          = {https://handbook.ultralytics.com/mission-vision-values},
+  urldate      = {2026-11-24},
+  note         = {Pagina mission-vision-values; data di creazione. Manuale aziendale.
+                  File: \path{web/Ultralytics_handbook_mission-vision-values.html}}
+}
+
+@online{ultralytics-onboarding,
+  author       = {{Ultralytics}},
+  title        = {New Team Member Onboarding},
+  date         = {2025-10-04},
+  url          = {https://handbook.ultralytics.com/people/onboarding},
+  urldate      = {2026-11-24},
+  note         = {Pagina people/onboarding; data di creazione. Manuale aziendale.
+                  File: \path{web/Ultralytics_handbook_people_onboarding.html}}
+}
+
+@online{ultralytics-docs,
+  author       = {{Ultralytics}},
+  title        = {Documentation Workflow},
+  date         = {2025-08-27},
+  url          = {https://handbook.ultralytics.com/workflows/documentation},
+  urldate      = {2026-11-24},
+  note         = {Pagina workflows/documentation; data di creazione. Manuale aziendale.
+                  File: \path{web/Ultralytics_handbook_workflows_documentation.html}}
+}
+
+% ---------------------------------------------------------------------------
+% Aggiornamento 2 (24/11/2026, sera): fonti aggiunte dall'utente
+% ---------------------------------------------------------------------------
+@article{bennett-lemoine-2014,
+  author       = {Bennett, Nathan and Lemoine, G. James},
+  title        = {What a difference a word makes: Understanding threats to performance
+                  in a {VUCA} world},
+  journaltitle = {Business Horizons},
+  date         = {2014},
+  doi          = {10.1016/j.bushor.2014.01.001},
+  note         = {Bozza non corretta dell'editore (\emph{uncorrected proof}, BUSHOR 1126):
+                  numeri di pagina e formulazione possono differire dalla versione
+                  pubblicata. File: \path{BUSHOR_1126.pdf}}
+}
+
+@book{pmbok-7,
+  author       = {{Project Management Institute}},
+  title        = {The Standard for Project Management and a Guide to the Project Management
+                  Body of Knowledge ({PMBOK} Guide)},
+  edition      = {7},
+  publisher    = {Project Management Institute},
+  location     = {Newtown Square, PA},
+  date         = {2021},
+  isbn         = {9781628256642},
+  note         = {URL non riportato: copia nella cartella delle fonti. File: A Guide to the Project Management Body of Knowledge (PMBOK Guide)
+                  -- Seventh Edition \ldots.pdf}
+}
+
+@book{goldratt-1997-cc,
+  author       = {Goldratt, Eliyahu M.},
+  title        = {Critical Chain},
+  publisher    = {The North River Press},
+  location     = {Great Barrington, MA},
+  date         = {1997},
+  isbn         = {0-88427-153-6},
+  note         = {Opera in forma di romanzo: i passaggi sono dialoghi dei personaggi.
+                  File: Critical chain (Eliyahu M. Goldratt).pdf}
+}
+
+@book{boehm-2014-icsm,
+  author       = {Boehm, Barry and Lane, Jo Ann and Koolmanojwong, Supannika and
+                  Turner, Richard},
+  title        = {The Incremental Commitment Spiral Model},
+  subtitle     = {Principles and Practices for Successful Systems and Software},
+  publisher    = {Pearson Education},
+  location     = {Upper Saddle River, NJ},
+  date         = {2014-05},
+  isbn         = {978-0-321-80822-6},
+  note         = {Estratto di 62 pagine con pagine non contigue: citare la pagina stampata
+                  nell'intestazione. Contiene risguardi, indice, prefazione, prologo, cap.~3
+                  (pp.~81--96) e indice analitico; mancano gli altri capitoli. URL non
+                  riportato. File: \path{0321808223.pdf}}
+}
+
+@article{boehm-1986-spiral,
+  author       = {Boehm, Barry W.},
+  title        = {A Spiral Model of Software Development and Enhancement},
+  journaltitle = {ACM SIGSOFT Software Engineering Notes},
+  volume       = {11},
+  number       = {4},
+  date         = {1986-08},
+  pages        = {14--24},
+  note         = {Scansione senza testo estraibile: citazioni verificate a vista. È la
+                  versione precedente all'articolo su IEEE Computer (1988), che non è nella
+                  cartella delle fonti. File: boehm-spiral.pdf}
+}

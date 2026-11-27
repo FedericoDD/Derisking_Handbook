@@ -1,0 +1,139 @@
+% =============================================================================
+%  FIG-06-01 -- NASA: gestione del rischio tecnico (RIDM e CRM)
+%  Proprietario: g3 (lancio B). Fonte: nasa-seh-2016, §6.4.1, pp. 141-143;
+%  Fig. 6.4-3, p. 141 (letta a vista); Fig. 6.4-4, p. 142 (letta a vista).
+%  Sotto-diagrammi: (a) Fig. 6.4-3 ridisegnata; (b) Fig. 6.4-4 ridisegnata;
+%  (c) passi 4-6 dal testo §6.4.1.2.4-6.4.1.2.6, p. 143 (secondo ambiente figure,
+%  \ContinuedFloat: stessa numerazione, nessuna voce nell'elenco delle figure).
+%  Log nodo per nodo: notes/g3-diagrammi.md. Nessun nodo «ipotesi».
+% =============================================================================
+\begin{figure}[tbp]
+  \centering
+  % ---------------------------------------------------------------- (a) ------
+  {\sffamily\small\textbf{(a)} Flusso del processo (Fig.~6.4-3)\par}\smallskip
+  \begin{tikzpicture}[
+      att/.style={pm attivita,text width=50mm,minimum height=9mm},
+      ing/.style={pm prodotto,text width=29mm},
+      ori/.style={font=\sffamily\footnotesize\itshape,text=dymblue,align=center,
+                  text width=34mm},
+      every node/.append style={execute at begin node={\hyphenpenalty=10000}}]
+    % attivita' (colonna centrale)
+    \node[att] (a1) at (0,0)     {Preparare una strategia per la gestione del rischio tecnico};
+    \node[att] (a2) at (0,-1.45) {Identificare i rischi tecnici};
+    \node[att] (a3) at (0,-2.9)  {Condurre la valutazione del rischio tecnico};
+    \node[att] (a4) at (0,-4.35) {Prepararsi alla mitigazione del rischio tecnico};
+    \node[att] (a5) at (0,-5.8)  {Monitorare periodicamente lo stato di ogni rischio tecnico};
+    \node[att] (a6) at (0,-7.25) {Attuare i piani di mitigazione e di contingenza quando scattano};
+    \node[att] (a7) at (0,-8.7)  {Raccogliere i prodotti del lavoro della gestione del rischio tecnico};
+    \foreach \i/\j in {a1/a2,a2/a3,a3/a4,a4/a5,a5/a6,a6/a7}
+      \draw[pm freccia] (\i) -- (\j);
+    \node[pm connettore] (c1) at (3.15,-4.35) {1};
+    \draw[thick,draw=dymblue] (a4.east) -- (c1.west);
+    \node[draw=dymblue,thick,fit=(a1)(a7)(c1),inner xsep=2.5mm,inner ysep=2.5mm] (box) {};
+    % ingressi (sinistra)
+    \node[ing] (i1) at (-6.0,-0.15) {Piano di gestione del rischio del progetto};
+    \node[ori,above=0.5mm of i1] {Dal progetto};
+    \node[ing] (i2) at (-6.0,-2.75) {Questioni di rischio tecnico};
+    \node[ori,above=0.5mm of i2] {Dal progetto e da tutti i processi tecnici};
+    \node[ing] (i3) at (-6.0,-5.7) {Misure dello stato del rischio tecnico};
+    \node[ori,above=0.5mm of i3] {Dai processi Technical Assessment e Decision Analysis};
+    \node[ing] (i4) at (-6.0,-8.6) {Requisiti di rendicontazione del rischio tecnico};
+    \node[ori,above=0.5mm of i4] {Dal progetto e dal processo Technical Assessment};
+    \foreach \i in {i1,i2,i3,i4}
+      \draw[pm freccia] (\i.east) -- (\i.east -| box.west);
+    % uscite (destra)
+    \node[ing] (u1) at (6.2,-1.55) {Azioni di mitigazione e/o di contingenza};
+    \node[ori,above=0.5mm of u1] {Al processo Technical Planning};
+    \node[ing] (u2) at (6.2,-4.55) {Rapporti sul rischio tecnico};
+    \node[ori,above=0.5mm of u2] {Al progetto e al processo Technical Data Management};
+    \node[ing] (u3) at (6.2,-7.45) {Prodotti del lavoro della gestione del rischio tecnico};
+    \node[ori,above=0.5mm of u3] {Al processo Technical Data Management};
+    \foreach \u in {u1,u2,u3}
+      \draw[pm freccia] (\u.west -| box.east) -- (\u.west);
+    % ingressi aggiuntivi (testo, p. 142)
+    \node[ing,text width=46mm] (i5) at (-3.0,-10.75) {Altri piani e politiche (SEMP, prodotti di dati tecnici, metriche e soglie)};
+    \node[ing,text width=46mm] (i6) at (3.0,-10.75) {Ingressi tecnici (aspettative, ConOps, vincoli, baseline, requisiti, esperienza)};
+    \node[ori,text width=90mm] at (0,-12.0) {Ingressi aggiuntivi che possono essere utili (testo, p.~142)};
+    \draw[pm freccia] (i5.north) -- (i5.north |- box.south);
+    \draw[pm freccia] (i6.north) -- (i6.north |- box.south);
+  \end{tikzpicture}
+
+  \bigskip
+  % ---------------------------------------------------------------- (b) ------
+  {\sffamily\small\textbf{(b)} RM come interazione di RIDM e CRM (Fig.~6.4-4)\par}\smallskip
+  \begin{tikzpicture}[every node/.append style={execute at begin node={\hyphenpenalty=10000}}]
+    \node[pm attivita,text width=48mm] (ridm) at (-3.3,0) {\textbf{RIDM}: decisioni che
+      orientano il progetto (scelta fra alternative, requisiti di prestazione di
+      riferimento)};
+    \node[pm attivita,text width=48mm] (crm) at (3.3,0) {\textbf{CRM}: gestione dei
+      rischi nelle fasi di sviluppo e di attuazione};
+    \draw[pm freccia] (ridm.north) to[bend left=22] (crm.north);
+    \draw[pm freccia] (crm.south) to[bend left=22] (ridm.south);
+    \begin{scope}[on background layer]
+      \node[draw=guideframe,fill=guidebg,rounded corners=0.5mm,fit=(ridm)(crm),
+        inner xsep=3mm,inner ysep=9mm,label={[font=\sffamily\small\bfseries,
+        text=dymblue]north:RM $\equiv$ RIDM + CRM}] {};
+    \end{scope}
+  \end{tikzpicture}
+  \caption[NASA: processo di gestione del rischio tecnico (RIDM e CRM)]{NASA: processo di
+    gestione del rischio tecnico. (a) Ingressi, attività e uscite, ridisegnata e tradotta da
+    Fig.~6.4-3 di \cite[§6.4.1, p.~141]{nasa-seh-2016}, con gli ingressi aggiuntivi
+    \cite[§6.4.1.1, p.~142]{nasa-seh-2016}; il connettore~1 rimanda al dettaglio dei passi~4--6 in (c),
+    nella parte seguente della figura; (b) RM come interazione di RIDM e
+    CRM, ridisegnata da Fig.~6.4-4 di \cite[§6.4.1.2.3, p.~142]{nasa-seh-2016}, che la
+    attribuisce a NASA/SP-2011-3422 (non presente nella cartella delle fonti).}
+  \label{fig:rischio-processo-nasa}
+\end{figure}
+\begin{figure}[htbp]
+  \ContinuedFloat
+  \centering
+  % ---------------------------------------------------------------- (c) ------
+  {\sffamily\small\textbf{(c)} Soglie, monitoraggio e attuazione (passi 4--6 di (a), testo
+    §6.4.1.2.4--6.4.1.2.6)\par}\smallskip
+  \begin{tikzpicture}[
+      att/.style={pm attivita,text width=40mm,minimum height=9mm},
+      dec/.style={pm decisione,text width=24mm,font=\sffamily\footnotesize},
+      every node/.append style={execute at begin node={\hyphenpenalty=10000}}]
+    \node[pm connettore] (c1b) at (-7.15,0) {1};
+    \node[att,text width=46mm] (b1) at (-4.0,0) {Prepararsi alla mitigazione: scegliere i rischi da mitigare e
+      da seguire più da vicino; fissare la soglia di attivazione; individuare chi informare e
+      chi coinvolgere};
+    \node[att] (b2) at (1.0,0) {Monitorare lo stato di ogni rischio alla frequenza fissata
+      nel piano del rischio};
+    \node[pm prodotto,text width=27mm] (p1) at (5.75,0) {Rapporti di stato alla direzione o
+      al board};
+    \node[pm gate,text width=27mm] (g1) at (5.75,-3.0) {Revisioni del ciclo di vita (la
+      maggior parte)};
+    \node[dec] (d1) at (1.0,-3.75) {Soglia di attivazione raggiunta?};
+    \node[dec] (d2) at (-4.5,-3.75) {La direzione o il board decide di attivare in anticipo?};
+    \node[att,text width=46mm] (b3) at (1.0,-6.35) {Attuare i piani di mitigazione e di contingenza;
+      comunicare azioni e risultati alle parti interessate};
+    \node[pm prodotto,text width=27mm] (p2) at (5.75,-6.35) {Rapporti sui piani d'azione};
+    \node[pm gate,text width=27mm] (g2) at (5.75,-9.25) {Board e revisioni del ciclo di vita};
+    \node[att] (b4) at (1.0,-9.25) {Monitorare i risultati del piano d'azione e modificarlo
+      se necessario};
+    \node[dec] (d3) at (-4.5,-9.25) {Rischio residuo e/o impatti accettabili?};
+    \node[pm fine] (f1) at (-4.5,-11.45) {Mitigazione conclusa};
+    \draw[pm freccia] (c1b) -- (b1);
+    \draw[pm freccia] (b1) -- (b2);
+    \draw[pm freccia] (b2) -- (p1);
+    \draw[pm freccia] (p1) -- (g1);
+    \draw[pm freccia] (b2) -- (d1);
+    \draw[pm freccia] (d1) -- node[pm etichetta,right] {sì} (b3);
+    \draw[pm freccia] (d1) -- node[pm etichetta,above] {no} (d2);
+    \draw[pm freccia] (d2.south) |- node[pm etichetta,left,pos=0.3] {sì} (b3.west);
+    \draw[pm freccia ritorno] (d2.north) |- node[pm etichetta,pos=0.75,above]
+      {no: più spesso se vicino alla soglia} (-0.5,-1.85) -| ([xshift=-10mm]b2.south);
+    \draw[pm freccia] (b3) -- (p2);
+    \draw[pm freccia] (p2) -- (g2);
+    \draw[pm freccia] (b3) -- (b4);
+    \draw[pm freccia] (b4) -- (d3);
+    \draw[pm freccia] (d3) -- node[pm etichetta,right] {sì} (f1);
+    \draw[pm freccia ritorno] (d3.north) |- node[pm etichetta,pos=0.75,above]
+      {no: continuare la mitigazione} (-0.5,-7.95) -| ([xshift=-10mm]b4.north);
+  \end{tikzpicture}
+  \caption[]{NASA: processo di gestione del rischio tecnico (continua). (c) Soglia,
+    monitoraggio periodico e attuazione dei piani, elaborazione degli autori dal testo
+    \cite[§6.4.1.2.4--6.4.1.2.6, p.~143]{nasa-seh-2016}. Il connettore~1 rimanda al passo~4
+    di (a).}
+\end{figure}

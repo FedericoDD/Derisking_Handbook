@@ -1,0 +1,52 @@
+% =============================================================================
+%  FIG-FR-01 -- Legenda dei diagrammi di processo (guida alla lettura)
+%  Proprietario: orchestratore. Solo convenzioni grafiche: nessun contenuto delle fonti.
+%  Stili: style/pmdoc.sty («Stili TikZ comuni per i diagrammi di processo»).
+% =============================================================================
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      leg/.style={anchor=west,align=left,font=\sffamily\footnotesize,text width=41mm,
+                  text=black},
+      node distance=4mm]
+    % --- colonna sinistra: nodi -------------------------------------------------
+    \def\xa{1.7} \def\xb{3.6} \def\xc{9.9} \def\xd{11.8}
+    \node[pm inizio] (ini) at (\xa,0) {Inizio};
+    \node[leg] at (\xb,0) {\textbf{pm inizio}, \textbf{pm fine}: inizio o fine del processo.};
+    \node[pm attivita,text width=26mm] (att) at (\xa,-1.9) {Attività};
+    \node[leg] at (\xb,-1.9) {\textbf{pm attivita}: attività o passo del processo.};
+    \node[pm decisione,text width=13mm] (dec) at (\xa,-4.1) {Esito?};
+    \draw[pm freccia] (dec.east) -- ++(0.75,0) node[pm etichetta,above,midway,yshift=1pt] {sì};
+    \draw[pm freccia] (dec.south) -- ++(0,-0.7) node[pm etichetta,right,midway] {no};
+    \node[leg] at (\xb,-4.1) {\textbf{pm decisione}: decisione; ogni uscita porta
+      un'etichetta (\textbf{pm etichetta}).};
+    \node[pm prodotto,text width=24mm] (prd) at (\xa,-6.4) {Prodotto};
+    \node[leg] at (\xb,-6.4) {\textbf{pm prodotto}: documento o prodotto in uscita.};
+    \node[pm gate] (gat) at (\xa,-8.4) {Gate};
+    \node[leg] at (\xb,-8.4) {\textbf{pm gate}: revisione, KDP o altro punto di
+      decisione formale.};
+    % --- colonna destra: ipotesi, frecce, connettore, corsia ------------------------
+    \node[pm ipotesi,text width=26mm] (ipo) at (\xc,0) {Ipotesi};
+    \node[leg] at (\xd,0) {\textbf{pm ipotesi}: analisi o ipotesi degli autori;
+      \emph{non} viene dalle fonti.};
+    \draw[pm freccia] (\xc-1.3,-1.9) -- (\xc+1.3,-1.9);
+    \node[leg] at (\xd,-1.9) {\textbf{pm freccia}: flusso fra due passi.};
+    \draw[pm freccia ritorno] (\xc+1.3,-3.8) -- ++(0,-0.6) -- ++(-2.6,0) -- ++(0,0.6);
+    \node[leg] at (\xd,-4.1) {\textbf{pm freccia ritorno}: ritorno o iterazione.};
+    \node[pm connettore] (con) at (\xc,-6.4) {1};
+    \node[leg] at (\xd,-6.4) {\textbf{pm connettore}: rimando numerato a un altro
+      sotto-diagramma.};
+    \node[pm attivita,text width=16mm,minimum height=7mm,font=\sffamily\footnotesize]
+      (cor) at (\xc+0.35,-8.4) {Passo};
+    \begin{scope}[on background layer]
+      \node[pm corsia=Corsia,fit=(cor),inner xsep=4mm,inner ysep=4.5mm] {};
+    \end{scope}
+    \node[leg] at (\xd,-8.4) {\textbf{pm corsia}: un'istituzione o un ruolo per
+      corsia, con la sua fonte.};
+  \end{tikzpicture}
+  \caption[Legenda dei diagrammi di processo]{Legenda dei diagrammi di processo: un
+    esempio per ogni stile grafico. Le forme seguono le convenzioni comuni dei diagrammi
+    di flusso; il contenuto di ogni diagramma viene solo dalle fonti citate nella sua
+    didascalia, tranne i nodi \enquote{ipotesi}, che sono analisi degli autori.}
+  \label{fig:legenda-diagrammi}
+\end{figure}

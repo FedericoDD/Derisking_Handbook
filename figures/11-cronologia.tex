@@ -1,0 +1,128 @@
+% =============================================================================
+%  FIG-11-02 -- Cronologia dei casi DEW dalla prova a terra alla prova in mare
+%  (CRONOLOGIA DOCUMENTATA, NON PROCESSO)
+%  Proprietario: g5 (cap. 11). Label: fig:casi-cronologia.
+%  Fonti per corsia: LaWS crs-r41526; DragonFire govuk-2022/2024/2025-dragonfire e
+%  navalnews-2021 (commento della redazione); Rheinmetall-MBDA navalnews-2021,
+%  rheinmetall-2022, rheinmetall-2023; DE M-SHORAD crs-r46925, pp. 9-10.
+%  Stessi fatti della tab:casi-cronologia (riga «2022; 2023» del DE M-SHORAD divisa in due).
+%  Log fatto per fatto: notes/g5-diagrammi.md (FIG-11-02). Nodi «ipotesi»: nessuno.
+%  Riquadri = fatti datati (pm attivita); frecce sottili «tempo» = solo ordine di data
+%  DENTRO la corsia; nessuna freccia fra corsie, nessun legame causale; non in scala.
+%  Punto aperto: Q-11-101 (ordine collaudo in fabbrica / integrazione a bordo, G-37).
+% =============================================================================
+\begin{figure}[p]
+  \centering
+  % \fatto{data}{fatto}{ambiente o luogo, solo se la fonte lo dice; -- se non pertinente}{chiave}
+  \newcommand*{\fatto}[4]{\textbf{#1}\\#2\\\textit{#3}~\cite{#4}}
+  \begin{tikzpicture}[
+      every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+      evento/.style={pm attivita,text width=31mm,minimum height=15.5mm,inner sep=0.9mm,
+                     font=\sffamily\footnotesize},
+      tempo/.style={-{Stealth[length=1.8mm]},semithick,draw=dymblue!55,
+                    rounded corners=1.5mm},
+      titolo/.style={font=\sffamily\small\bfseries,text=dymblue,anchor=west}]
+    \def\xa{2.2}\def\xb{5.9}\def\xc{9.6}\def\xd{13.3}
+    % --- (a) LaWS, 2004-2014 (crs-r41526) ---------------------------------------
+    \node[titolo] at (-0.3,0) {(a) LaWS, 2004--2014};
+    \def\ya{-1.3}\def\yb{-3.25}\def\yc{-5.2}
+    \node[evento] (e01) at (\xa,\ya) {\fatto{2004--2006}{combinazione coerente dei
+      fasci non necessaria}{esperimenti Penn State, NRL}{crs-r41526}};
+    \node[evento] (e02) at (\xb,\ya) {\fatto{giu 2009}{5 UAV su 5
+      tentativi}{deserto, China Lake}{crs-r41526}};
+    \node[evento] (e03) at (\xc,\ya) {\fatto{mag 2010}{4 UAV su 4 a circa 1 miglio
+      nautico}{sopra l'acqua}{crs-r41526}};
+    \node[evento] (e04) at (\xd,\ya) {\fatto{giu 2010}{TRL dichiarato
+      \enquote{approaching 6}}{\enquote{relevant (maritime)}}{crs-r41526}};
+    \node[evento] (e05) at (\xa,\yb) {\fatto{lug--set 2012}{3 UAV su 3
+      tentativi}{a bordo della USS Dewey}{crs-r41526}};
+    \node[evento] (e06) at (\xb,\yb) {\fatto{8 apr 2013}{annuncio
+      dell'installazione sulla Ponce}{--}{crs-r41526}};
+    \node[evento] (e07) at (\xc,\yb) {\fatto{ago 2014}{installazione sulla
+      USS Ponce}{Golfo Persico}{crs-r41526}};
+    \node[evento] (e08) at (\xd,\yb) {\fatto{set--nov 2014}{dimostrazioni operative
+      (comunicato ONR)}{a bordo}{crs-r41526}};
+    \node[evento] (e09) at (\xa,\yc) {\fatto{dic 2014}{dichiarato operativo
+      (stampa)}{a bordo}{crs-r41526}};
+    \foreach \a/\b in {e01/e02,e02/e03,e03/e04,e05/e06,e06/e07,e07/e08}
+      \draw[tempo] (\a) -- (\b);
+    \draw[tempo] (e04.south) -- ++(0,-0.2) -| (e05.north);
+    \draw[tempo] (e08.south) -- ++(0,-0.2) -| (e09.north);
+    % --- (b) 2017-2027 ----------------------------------------------------------
+    \node[titolo] at (-0.3,-6.65) {(b) DragonFire, Rheinmetall--MBDA e DE M-SHORAD,
+      2017--2027};
+    % DragonFire (govuk-2022/2024/2025-dragonfire; navalnews-2021, commento)
+    \def\ya{-7.95}\def\yb{-9.9}
+    \node[evento] (e10) at (\xa,\ya) {\fatto{2017}{contratto di 30 milioni di
+      sterline al consorzio}{--}{govuk-2024-dragonfire}};
+    \node[evento] (e11) at (\xb,\ya) {\fatto{2019 (previsto)}{prove; esito non
+      riportato}{in mare e a terra}{navalnews-2021}};
+    \node[evento] (e12) at (\xc,\ya) {\fatto{pubbl.\ 8 nov 2022}{prova ad alta
+      potenza, fino a 3,4~km}{Porton Down}{govuk-2022-dragonfire}};
+    \node[evento] (e13) at (\xd,\ya) {\fatto{pubbl.\ 19 gen 2024}{primo tiro contro
+      bersagli aerei}{Ebridi}{govuk-2024-dragonfire}};
+    \node[evento] (e14) at (\xa,\yb) {\fatto{pubbl.\ 20 nov 2025}{droni fino a
+      650~km/h; contratto di £316 milioni}{Ebridi}{govuk-2025-dragonfire}};
+    \node[evento] (e15) at (\xb,\yb) {\fatto{entro il 2027 (previsto)}{installazione
+      su un Type~45}{a bordo}{govuk-2025-dragonfire}};
+    \foreach \a/\b in {e10/e11,e11/e12,e12/e13,e14/e15}
+      \draw[tempo] (\a) -- (\b);
+    \draw[tempo] (e13.south) -- ++(0,-0.2) -| (e14.north);
+    % Rheinmetall-MBDA (navalnews-2021; rheinmetall-2022; rheinmetall-2023)
+    \def\ya{-12.1}\def\yb{-14.05}
+    \node[evento] (e16) at (\xa,\ya) {\fatto{pubbl.\ 28 gen 2021}{contratto per un
+      dimostratore}{ambiente marittimo}{navalnews-2021}};
+    \node[evento] (e17) at (\xb,\ya) {\fatto{nov 2021}{inizio di integrazione e
+      prova congiunte}{--}{rheinmetall-2022}};
+    \node[evento] (e18) at (\xc,\ya) {\fatto{data non riportata}{collaudo in
+      fabbrica}{poligono di Unterlüß}{rheinmetall-2022}};
+    \node[evento] (e19) at (\xd,\ya) {\fatto{giu 2022}{integrazione a bordo della
+      Sachsen}{a bordo}{rheinmetall-2023}};
+    \node[evento] (e20) at (\xa,\yb) {\fatto{lug 2022}{prima campagna di
+      prova}{baia di Eckernförde}{rheinmetall-2022}};
+    \node[evento] (e21) at (\xb,\yb) {\fatto{30 ago 2022}{primo tiro contro
+      droni}{Baltico, presso Putlos}{rheinmetall-2022}};
+    \node[evento] (e22) at (\xc,\yb) {\fatto{pubbl.\ 22 set 2023}{sei campagne in
+      quasi un anno, più di cento tiri}{a bordo}{rheinmetall-2023}};
+    \foreach \a/\b in {e16/e17,e17/e18,e18/e19,e20/e21,e21/e22}
+      \draw[tempo] (\a) -- (\b);
+    \draw[tempo] (e19.south) -- ++(0,-0.2) -| (e20.north);
+    % DE M-SHORAD (crs-r46925, pp. 9-10)
+    \def\ya{-16.25}
+    \node[evento] (e23) at (\xa,\ya) {\fatto{lug 2021}{\enquote{shoot-off} fra due
+      prototipi}{Fort Sill}{crs-r46925}};
+    \node[evento] (e24) at (\xb,\ya) {\fatto{2022}{esercitazione di quattro
+      settimane}{White Sands}{crs-r46925}};
+    \node[evento] (e25) at (\xc,\ya) {\fatto{2023}{prova a fuoco}{Yuma}{crs-r46925}};
+    \node[evento] (e26) at (\xd,\ya) {\fatto{feb 2024 (stampa)}{quattro prototipi in
+      Medio Oriente}{prove dei soldati}{crs-r46925}};
+    \foreach \a/\b in {e23/e24,e24/e25,e25/e26}
+      \draw[tempo] (\a) -- (\b);
+    \begin{scope}[on background layer]
+      \node[pm corsia=LaWS,fit=(e01)(e04)(e09),inner ysep=2mm] {};
+      \node[pm corsia=DragonFire,fit=(e10)(e13)(e14),inner ysep=2mm] {};
+      \node[pm corsia=Rheinmetall--MBDA,fit=(e16)(e19)(e20),inner ysep=2mm] {};
+      \node[pm corsia=DE M-SHORAD,fit=(e23)(e26),inner ysep=2mm] {};
+    \end{scope}
+  \end{tikzpicture}
+  \caption[Cronologia dei casi DEW, dalla prova a terra alla prova in
+    mare]{Cronologia dei casi DEW, dalla prova a terra alla prova in mare (cronologia
+    documentata, non processo): una corsia per programma, un riquadro per fatto datato
+    con la sua fonte; le frecce sottili danno solo l'ordine di data nella corsia, non
+    legami causali; posizioni non in scala. \enquote{pubbl.}: data di pubblicazione,
+    non della prova; \enquote{(previsto)}: previsione della fonte; in corsivo il luogo
+    o l'ambiente, solo se la fonte lo dice (\enquote{--}: non pertinente). LaWS: fatti
+    della Navy, dell'ONR e della stampa riportati da \cite[sez.\ «Fiber Solid State
+    Lasers (Fiber SSLs)», «LaWS Installed and Tested on USS Ponce, Declared
+    Operational», «Appendix C»]{crs-r41526}; DragonFire: comunicati governativi
+    \cite{govuk-2022-dragonfire,govuk-2024-dragonfire,govuk-2025-dragonfire} e
+    commento della redazione di \cite[sez.\ «Naval News comments»]{navalnews-2021};
+    Rheinmetall--MBDA: affermazioni aziendali \cite{rheinmetall-2022,rheinmetall-2023}
+    e stampa \cite{navalnews-2021}; DE M-SHORAD, laser su veicolo Stryker:
+    \cite[pp.~9--10]{crs-r46925}. Elaborazione degli autori.
+    \TBC[Q-11-101 | ordine fra collaudo in fabbrica e integrazione a bordo di giugno
+    2022 non affermato dalle fonti (lacuna G-37) | data del collaudo in fabbrica a
+    Unterlüß o dell'installazione a bordo a Kiel (Rheinmetall 2022 la dà senza data)
+    | da individuare]}
+  \label{fig:casi-cronologia}
+\end{figure}

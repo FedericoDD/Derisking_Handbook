@@ -1,0 +1,272 @@
+% =============================================================================
+%  Introduzione
+%  Proprietario: orchestratore. Vedi notes/registro.md per concetti, fonti e label.
+%  Ogni affermazione e citazione e' registrata in notes/int-verifica.md.
+% =============================================================================
+\chapter{Introduzione}
+\label{cap:introduzione}
+
+\chapterintro{Questo handbook accompagna chi deve imparare a ridurre per tempo i rischi di
+un progetto critico dell'aerospazio e della difesa, quando i tempi sono stretti e
+l'incertezza iniziale è alta. Il capitolo spiega lo scopo, a chi si rivolge, come
+leggerlo, di quali fonti si serve e perché usa come filo applicativo lo sviluppo di armi
+laser a energia diretta.}
+
+% -----------------------------------------------------------------------------
+\section{Scopo}
+\label{sec:intro-scopo}
+
+\paragraph{Il problema.} Un programma critico parte quasi sempre con molte domande
+aperte: la tecnologia è abbastanza matura? L'ambiente d'impiego è noto? La piattaforma
+potrà ospitare il sistema? Il NASA SEH lo dice in termini generali: molte cause di ritardi,
+extra-costi e cancellazioni sono legate al grado di incertezza all'inizio del progetto, e
+un fattore dominante è la scarsa comprensione della maturità delle tecnologie e delle
+riserve di costo e di tempo necessarie per farle avanzare \cite[App.~G, §G.1,
+p.~206]{nasa-seh-2016}. Lo stesso manuale aggiunge che questa incertezza non si può
+eliminare, ma si può ridurre molto con buone pratiche di ingegneria dei sistemi applicate
+presto \cite[App.~G, §G.1, p.~206]{nasa-seh-2016}.
+
+\paragraph{Che cosa intendiamo per derisking.} Nessuna fonte della cartella usa il termine
+\emph{derisking} (ricerca su tutti i testi, lacuna G-19, \cref{app:C}). In questo manuale
+lo usiamo come termine del documento, con un significato preciso: \textbf{organizzare il
+ciclo di vita e la gestione del progetto in modo da ridurre per prime le incertezze che
+minacciano di più il programma, prima di prendere gli impegni che costano di più}. La
+definizione è degli autori. Le idee su cui poggia hanno invece una fonte:
+\begin{itemize}
+  \item il rischio guida il processo: il modello a spirale è un generatore di modelli di
+        processo guidato dal rischio \cite[§1.2, p.~3]{boehm-2000-spiral}
+        (\cref{sec:rischio-spirale});
+  \item un prototipo serve a comprare informazione. Nello scenario RPV del libro
+        sull'ICSM, che gli autori presentano come ipotetico, l'approccio a impegni
+        incrementali si comporterebbe così: \enquote{\foreignlanguage{english}{It would decide that it would be good
+        to use prototyping as a way of buying information to reduce the risks, and would
+        determine that a reasonable first step would be to invest \$25 million in an
+        Exploration phase.}} \cite[§3.2, pp.~86--87]{boehm-2014-icsm}
+        (\cref{sec:rischio-icsm});
+  \item le decisioni iniziali pesano di più: per il NASA SEH i costi del ciclo di vita
+        tendono a essere \emph{locked in} presto, nel progetto e nello sviluppo
+        \cite[§2.5, p.~12]{nasa-seh-2016} (\cref{sec:ciclo-costi});
+  \item la maturità tecnologica va accertata prima dell'impegno sullo sviluppo
+        \cite[Highlights]{gao-26-108457} (\cref{cap:maturita-tecnologica}).
+\end{itemize}
+
+\paragraph{Il contesto VUCA.} La sigla \glsxtrshort{vuca} riassume quattro parole. Bennett e
+Lemoine la presentano così: \enquote{\foreignlanguage{english}{The components it refers
+to---volatility, uncertainty, complexity, and ambiguity---are words that have been variously
+used to describe an environment which defies confident diagnosis and befuddles
+executives.}} \cite[p.~1]{bennett-lemoine-2014}. La loro tesi è che le quattro situazioni
+vanno distinte, perché ciascuna chiede un rimedio diverso; il \cref{cap:complessita-incertezza}
+le definisce con le parole dell'articolo, che nella cartella è una bozza non corretta. Il
+PMBOK~7 tratta ambiguità, complessità e volatilità nel dominio dell'incertezza ma non usa
+mai la sigla VUCA: le corrispondenze fra le due fonti sono un'analisi degli autori
+(\cref{sec:compl-vuca-pmbok}).
+
+% -----------------------------------------------------------------------------
+\section{A chi si rivolge}
+\label{sec:intro-lettori}
+
+Il manuale è scritto per due figure.
+\begin{itemize}
+  \item \textbf{Il system engineer}, che guida le scelte tecniche: concetto, architettura,
+        requisiti, compromessi, verifica. Il NASA SEH descrive questi compiti e osserva che
+        nei progetti piccoli possono essere svolti dal project manager, purché vengano
+        svolti \cite[§2.0, p.~4]{nasa-seh-2016} (\cref{sec:squadre-nasa}).
+  \item \textbf{Il Project Engineering Manager}, che tiene insieme piano, riserve, squadre
+        e misure dell'avanzamento.
+\end{itemize}
+Entrambi affrontano una curva di apprendimento: le stesse parole (fase, revisione, modello,
+rischio, \emph{tailoring}) hanno significati diversi in istituzioni diverse, e le
+indicazioni utili sono sparse fra norme, manuali, rapporti di audit e casi pubblici. Non
+servono conoscenze pregresse di project management. Ogni concetto è introdotto in modo
+intuitivo, nei riquadri \emph{Per chi inizia}, e poi definito con le parole della sua
+fonte.
+
+\begin{attenzione}[non è materiale aziendale]
+  Il manuale non descrive i processi di un'azienda e non contiene dati di progetti
+  interni. Tutto ciò che afferma viene dalle fonti pubbliche della cartella indicata in
+  \cref{sec:intro-fonti}; dove le fonti tacciono, il testo lo dice.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Come leggere il manuale}
+\label{sec:intro-lettura}
+
+Il percorso completo e le convenzioni grafiche sono descritti nella guida alla lettura
+iniziale. Qui suggeriamo tre modi di usare il manuale; la scelta dei percorsi è degli
+autori.
+\begin{description}
+  \item[Prima lettura.] Capitoli~\ref{cap:complessita-incertezza}--\ref{cap:casi-di-studio}
+        nell'ordine: dal contesto (complessità e incertezza) al ciclo di vita, alla maturità
+        tecnologica, alle alternative, al rischio, ai modelli, alla pianificazione, alle
+        squadre, alla misura e ai casi.
+  \item[Prima di una decisione di fase.] La checklist del \cref{cap:checklist-pre-fase-a}:
+        ogni voce rimanda al paragrafo che la spiega e alla fonte con la pagina.
+  \item[Consultazione.] Il glossario, con la fonte di ogni definizione; la matrice delle
+        fonti (\cref{app:A}); le corrispondenze terminologiche fra istituzioni
+        (\cref{app:B}); le fonti mancanti e le questioni aperte (\cref{app:C}).
+\end{description}
+Un concetto è spiegato una sola volta, nel capitolo che ne è proprietario; gli altri
+capitoli lo richiamano con un rimando esplicito.
+
+% -----------------------------------------------------------------------------
+\section{Natura delle fonti e tipi di enunciato}
+\label{sec:intro-fonti}
+
+\paragraph{Una cartella chiusa.} Il manuale usa soltanto le fonti di una cartella di
+documenti pubblici: norme e manuali (NASA, ECSS, PMI), rapporti di audit e di ricerca per
+il Congresso degli Stati Uniti (GAO, CRS), articoli (Boehm, Sobek e colleghi, Bennett e
+Lemoine, Leach), un romanzo (Goldratt), comunicati aziendali e governativi (Rheinmetall,
+Naval News, GOV.UK), documenti aziendali (Lockheed Martin, Siemens, Ultralytics). La
+bibliografia riporta per ciascuna l'editore, la data e il nome del file; i dati che il
+file non riporta sono dichiarati. L'\cref{app:A} mostra quali fonti sono usate in quali
+capitoli.
+
+\paragraph{Non tutte le fonti hanno lo stesso peso.} Ogni affermazione del manuale dichiara
+di che tipo è (\cref{tab:intro-tipi-enunciato}). Le fonti stesse lo dicono di sé:
+\begin{itemize}
+  \item la norma ECSS-M-ST-10C: \enquote{\foreignlanguage{english}{Requirements in this
+        Standard are defined in terms of what shall be accomplished, rather than in terms of
+        how to organize and perform the necessary work.}}
+        \cite[Foreword, p.~2]{ecss-m-st-10c};
+  \item l'handbook ECSS-E-HB-10-02A: \enquote{\foreignlanguage{english}{The material in
+        this Handbook is defined in terms of description and recommendation how to organize
+        and perform the work of verification of a space system product, as specified in the
+        ECSS-ST-10-02.}} \cite[Foreword, p.~2]{ecss-e-hb-10-02a};
+  \item il NASA SEH: \enquote{\foreignlanguage{english}{Finally, it should be noted that
+        this handbook provides top-level guidance for good systems engineering practices; it
+        is not intended in any way to be a directive.}} \cite[Preface,
+        p.~viii]{nasa-seh-2016};
+  \item il PMBOK~7, a proposito dei suoi principi: \enquote{\foreignlanguage{english}{The
+        principles of project management are not prescriptive in nature.}}
+        \cite[Standard, sez.~3, p.~48]{pmbok-7};
+  \item il GAO, sul proprio metodo: \enquote{\foreignlanguage{english}{We conducted this
+        performance audit from February 2022 to April 2023 in accordance with generally
+        accepted government auditing standards.}} \cite[p.~2]{gao-23-105868};
+  \item il CRS, sulle proprie basi: \enquote{\foreignlanguage{english}{This report is based
+        on unclassified, open-domain information from the Navy, industry, and research
+        organizations such as RAND.}} \cite[sez.\ \enquote{Scope, Sources, and
+        Terminology}]{crs-r41526}.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tipi di enunciato usati nel manuale e fonti tipiche. La classificazione è
+  degli autori; per ogni fonte la natura è dichiarata nel testo e in bibliografia.}
+  \label{tab:intro-tipi-enunciato}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.2\textwidth}YL{0.3\textwidth}@{}}
+    \toprule
+    \theadrow \thd{Tipo} & \thd{Che cosa significa} & \thd{Fonti tipiche} \\
+    \midrule
+    Requisito normativo (\textsf{N}) & obbligo, con il verbo \emph{shall}, che vale se il
+      contratto rende applicabile la norma & ECSS-M-ST-10C, clausola~5 e allegati
+      normativi (la clausola~4 è descrittiva) \\
+    Raccomandazione o linea guida (\textsf{L}) & indicazione di un manuale o di uno
+      standard non prescrittivo (\emph{should}); proposta degli autori di un articolo &
+      NASA SEH; ECSS-E-HB-10-02A; PMBOK~7; ESA Pointing Handbook; Boehm; Sobek, Ward e
+      Liker; Bennett e Lemoine; libro ICSM \\
+    Pratica osservata (\textsf{P}) & ciò che un ente di controllo o di ricerca ha rilevato
+      nei programmi esaminati, spesso riferendo dichiarazioni di altri & GAO; CRS \\
+    Affermazione aziendale o governativa (\textsf{A}) & ciò che un'azienda o un governo
+      dichiara di sé, riportato come tale (\enquote{secondo \ldots}) & Rheinmetall; Naval
+      News (che riprende Rheinmetall); GOV.UK; Lockheed Martin; Siemens; Ultralytics \\
+    Analisi degli autori (\textsf{Au}) & collegamento, lettura o applicazione proposti
+      dagli autori del manuale; mai attribuiti a una fonte & segnalata nel testo \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Fonti secondarie e particolari.} Alcune fonti vanno lette con cautele
+specifiche, dichiarate ogni volta nel testo:
+\begin{itemize}
+  \item \textbf{fonti di seconda mano}: Leach riassume Goldratt
+        (\cref{sec:pianif-ccpm}); l'intervista di InfoQ riassume il libro sull'ICSM, di cui
+        la cartella contiene solo un estratto (\cref{sec:rischio-icsm}); il GAO riporta
+        guide del DOD che non sono nella cartella; il CRS riporta dichiarazioni della Navy,
+        di funzionari e della stampa;
+  \item \textbf{un romanzo}: il libro di Goldratt sulla catena critica espone le idee in
+        forma di racconto, quindi i passi citati sono battute di personaggi, non definizioni
+        formali (\cref{sec:pianif-ccpm});
+  \item \textbf{una bozza}: l'articolo di Bennett e Lemoine è nella cartella come bozza non
+        corretta dell'editore: la prima pagina del file è il modulo di domande all'autore,
+        e la testata dell'articolo non riporta volume né pagine della versione pubblicata
+        \cite[p.~1]{bennett-lemoine-2014};
+  \item \textbf{una scansione}: l'articolo di Boehm del 1986 sul modello a spirale è una
+        scansione senza testo estraibile; le sue citazioni sono verificate a vista sulle
+        immagini delle pagine (\cref{sec:rischio-spirale-1986});
+  \item \textbf{fonti software}: Boehm, l'ICSM e Ultralytics riguardano sistemi a forte
+        contenuto software; il trasferimento allo sviluppo hardware è sempre un'analisi
+        degli autori (\cref{sec:rischio-trasferibilita}).
+\end{itemize}
+
+\paragraph{Regole di citazione.} Le definizioni sono riportate in un riquadro con il testo
+originale, alla lettera, e la traduzione italiana. Le citazioni sono frasi complete; per le
+opere protette sono brevi, al massimo due frasi. Ogni citazione indica il paragrafo e la
+pagina stampata; per le pagine web, il titolo della sezione o, se la pagina non ha sezioni,
+il corpo del comunicato. Quando due fonti danno valori diversi per la stessa grandezza
+riportiamo entrambi, ciascuno con la sua fonte (\cref{sec:casi-lettura}). Le sigle con
+significati diversi fra istituzioni hanno voci separate nel glossario, e i confronti fra
+istituzioni sono sempre \emph{corrispondenze indicative}, con la fonte per ogni colonna
+(\cref{app:B}).
+
+\paragraph{Che cosa manca.} Alcune fonti sono richiamate dai documenti della cartella ma
+non sono disponibili: per esempio le norme ECSS sul rischio e sulla verifica, le direttive
+NASA NPR, la versione 1988 del modello a spirale, gran parte del libro sull'ICSM. Il testo
+non riporta nulla che stia solo in quelle fonti; gli aspetti aperti sono segnati con
+\TBD{}, \TBC{} o \TBW{}, ciascuno con un identificativo, e raccolti nel registro dei punti
+aperti (\cref{app:D}); le lacune delle fonti sono elencate nell'\cref{app:C}.
+
+% -----------------------------------------------------------------------------
+\section{Il filo applicativo: armi laser a energia diretta}
+\label{sec:intro-dew}
+
+Per rendere concreti i concetti, il manuale li applica a un tipo di sistema: le armi
+laser a energia diretta, in inglese \emph{directed energy weapons}
+(\glsxtrshort{dew}). Il CRS le definisce così:
+\enquote{\foreignlanguage{english}{Directed energy (DE) weapons use concentrated
+electromagnetic energy, rather than kinetic energy, to combat enemy forces.}}
+\cite[Summary]{crs-r46925}. La scelta del filo è degli autori, per tre motivi che hanno
+fonte.
+\begin{itemize}
+  \item \textbf{È un caso di transizione difficile.} Secondo il GAO il DOD spende circa un
+        miliardo di dollari l'anno in queste armi \cite[Highlights]{gao-23-105868-hl}, ha
+        sviluppato più dimostratori e prototipi usati con successo contro droni
+        \cite[Highlights]{gao-23-105868-hl}, ma fatica a passare dal prototipo al programma
+        di acquisizione (\cref{sec:maturita-transizione}).
+  \item \textbf{L'ambiente d'impiego pesa.} Un laser che funziona in laboratorio può
+        deludere nell'ambiente tattico, secondo funzionari citati dal CRS
+        \cite[p.~10]{crs-r46925} (\cref{sec:compl-lab-tattico}).
+  \item \textbf{Esistono casi pubblici datati.} LaWS della US Navy, il dimostratore
+        Rheinmetall--MBDA sulla fregata Sachsen, DragonFire nel Regno Unito e il DE
+        M-SHORAD dell'Army sono documentati da rapporti e comunicati
+        (\cref{cap:casi-di-studio}).
+\end{itemize}
+Il filo usa solo queste fonti pubbliche. Le fonti sulle fasi e sui modelli nascono in
+ambito spaziale: le norme ECSS riguardano i progetti spaziali
+\cite[Foreword, p.~2]{ecss-m-st-10c}, le linee guida ECSS sui modelli valgono soprattutto
+per gli elementi di volo \cite[§5.2.5.1, p.~28]{ecss-e-hb-10-02a}, e il ciclo di vita del
+NASA SEH è quello dei progetti di volo spaziale della NASA \cite[§3.0,
+Fig.~3.0-1, p.~18]{nasa-seh-2016}. Applicarle a un sistema terrestre o navale è un'analisi
+degli autori, dichiarata ogni volta. Il \cref{cap:checklist-pre-fase-a} raccoglie il filo in una
+applicazione a un dimostratore laser, costruita con i soli fatti dei capitoli sulla
+maturità tecnologica e sui casi di studio (\cref{sec:check-dew}).
+
+% -----------------------------------------------------------------------------
+\begin{insintesi}
+  \begin{itemize}
+    \item Lo scopo del manuale è aiutare system engineer e Project Engineering Manager a
+          ridurre per tempo le incertezze dei progetti critici dell'aerospazio e della
+          difesa, in un contesto VUCA.
+    \item \emph{Derisking} è un termine del documento: nessuna fonte lo usa. Le idee su cui
+          poggia (rischio che guida il processo, prototipi per comprare informazione,
+          decisioni iniziali che bloccano i costi, maturità prima dell'impegno) hanno
+          ciascuna la sua fonte.
+    \item Le fonti sono di natura diversa: norme, linee guida, pratiche osservate,
+          affermazioni aziendali. Ogni affermazione dichiara il suo tipo, e le analisi degli
+          autori sono segnalate.
+    \item Fonti secondarie, romanzo, bozza e scansione sono dichiarati come tali; le fonti
+          mancanti sono nell'\cref{app:C}.
+    \item Il filo applicativo sono le armi laser a energia diretta, trattate solo con fonti
+          pubbliche; la checklist finale lo applica a un dimostratore.
+  \end{itemize}
+\end{insintesi}

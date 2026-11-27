@@ -1,0 +1,99 @@
+% =============================================================================
+%  FIG-04-02 -- NASA: valutazione tecnologica (TA) e studi di architettura
+%  Proprietario: g2 (lancio B, fase 1). Label: fig:maturita-ta-nasa.
+%  Fonte: nasa-seh-2016, App. G, §G.3: Fig. G.3-1 e testo, p. 209 (sotto-diagramma a);
+%  Fig. G.3-2 e testo, p. 210 (sotto-diagramma b). Figure lette a vista
+%  (build-tmp/g2/src/nasa-219.png, nasa-220.png, g32-220.png). Testo tradotto dagli
+%  autori; verifica nodo per nodo in notes/g2-diagrammi.md. Nessun nodo «ipotesi».
+% =============================================================================
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=7mm and 9mm,
+      att/.style={pm attivita,font=\sffamily\footnotesize,text width=33mm,align=flush center},
+      prd/.style={pm prodotto,font=\sffamily\footnotesize,text width=30mm,align=flush center},
+      tit/.style={font=\sffamily\small\bfseries,text=dymblue,anchor=west}]
+    % ---------------------------------------------------------------- (a) G.3-1
+    \node[att] (a1) {Identificare sistemi, sottosistemi e componenti secondo la scomposizione
+      gerarchica di prodotto della WBS};
+    \node[att,right=of a1] (a2) {Assegnare un TRL a tutti i componenti, in base alla
+      valutazione della maturità};
+    \node[att,right=of a2] (a3) {Assegnare un TRL ai sottosistemi, in base al TRL più basso
+      dei componenti e allo stato di integrazione};
+    \node[att,below=of a3] (a4) {Assegnare un TRL ai sistemi, in base al TRL più basso dei
+      sottosistemi e allo stato di integrazione};
+    \node[att] (a5) at (a2 |- a4) {Identificare componenti, sottosistemi e sistemi con TRL
+      più basso di quello richiesto dal programma};
+    \node[prd] (p1) at (a1 |- a4) {\textbf{Valutazione di riferimento della maturità
+      tecnologica}};
+    \node[att,below=10mm of a5] (a6) {Eseguire la AD2 su componenti, sottosistemi e sistemi
+      sotto il livello di maturità richiesto};
+    \node[prd,below=of a6,text width=38mm] (p2) {\textbf{Technology Development Plan;
+      piano dei costi; piano della schedula; valutazione del rischio}};
+    \node[prd,text width=33mm] (p3) at (a4 |- a6) {\textbf{TRAR} (TA finale, solo TMA):
+      conferma che tutti gli elementi sono alla maturità richiesta};
+    \draw[pm freccia] (a1) -- (a2);
+    \draw[pm freccia] (a2) -- (a3);
+    \draw[pm freccia] (a3) -- (a4);
+    \draw[pm freccia] (a4) -- (a5);
+    \draw[pm freccia] (a5) -- (p1);
+    \draw[pm freccia] (a5) -- (a6);
+    \draw[pm freccia] (a6) -- (p2);
+    \draw[pm freccia] ([xshift=9mm]a5.south) -- ++(0,-5mm) -| (p3.north);
+    \draw[pm freccia ritorno] (p2.west) -- ([xshift=-5mm]p2.west -| p1.west)
+      |- ([yshift=3mm]a1.north) -- (a1.north);
+    \node[pm etichetta,text width=33mm,align=left,anchor=north west]
+      at ([xshift=-3mm,yshift=-6mm]p1.south west)
+      {iterazione: dal livello concettuale (formulazione) alla Fase~A, con elementi
+       definiti in maggior dettaglio};
+    \node[pm connettore,anchor=south east] (c1a) at ([yshift=7mm]a3.north east) {1};
+    \node[tit] at ([xshift=-4mm,yshift=6mm]a1.north west |- c1a.west)
+      {(a) Processo di valutazione tecnologica (Fig.~G.3-1)};
+    % ---------------------------------------------------------------- (b) G.3-2
+    \begin{scope}[yshift=-112mm]
+      \node[att,text width=20mm] (b1) {Requisiti};
+      \node[att,text width=20mm,right=7mm of b1] (b2) {Concetti};
+      \node[att,text width=30mm,right=7mm of b2] (b3) {Studi di architettura};
+      \node[att,text width=24mm,right=7mm of b3] (b4) {Progetto di sistema};
+      \node[att,text width=104mm,anchor=north west,minimum height=8mm] (b5)
+        at ([xshift=-4mm,yshift=-11mm]b2.south west) {Valutazione TRL/AD2};
+      \node[att,text width=84mm,anchor=north east,minimum height=8mm] (b6)
+        at ([yshift=-11mm]b5.south east) {Maturazione tecnologica};
+      \draw[pm freccia] (b1) -- (b2);
+      \draw[pm freccia] (b2) -- (b3);
+      \draw[pm freccia] (b3) -- (b4);
+      % frecce verticali come nella Fig. G.3-2 (lettura a vista): giù = verso la
+      % valutazione, su = dalla valutazione
+      \draw[pm freccia] (b2.south) -- (b2.south |- b5.north);
+      \foreach \x/\d in {-0.9/u,-0.3/d,0.3/u,0.9/d}{
+        \if\d u
+          \draw[pm freccia] ([xshift=\x cm]b5.north -| b3.south) -- ([xshift=\x cm]b3.south);
+        \else
+          \draw[pm freccia] ([xshift=\x cm]b3.south) -- ([xshift=\x cm]b3.south |- b5.north);
+        \fi}
+      \foreach \x/\d in {-0.6/u,0/d,0.6/u}{
+        \if\d u
+          \draw[pm freccia] ([xshift=\x cm]b5.north -| b4.south) -- ([xshift=\x cm]b4.south);
+        \else
+          \draw[pm freccia] ([xshift=\x cm]b4.south) -- ([xshift=\x cm]b4.south |- b5.north);
+        \fi}
+      \foreach \x in {-3.6,-2.0,-0.4,1.2,2.8}{
+        \draw[pm freccia] ([xshift=\x cm]b6.north |- b5.south) -- ([xshift=\x cm]b6.north);
+        \draw[pm freccia] ([xshift=\x cm+5mm]b6.north) --
+          ([xshift=\x cm+5mm]b6.north |- b5.south);
+      }
+      \draw[pm freccia ritorno] (b5.west) -| (b1.south);
+      \node[pm connettore,anchor=south] (c1b) at ([yshift=1mm]b5.north west -| b1.east)
+        {1};
+      \node[tit] at ([xshift=-4mm,yshift=8mm]b1.north west)
+        {(b) Studi di architettura e sviluppo tecnologico (Fig.~G.3-2)};
+    \end{scope}
+  \end{tikzpicture}
+  \caption[NASA: valutazione tecnologica e studi di architettura]{NASA: (a) processo di
+    valutazione tecnologica (TA) e (b) suo intreccio con gli studi di architettura; il
+    connettore~1 indica che la \enquote{Valutazione TRL/AD2} di (b) è il processo~(a).
+    Ridisegnata da Fig.~G.3-1 di \cite[App.~G, p.~209]{nasa-seh-2016} e da Fig.~G.3-2 di
+    \cite[App.~G, p.~210]{nasa-seh-2016}, con il testo tradotto dagli autori; l'iterazione
+    e il TRAR della TA finale vengono dal testo \cite[App.~G, §G.3, p.~209]{nasa-seh-2016}.}
+  \label{fig:maturita-ta-nasa}
+\end{figure}

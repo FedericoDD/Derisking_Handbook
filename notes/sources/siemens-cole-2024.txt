@@ -1,0 +1,326 @@
+TITLE: Aerospace MBSE | Systems Engineering | Siemens Software
+
+Log in
+
+Skip to content
+
+##
+Main Navigation
+
+Blogs
+
+Products
+
+All Products
+
+Additive Manufacturing Software
+
+Aprisa
+
+Calibre IC Design & Manufacturing
+
+Capital
+
+Catchbook
+
+Custom IC
+
+Designcenter
+
+Designcenter Solid Edge
+
+Digital Design Creation Platform
+
+Digital Logistics
+
+EDA Consulting Services
+
+Electronic Systems Design
+
+Fibersim
+
+Hardware Assisted Verification
+
+HLS Design & Verification Blog
+
+HPCWorks
+
+Insights Hub
+
+Intelligence Center X
+
+JT
+
+Mendix
+
+NX Manufacturing
+
+Opcenter
+
+Pave360
+
+PLM Components
+
+Polarion
+
+Process Preparation
+
+Questa
+
+Rapidminer
+
+Semiconductor Packaging
+
+Service Lifecycle Management
+
+Simcenter
+
+Teamcenter
+
+Teamcenter Manufacturing
+
+Tecnomatix
+
+Tessent Solutions
+
+Industries
+
+All Industries
+
+Aerospace & Defense
+
+Automotive & Transportation
+
+Consumer Products & Retail
+
+Electronics & Semiconductors
+
+Energy & Utilities
+
+Heavy Equipment
+
+Industrial Machinery
+
+Marine
+
+Medical Devices & Pharmaceuticals
+
+Podcasts
+
+All Podcasts
+
+3D IC
+
+Additive Manufacturing Podcast
+
+AI Spectrum
+
+Bugged Out
+
+Cloud Talk Today
+
+Digital Powers Flexible: Consumer Products Podcast
+
+Digital Transformation Podcast
+
+Empowering Engineering Educators
+
+Energy Transformation Podcast
+
+Engineer Innovation Podcast
+
+Engineering the Future Workforce
+
+Model Based Matters
+
+Next Generation Design Podcast
+
+On the Move: A Siemens Automotive Podcast
+
+Pioneers: Startups from Dreams to Reality
+
+Printed Circuit Podcast
+
+Security by Design
+
+Talking Aerospace Today Podcast
+
+The Battery Podcast
+
+The Digital Dig - A Siemens Heavy Equipment Podcast
+
+The Industry Forward Podcast
+
+The Marine Industry Podcast Series
+
+The Voice of Smart Digital Manufacturing Podcast
+
+Where Today Meets Tomorrow Podcast
+
+German only Podcasts
+
+Machinenbau Talk
+
+Thought Leadership
+
+All Thought Leadership
+
+Digital Transformation
+
+EDA AI
+
+Embedded Software
+
+Expert Insights
+
+Simulating the Real World
+
+The Art of the Possible
+
+Thought Leadership
+
+Verification Horizons
+
+Corporate
+
+All Corporate
+
+Academic and Future Workforce
+
+AWS Partnership
+
+Corporate Blog
+
+Cre8Ventures (Siemens EDA)
+
+EDA Support Blogs
+
+Employee Spotlight
+
+eXplore tour
+
+Partners
+
+Realize LIVE
+
+Siemens Xcelerator Academy
+
+Siemens Xcelerator Software for Industry
+
+Small & Medium Business
+
+Xcelerator for Startups Videos
+
+Executive Voices
+
+Community
+
+Home
+
+Industries
+
+Aerospace & Defense
+
+TOP
+
+Industries
+
+# Take aerospace MBSE to the next level with a mission-driven approach
+
+April 12, 2024 • 2 MIN READ
+
+Share Copy link
+
+Print
+
+By Claire Cole
+
+Product complexity in aerospace and defense has exploded. This complexity manifests not only in the numbers of systems, subsystems and parts, but also in the millions – or even billions – of functional interactions between these areas. On top of that, companies are expected to deliver products faster and at lower costs.
+
+To build these increasingly complex products while minimizing technical risk, cost and time, aerospace engineering teams need to take their systems engineering processes to the next level with a mission-driven approach to aerospace MBSE.
+
+## Ensure program success with mission-driven aerospace MBSE
+
+What does it mean to take a mission-driven approach to model-based systems engineering (MBSE)? It means considering a product’s end-use mission, including intended variants. This approach requires leveraging a holistic process for continuous integration, verification and optimization across the full product and lifecycle. A mission-driven approach to aerospace MBSE enables seamless collaboration across domains and stakeholders, and utilizing powerful multidomain simulation helps mitigate technical risk from both internal and outsourced portions of the design.
+
+Why is this approach necessary? Because of the explosion of complexity mentioned earlier, aerospace systems engineering is increasingly perilous. Beyond an increasing number of systems and subsystems, there are also multiple interfaces and intersections between systems and components. It’s here where the risk of errors grows exponentially, putting entire projects and programs at risk. The Siemens approach to aerospace MBSE can help ensure mission success.
+
+## Integrate early to keep aerospace programs on track
+
+Integration issues can consume large parts of a program schedule and budget – anywhere between 30-70%. This arises from the traditional “spec-design-integrate” approach to product development. However, this leads to siloed engineering data and “optimized” systems that don’t perform well when they intersect and interact with others. Costly and time-consuming rework in the late stages of product development can put entire projects and programs at risk.
+
+## Key elements of a mission-driven approach to aerospace systems engineering
+
+There are three key success requirements for taking a more holistic, mission-driven approach to aerospace systems engineering:
+
+### Integrated processes
+
+Rather than taking a build-then-integrate approach, integrate processes across the complete product and lifecycle to achieve optimal interconnectivity. Integrating across all domains, disciplines and stakeholders from the start enables the development of an integrated baseline architecture of trustworthy engineering models.
+
+### Seamless collaboration
+
+A comprehensive digital twin can facilitate early, easy collaboration among all disciplines and domains and both internal and external stakeholders. Detailed information and data can be shared so that the design process can account for intersections across domains and with suppliers.
+
+### Multidomain simulation
+
+Simulation tools can validate integration by visualizing and analyzing system performance in context. It enables teams to verify and optimize the complete product instead of individual parts and resolve issues early in development.
+
+## Siemens solutions for aerospace MBSE
+
+While you may be employing aerospace MBSE in your organization already, you might still be experiencing data silos and facing integration issues late in the product development process, putting your project and program in jeopardy.
+
+The Siemens Xcelerator portfolio takes aerospace MBSE beyond a single domain or part, enabling aerospace and defense companies to optimize across the entire product and lifecycle. The robust interface integration and collaboration capabilities, coupled with continuous verification, can help mitigate risk upfront, saving projects and programs from late-discovered issues that lead to ballooning timelines and costs.
+
+Click the button below to learn more about Siemens’ unique approach to aerospace systems engineering.
+
+Explore aerospace MBSE
+
+Claire Cole
+
+Claire is a senior digital content marketing specialist for the aerospace, defense and marine industries at Siemens Digital Industries Software. She creates content on how companies can digitally transform their businesses to achieve greater innovation, efficiency, sustainability and more.
+
+Topics
+
+Learning Resources
+
+aerospace MBSE
+
+MBSE
+
+model-based systems engineering
+
+systems engineering
+
+Aerospace & Defense
+
+Stay up to date with the Siemens Software news you need the most.
+
+Get Started
+
+What to read next:
+
+Aerospace companies achieve impressive results with Siemens’ solutions for aerospace systems engineering
+
+March 26, 2024
+Digitally transforming your aerospace systems engineering approach to be mission-driven can help accelerate product development and avoid late-discovered issues that...
+
+By Claire Cole
+2 MIN READ
+
+Trending aerospace webinars in 2023
+
+December 15, 2023
+It’s been a busy year in the aerospace and defense industries, and we imagine you’ve been busy as well. As...
+
+By Claire Cole
+2 MIN READ
+
+How can we make aviation more sustainable?
+
+December 11, 2023
+It’s well known that aviation accounts for a significant amount of carbon emissions. To meet goals like net-zero aviation emissions...
+
+By Claire Cole
+2 MIN READ
+
+This article first appeared on the Siemens Digital Industries Software blog at https://blogs.sw.siemens.com/aerospace-defense/2024/04/12/mission-driven-approach-to-aerospace-mbse/

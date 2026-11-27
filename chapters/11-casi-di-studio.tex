@@ -1,0 +1,952 @@
+% =============================================================================
+%  Casi di studio
+%  Proprietario: gruppo [11] (g5). Vedi notes/registro.md per concetti, fonti e label.
+%  Ogni affermazione e' tracciata in notes/g5-verifica.md (verifica con grep su
+%  notes/sources/*.txt). Fonti HTML: \cite[sez. <titolo della sezione web>]{...}.
+% =============================================================================
+\chapter{Casi di studio}
+\label{cap:casi-di-studio}
+
+\chapterintro{I capitoli precedenti hanno presentato regole, raccomandazioni e pratiche
+osservate. Questo capitolo guarda alcuni programmi reali che hanno portato un
+dimostratore fino alla prova in mare o fino a un contratto per una capacità in servizio.
+Tutti i casi riguardano armi laser ad alta energia. Per ogni caso riportiamo solo fatti datati e li
+attribuiamo a chi li afferma: un rapporto per il Congresso degli Stati Uniti, un audit
+del \gls{gao}, un comunicato aziendale o governativo. Alla fine una tabella cronologica
+ordina i passi dalla prova a terra alla prova in mare.}
+
+% -----------------------------------------------------------------------------
+\section{Come leggere i casi}
+\label{sec:casi-lettura}
+
+\subsection{Quattro tipi di fonte}
+
+Le fonti di questo capitolo non sono tutte dello stesso tipo. Ciascun tipo dice cose
+diverse e va letto in modo diverso (\cref{sec:intro-fonti}).
+La \cref{tab:casi-fonti} le riassume.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Le fonti dei casi di studio e il tipo di enunciato che contengono.}
+  \label{tab:casi-fonti}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.21\textwidth}L{0.23\textwidth}Y@{}}
+    \toprule
+    \theadrow \thd{Fonte} & \thd{Tipo di enunciato} & \thd{Su che cosa si basa, secondo la fonte stessa} \\
+    \midrule
+    \gls{crs} R41526 (2015) \cite{crs-r41526} & pratica osservata, riferita &
+      \enquote{\foreignlanguage{english}{unclassified, open-domain information from the
+      Navy, industry, and research organizations such as RAND}}
+      \cite[sez.\ «Scope, Sources, and Terminology»]{crs-r41526}. Molti passi riportano
+      comunicati della Navy e articoli di stampa. \\
+    \gls{crs} R46925 (2024) \cite{crs-r46925} & pratica osservata, riferita &
+      documenti di bilancio della Navy e dell'Army, articoli di stampa (note a piè di
+      pagina, pp.~9--16) \\
+    \gls{gao}-23-105868 (2023) \cite{gao-23-105868} & pratica osservata e
+      raccomandazioni di un ente di controllo &
+      sette programmi selezionati, documenti del Dipartimento della Difesa e interviste a
+      funzionari e rappresentanti dell'industria \cite{gao-23-105868-hl} \\
+    Naval News (2021) \cite{navalnews-2021} & affermazione aziendale riportata dalla
+      stampa, più commento della redazione &
+      il testo dell'articolo riprende un comunicato Rheinmetall; la parte finale è un
+      commento della redazione (sez.\ «Naval News comments») \\
+    Rheinmetall (2022, 2023) \cite{rheinmetall-2022,rheinmetall-2023} &
+      affermazione aziendale & comunicati stampa dell'azienda \\
+    GOV.UK (2022, 2024, 2025)
+      \cite{govuk-2022-dragonfire,govuk-2024-dragonfire,govuk-2025-dragonfire} &
+      comunicato governativo, trattato come affermazione di parte &
+      comunicati del Defence Science and Technology Laboratory (Dstl) e del Ministry of
+      Defence (MOD) britannici \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{perchinizia}[un comunicato non è un rapporto di prova]
+  I comunicati di questo capitolo sono scritti da un'azienda che ha sviluppato il sistema
+  (Rheinmetall) o dal governo che lo ha finanziato insieme all'industria (Dstl, MOD).
+  Annunciano un risultato: riportano date, luoghi e risultati dichiarati. Non riportano i dati di prova, i criteri di successo né i
+  problemi incontrati (lacuna G-18, \cref{app:C}). Per questo scriviamo sempre
+  \enquote{secondo Rheinmetall} o \enquote{secondo il MOD}. I rapporti del CRS e del GAO
+  non sono scritti da chi ha sviluppato i sistemi, ma anche loro riportano spesso ciò che
+  la Navy o i funzionari del Dipartimento della Difesa hanno dichiarato.
+\end{perchinizia}
+
+\subsection{Lo stesso dato, valori diversi}
+
+Fonti diverse riportano a volte valori diversi per la stessa grandezza. Il caso più
+evidente è la potenza del \gls{laws}.
+
+\begin{attenzione}[non scegliere fra i valori]
+  \begin{itemize}
+    \item Il CRS indica una potenza totale di \SI{33}{\kilo\watt}
+          \cite[sez.\ «Fiber Solid State Lasers (Fiber SSLs)» e «Appendix C»]{crs-r41526}.
+          In nota aggiunge che \enquote{\foreignlanguage{english}{Another source puts the
+          total power of LaWS at 32 kW}} \cite[sez.\ «Footnotes», nota~71]{crs-r41526}.
+    \item Un articolo di stampa del dicembre 2014, riportato dallo stesso CRS, parla di
+          un laser da 30 kilowatt (\enquote{\foreignlanguage{english}{30-kilowat}}, refuso
+          nell'originale) \cite[sez.\ «LaWS Installed and Tested on USS Ponce, Declared
+          Operational»]{crs-r41526}.
+    \item Il CRS R46925, nel 2024, scrive \enquote{\foreignlanguage{english}{a 30 kW
+          laser}} \cite[p.~13]{crs-r46925}.
+    \item Anche il costo stimato per installazione varia: circa 17 milioni di dollari per
+          supporto CIWS secondo un briefing della Navy al CRS, circa 15 milioni secondo un
+          funzionario della Navy citato dalla stampa nel 2010
+          \cite[sez.\ «Fiber Solid State Lasers (Fiber SSLs)»; nota~24]{crs-r41526}.
+  \end{itemize}
+  In questo manuale riportiamo ogni valore con la sua fonte e non scegliamo fra i valori
+  (\cref{sec:intro-fonti}).
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{LaWS: un prototipo costruito con laser industriali}
+\label{sec:casi-laws}
+
+Il \gls{laws} è un prototipo dimostratore di laser a stato solido a fibra (\eng{fiber
+solid state laser}, SSL) sviluppato dalla US Navy \cite[sez.\ «Summary»]{crs-r41526}.
+La fonte principale è il rapporto CRS R41526 del 12 giugno 2015. Il CRS, a sua volta,
+riporta dichiarazioni della Navy, un comunicato dell'Office of Naval Research (ONR) e
+articoli di stampa: lo diciamo ogni volta.
+
+\subsection{La scelta: componenti commerciali esistenti}
+
+Secondo il CRS, \enquote{\foreignlanguage{english}{The Navy's approach to developing
+LaWS was to maximize reliance on existing technology and components so as to minimize
+development and procurement costs.}} \cite[sez.\ «Appendix C»]{crs-r41526}.
+Il prototipo combina i fasci di sei laser a fibra \gls{cots}, laser da saldatura, da
+\SI{5.5}{\kilo\watt} ciascuno, per una potenza totale di \SI{33}{\kilo\watt}
+\cite[sez.\ «Appendix C»]{crs-r41526}.
+
+La scelta poggia su un risultato precedente. Nel 2004--2005 ricercatori del Pennsylvania
+State Electronic-Optic Center e nel 2006 ricercatori del Naval Research Laboratory hanno
+mostrato \enquote{\foreignlanguage{english}{that coherently combining light beams was
+not necessary to create a militarily useful laser from commercial fiber SSLs}}
+\cite[sez.\ «Appendix C»]{crs-r41526}.
+
+\begin{perchinizia}[combinare i fasci in modo incoerente]
+  Nel \gls{laws} i sei fasci non vengono fusi in un unico fascio in fase. Restano
+  separati e sfasati. Il direttore di fascio (\eng{beam director}) li orienta e li
+  focalizza in modo che convergano in un solo punto sul bersaglio. Combinarli in modo
+  coerente, cioè \enquote{in fase}, richiederebbe ottiche interne e sistemi di
+  controllo più complessi \cite[sez.\ «Appendix C»]{crs-r41526}.
+\end{perchinizia}
+
+Il CRS spiega perché questi laser erano considerati robusti. I laser a fibra sono
+molto usati nell'industria: decine di migliaia servono a tagliare e saldare metallo
+nelle fabbriche di automobili e camion. \enquote{\foreignlanguage{english}{Consequently,
+they are considered to be a very robust technology.}}
+\cite[sez.\ «Fiber Solid State Lasers (Fiber SSLs)»]{crs-r41526}.
+
+Lo stesso rapporto riporta anche l'obiezione opposta. I sostenitori di un laser
+concorrente (lo \emph{slab} SSL del programma MLD) sostengono che gli ambienti
+industriali in cui hanno lavorato i laser a fibra commerciali
+\enquote{\foreignlanguage{english}{are not characterized by shocks or high
+humidity}}, due caratteristiche dell'ambiente di bordo
+\cite[sez.\ «Relative Merits of Laser Types»]{crs-r41526}.
+
+\begin{attenzione}[che cosa dice la fonte, e che cosa no]
+  Il CRS indica come scopo della scelta \gls{cots} la riduzione dei costi di sviluppo e
+  di acquisto. Non dice che lo scopo fosse ridurre il rischio tecnico. Leggere la scelta
+  come riduzione del rischio, perché si parte da una tecnologia già matura in un altro
+  ambiente, è un'analisi degli autori. L'obiezione dei sostenitori del MLD ricorda che
+  una tecnologia matura in fabbrica non è per questo matura a bordo
+  (\cref{sec:maturita-trl-nasa}).
+\end{attenzione}
+
+\subsection{La sequenza di prove, 2009--2014}
+
+La Navy ha dichiarato i seguenti risultati, riportati dal CRS
+\cite[sez.\ «Fiber Solid State Lasers (Fiber SSLs)»]{crs-r41526}.
+\begin{itemize}
+  \item \textbf{Giugno 2009.} Il \gls{laws} ingaggia con successo cinque UAV
+        \enquote{\foreignlanguage{english}{threat-representative}} su cinque tentativi,
+        in scenari rappresentativi del combattimento, in ambiente desertico, alla Naval
+        Air Weapons Station di China Lake (California).
+  \item \textbf{Maggio 2010.} Quattro UAV su quattro tentativi, a circa un miglio
+        nautico, in ambiente sopra l'acqua, da San Nicholas Island, al largo della
+        California. Il sistema distrugge anche materiali di battelli RHIB a circa mezzo
+        miglio nautico e disturba in modo reversibile sensori elettro-ottici e
+        infrarossi.
+  \item \textbf{Luglio--settembre 2012.} Tre UAV su tre tentativi, con il sistema a
+        bordo del cacciatorpediniere USS Dewey (DDG-105), al largo di San Diego.
+\end{itemize}
+
+\begin{definizione}{Rappresentativo della minaccia (ingl.\ \textit{threat-representative})}{CRS R41526, sez.\ «Footnotes», nota~20~\cite{crs-r41526}}
+  \testooriginale{Threat-representative means that the UAV is generally similar in design
+  and capabilities to UAVs operated by potential adversaries.}
+  \traduzione «Rappresentativo della minaccia» significa che l'UAV è in generale simile,
+  per progetto e capacità, agli UAV impiegati da potenziali avversari.
+\end{definizione}
+
+La sequenza va dal deserto, alla prova da un'isola verso il mare, alla prova a bordo di
+una nave. La fonte la riporta come elenco di prove. Non dice che sia stata pianificata
+come una progressione di ambienti: questa lettura è degli autori.
+
+\subsection{Maturità dichiarata e passaggio a programma}
+
+La Navy dichiarava che a giugno 2010 il \gls{trl} del prototipo
+\enquote{\foreignlanguage{english}{is approaching 6, based on a system prototype
+demonstration in a relevant (maritime) environment}}
+\cite[sez.\ «Fiber Solid State Lasers (Fiber SSLs)»]{crs-r41526}. Stimava che portare il
+\gls{laws} a TRL~7, \enquote{\foreignlanguage{english}{meaning the demonstration of a
+system prototype in an operational environment}}, potesse costare circa 150 milioni di
+dollari. E considerava il programma \enquote{\foreignlanguage{english}{ready for
+conversion into a program of record}} \cite[sez.\ «Fiber Solid State Lasers (Fiber
+SSLs)»]{crs-r41526}.
+
+\begin{attenzione}[quale scala TRL]
+  Qui la scala è quella del Dipartimento della Difesa statunitense (DOD). Il CRS la
+  riassume così: \enquote{\foreignlanguage{english}{DOD TRL ratings range from 1 (basic
+  principles observed and reported) to 9 (actual system proven through successful
+  mission operations)}} \cite[sez.\ «Footnotes», nota~23]{crs-r41526}. Non va confusa
+  con la scala NASA: le due scale sono confrontate, con fonte per colonna, nella
+  \cref{tab:maturita-trl}.
+\end{attenzione}
+
+\begin{definizione}{Programma di record (ingl.\ \textit{program of record}, POR)}{CRS R41526, sez.\ «Footnotes», nota~1~\cite{crs-r41526}}
+  \testooriginale{A program of record, or POR, is a term sometimes used by DOD officials
+  that means, in general, a program in the Future Years Defense Plan (FYDP) that is
+  intended to provide a new, improved, or continuing materiel, weapon, or information
+  system or service capability in response to an approved need.}
+  \traduzione Un programma di record, o POR, è un termine usato talvolta dai funzionari
+  del DOD che indica, in generale, un programma inserito nel piano pluriennale della
+  difesa (FYDP) destinato a fornire una capacità nuova, migliorata o continuativa
+  (materiale, arma, sistema informativo o servizio) in risposta a un bisogno approvato.
+\end{definizione}
+
+Nella stessa nota il CRS distingue il programma per acquistare e schierare un sistema
+operativo da un'attività di ricerca e sviluppo, \enquote{\foreignlanguage{english}{that
+might or might not eventually lead to procurement and deployment}}
+\cite[sez.\ «Footnotes», nota~1]{crs-r41526}. Il passaggio da ricerca e sviluppo a
+programma di acquisizione è il tema della transizione (\cref{sec:maturita-transizione});
+il collegamento fra le due fonti è degli autori.
+
+\subsection{Il Ponce: dalla prova alla dichiarazione di operatività}
+
+\begin{itemize}
+  \item \textbf{8 aprile 2013.} La Navy annuncia che installerà il \gls{laws} sulla USS
+        Ponce, nave anfibia convertita in base avanzata (AFSB[I]) nel Golfo Persico, per
+        valutarlo in un contesto operativo contro sciami di battelli e di UAV. Il sistema
+        sarebbe stato valutato a bordo \enquote{\foreignlanguage{english}{for a period of
+        12 months}} \cite[sez.\ «LaWS Installed and Tested on USS Ponce, Declared
+        Operational»]{crs-r41526}.
+  \item \textbf{Agosto 2014.} Installazione sulla Ponce
+        \cite[sez.\ «LaWS Installed and Tested on USS Ponce, Declared
+        Operational»]{crs-r41526}.
+  \item \textbf{Settembre--novembre 2014.} Dimostrazioni operative a bordo. Secondo il
+        comunicato ONR del 10 dicembre 2014, riportato dal CRS, il sistema colpisce
+        bersagli montati su un piccolo battello in avvicinamento e abbatte un UAV Scan
+        Eagle. I marinai riferiscono che il sistema
+        \enquote{\foreignlanguage{english}{exceeded expectations for both reliability and
+        maintainability}} \cite[sez.\ «LaWS Installed and Tested on USS Ponce, Declared
+        Operational»]{crs-r41526}.
+  \item \textbf{Dicembre 2014.} Secondo un articolo della stampa specializzata dell'11
+        dicembre 2014, riportato dal CRS, il laser
+        \enquote{\foreignlanguage{english}{has been declared operational}} e l'equipaggio
+        può usarlo per difendersi \cite[sez.\ «LaWS Installed and Tested on USS Ponce,
+        Declared Operational»]{crs-r41526}.
+\end{itemize}
+
+Dieci anni dopo, il CRS R46925 riassume così il risultato: il DOD ha fatto progressi,
+\enquote{\foreignlanguage{english}{deploying the first operational U.S. DE weapon in
+2014 aboard the USS Ponce}} \cite[Summary]{crs-r46925}.
+
+Il comunicato ONR dice anche a che cosa servivano i dati raccolti:
+\enquote{\foreignlanguage{english}{Data regarding accuracy, lethality and other factors
+from the Ponce deployment will guide the development of weapons under ONR's Solid-State
+Laser-Technology Maturation program.}} \cite[sez.\ «LaWS Installed and Tested on USS
+Ponce, Declared Operational»]{crs-r41526}. Secondo l'ONR, quindi, i dati del prototipo
+dovevano servire allo sviluppo della generazione successiva.
+
+\subsection{Dopo il Ponce}
+
+Nel giugno 2015 il CRS scrive che la Navy \enquote{\foreignlanguage{english}{currently
+does not yet have a program of record for procuring a production version of a shipboard
+laser}} \cite[sez.\ «Summary»]{crs-r41526}. La Navy prevedeva, secondo notizie del marzo
+2014, un programma di record nel periodo \enquote{\foreignlanguage{english}{the FY2018
+time frame}} e una capacità operativa iniziale (\eng{initial operational capability}, IOC)
+nell'anno fiscale 2020 o 2021 \cite[sez.\ «Navy Anticipates Program of Record in FY2018
+and IOC in FY2020-FY2021»]{crs-r41526}. Le fonti della cartella non dicono se queste
+previsioni si siano realizzate.
+
+Il CRS R46925 elenca, nel 2024, i programmi laser della Navy successivi
+\cite[pp.~13--16]{crs-r46925}.
+\begin{itemize}
+  \item \textbf{SSL-TM.} Un dimostratore da \SI{150}{\kilo\watt} (LWSD), installato
+        secondo notizie di stampa sulla USS Portland nell'autunno 2019; la chiusura del
+        programma è iniziata nel secondo trimestre dell'anno fiscale 2023
+        \cite[p.~14]{crs-r46925}.
+  \item \textbf{ODIN.} Otto unità schierate su cacciatorpediniere Arleigh Burke
+        Flight IIA \cite[p.~15]{crs-r46925}.
+  \item \textbf{HELIOS.} Un laser della classe \SI{60}{\kilo\watt}, con crescita
+        possibile a \SI{120}{\kilo\watt}, installato sulla USS Preble nell'anno fiscale
+        2022. In nota il CRS osserva che la Navy lo indicava prima come scalabile a
+        \SI{150}{\kilo\watt} \cite[p.~15, nota~78]{crs-r46925}.
+  \item \textbf{HELCAP.} Un prototipo con sorgente della classe
+        \SI{300}{\kilo\watt} e oltre, per difendersi dai missili antinave
+        \cite[pp.~15--16]{crs-r46925}.
+\end{itemize}
+
+\subsection{Le sfide rimaste aperte nel 2015}
+
+Il CRS raggruppa le sfide tecniche residue in quattro categorie
+\cite[sez.\ «Remaining Technical Challenges»]{crs-r41526}:
+\begin{enumerate}
+  \item aumentare la potenza del fascio mantenendo o migliorando la qualità del fascio e
+        smaltendo il calore;
+  \item \enquote{\foreignlanguage{english}{turning prototype and demonstration versions
+        of lasers into versions that are suitable for series production, shipboard
+        installation, and shipboard operation and maintenance over many years of use}};
+  \item progettare le altre parti del sistema d'arma: rilevamento e inseguimento del
+        bersaglio, puntamento del fascio;
+  \item integrare i laser con la potenza e il raffreddamento della nave e con il suo
+        sistema di combattimento.
+\end{enumerate}
+Il CRS aggiunge: \enquote{\foreignlanguage{english}{Although these challenges are stated
+briefly here, they are not trivial.}} \cite[sez.\ «Remaining Technical
+Challenges»]{crs-r41526}.
+
+L'integrazione con la nave è un vincolo concreto. Il \gls{laws} ha un'efficienza di
+circa il 25\%: per una versione futura da \SI{100}{\kilo\watt} servirebbero circa
+\SI{400}{\kilo\watt} di potenza di bordo, e i restanti \SI{300}{\kilo\watt} diventerebbero
+calore da smaltire \cite[sez.\ «Appendix C»]{crs-r41526}. Secondo il CRS, nessun progetto
+esistente di nave combattente di superficie della Navy ha potenza elettrica o capacità di
+raffreddamento sufficienti per un laser a stato solido di potenza molto superiore a \SI{100}{\kilo\watt}
+\cite[sez.\ «Implications for Ship Design and Acquisition»]{crs-r41526}. Otto anni dopo
+il GAO registra lo stesso tipo di vincolo (\cref{sec:casi-gao}).
+
+% -----------------------------------------------------------------------------
+\section{Rheinmetall e MBDA: il dimostratore sulla fregata Sachsen}
+\label{sec:casi-rheinmetall}
+
+Questo caso è documentato da tre testi. Il primo è un articolo di Naval News del 28
+gennaio 2021, che riprende un comunicato Rheinmetall \cite{navalnews-2021}. Gli altri due
+sono comunicati Rheinmetall del 27 ottobre 2022 e del 22 settembre 2023
+\cite{rheinmetall-2022,rheinmetall-2023}. Sono tutti affermazioni aziendali: le
+riportiamo come tali.
+
+\subsection{Il contratto e la divisione del lavoro}
+
+Secondo l'articolo, l'ufficio federale tedesco per gli equipaggiamenti della Bundeswehr
+(BAAINBw) ha assegnato a un consorzio (ARGE) fra MBDA Deutschland GmbH e Rheinmetall
+Waffe Munition GmbH un contratto \enquote{\foreignlanguage{english}{to fabricate,
+integrate and support testing of a laser weapon demonstrator in the maritime
+environment}} \cite{navalnews-2021}. Il valore è
+\enquote{\foreignlanguage{english}{in the low double-digit million euro range}}
+\cite{navalnews-2021}.
+
+Il lavoro è diviso più o meno a metà. Le due descrizioni, a quasi due anni di distanza,
+coincidono nella sostanza ma non nelle parole:
+\begin{itemize}
+  \item \textbf{MBDA Deutschland:} inseguimento (2021), rilevamento e inseguimento del
+        bersaglio (2022); console dell'operatore; collegamento con il sistema di comando
+        e controllo \cite{navalnews-2021,rheinmetall-2022}.
+  \item \textbf{Rheinmetall:} nel 2021 stazione d'arma, guida del fascio,
+        raffreddamento e integrazione nel container
+        \cite{navalnews-2021}; nel 2022 sistema di brandeggio, guida del fascio,
+        container del dimostratore, integrazione meccanica ed elettrica sul ponte della
+        Sachsen e sorgente laser ad alta energia con la sua periferia
+        \cite{rheinmetall-2022}.
+\end{itemize}
+
+Il dimostratore non parte da zero. Due responsabili Rheinmetall, citati nel 2021,
+dicono che il contratto \enquote{\foreignlanguage{english}{marks a systematic extension
+of the functional prototype laser weapon successfully tested in recent years}}
+\cite{navalnews-2021}. La responsabile dello sviluppo commerciale laser di MBDA Deutschland
+indica che cosa si vuole provare: \enquote{\foreignlanguage{english}{the interaction and
+function of the sensor suite, combat management system and effector as well as rules of
+engagement}} \cite{navalnews-2021}.
+
+\subsection{Piano annunciato e fatti riportati}
+
+La \cref{tab:casi-rheinmetall-confronto} mette a confronto il piano annunciato nel 2021
+con quanto riportato nel 2022 e nel 2023.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Rheinmetall--MBDA: piano annunciato e fatti riportati nei comunicati
+  (affermazioni aziendali).}
+  \label{tab:casi-rheinmetall-confronto}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.17\textwidth}L{0.22\textwidth}YL{0.24\textwidth}@{}}
+    \toprule
+    \theadrow \thd{Voce} & \thd{Naval News, 28/01/2021 (piano)} &
+      \thd{Rheinmetall, 27/10/2022} & \thd{Rheinmetall, 22/09/2023} \\
+    \midrule
+    Realizzazione e integrazione &
+      \enquote{\foreignlanguage{english}{to be fabricated, tested and integrated by the
+      end of the 2021}} &
+      fase congiunta di integrazione e prova iniziata a novembre 2021, conclusa con un
+      collaudo in fabbrica (\eng{factory acceptance test}) nel poligono Rheinmetall di
+      Unterlüß; data del collaudo non riportata & -- \\
+    Installazione a bordo & -- & installazione sulla Sachsen a Kiel, data non riportata &
+      integrazione a bordo a giugno 2022 \\
+    Prove in mare & nel 2022, a bordo della fregata F-124 Sachsen &
+      prima campagna a luglio 2022 nella baia di Eckernförde; primo tiro il 30 agosto
+      2022 nel Baltico, presso Putlos; prove previste fino a metà 2023 &
+      sei campagne in quasi un anno; più di cento tiri; conclusione annunciata il 22
+      settembre 2023 \\
+    Dopo le prove & -- &
+      i risultati \enquote{\foreignlanguage{english}{will determine what still needs to be
+      done}} per un'arma operativa &
+      esame del dimostratore e trasferimento al centro tecnico WTD~91 di Meppen;
+      preparativi interni delle due aziende per la fase di sviluppo \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip\raggedright\footnotesize Fonti: \cite{navalnews-2021} (testo del
+  comunicato riportato); \cite{rheinmetall-2022}; \cite[sez.\ «Key facts» e testo]{rheinmetall-2023}.
+\end{table}
+
+Le fonti non commentano lo scarto fra il piano del 2021 e le date riportate dopo. Il
+confronto serve a una cosa sola: distinguere ciò che era annunciato da ciò che è stato
+poi dichiarato come fatto.
+
+\subsection{Che cosa è stato provato}
+
+Secondo Rheinmetall, nella prima campagna sono state verificate le capacità dei sensori,
+fra cui la suite elettro-ottica del consorzio e il radar. È stata messa alla prova
+\enquote{\foreignlanguage{english}{the interplay between all the components and
+procedures in the entire operational sequence from target acquisition to engagement}}
+\cite{rheinmetall-2022}. La pianificazione delle prove e i bersagli erano a cura del
+BAAINBw; la direzione delle prove era del centro tecnico WTD~71 \cite{rheinmetall-2022}.
+
+A fine campagna, nel 2023, Rheinmetall dichiara che l'efficacia del dimostratore è stata
+provata \enquote{\foreignlanguage{english}{in increasingly complex scenarios under
+realistic operating conditions against different target types}}, dal rilevamento e
+inseguimento (anche di bersagli molto agili) alle possibili regole d'ingaggio
+\cite{rheinmetall-2023}. Il dimostratore ha eseguito
+\enquote{\foreignlanguage{english}{more than a hundred test firings}} a bordo
+\cite{rheinmetall-2023}.
+
+Due dichiarazioni di responsabili di progetto, riportate nel comunicato del 2022,
+toccano temi di questo manuale.
+\begin{itemize}
+  \item Sulla novità del sistema (Thomas Baumgärtel, Rheinmetall):
+        \enquote{\foreignlanguage{english}{Many of the demonstrator's system components
+        were developed specially for the project and combined in this form for the first
+        time.}} E parla di \enquote{\foreignlanguage{english}{the extremely short
+        integration phase for a system of this complexity}} \cite{rheinmetall-2022}.
+  \item Sull'utente (Daniel Gruber, MBDA Deutschland):
+        \enquote{\foreignlanguage{english}{Close cooperation with the command team of the
+        Sachsen enabled direct communication with the future user.}} Secondo Gruber, le
+        idee della Marina sono state così incorporate o attuate nello sviluppo successivo
+        \cite{rheinmetall-2022}.
+\end{itemize}
+
+Il comunicato del 2023 dichiara come saranno usati i risultati delle prove: \enquote{\foreignlanguage{english}{The
+test results and subsequent analysis will be used for minimizing risks in a possible
+next phase, i.e., the development of an operational laser weapon system.}}
+\cite{rheinmetall-2023}.
+
+\begin{esempio}[un dimostratore per comprare informazione]
+  Secondo Rheinmetall, i risultati delle prove in mare serviranno a ridurre i rischi di
+  una possibile fase successiva \cite{rheinmetall-2023}. Il libro sull'ICSM descrive la
+  stessa logica come un modo di
+  \enquote{\foreignlanguage{english}{buying information to reduce the risks}}
+  \cite[p.~87]{boehm-2014-icsm} (\cref{sec:rischio-icsm}). L'ICSM discende dal modello a
+  spirale, pensato per sistemi a forte contenuto software \cite[§1.2, p.~3]{boehm-2000-spiral}.
+  Applicarlo a un dimostratore laser, e collegare le due fonti, è un'analisi degli autori:
+  Rheinmetall non cita l'ICSM.
+\end{esempio}
+
+% -----------------------------------------------------------------------------
+\section{DragonFire: dimostrazioni per passi}
+\label{sec:casi-dragonfire}
+
+DragonFire è un programma britannico di arma laser a energia diretta (\eng{laser
+directed energy weapon}, LDEW). Le fonti sono tre comunicati pubblicati su GOV.UK: del
+Dstl (8 novembre 2022), del Dstl e del MOD (19 gennaio 2024) e del MOD (20 novembre 2025)
+\cite{govuk-2022-dragonfire,govuk-2024-dragonfire,govuk-2025-dragonfire}. Sono
+comunicati governativi: li riportiamo come affermazioni di parte.
+
+\subsection{Il consorzio e l'investimento}
+
+Nel 2017 il programma di ricerca del Chief Scientific Advisor del MOD assegna al
+consorzio DragonFire un contratto da 30 milioni di sterline \enquote{\foreignlanguage{english}{to
+demonstrate the potential of LDEWs}} \cite{govuk-2024-dragonfire}. Secondo il
+comunicato del 2022, i partner industriali sono \cite{govuk-2022-dragonfire}:
+\begin{itemize}
+  \item MBDA, con la responsabilità complessiva del sistema, il comando e controllo e
+        l'elaborazione delle immagini;
+  \item Leonardo, che ha sviluppato il direttore di fascio;
+  \item QinetiQ, che ha costruito un laser a combinazione di fase
+        \enquote{\foreignlanguage{english}{capable of generating in the order of 50kW of
+        power}}.
+\end{itemize}
+L'investimento congiunto di MOD e industria è di circa 100 milioni di sterline
+\cite{govuk-2022-dragonfire,govuk-2024-dragonfire}.
+
+\subsection{Novembre 2022: la prova della potenza a Porton Down}
+
+Il Dstl ospita sui poligoni di Porton Down \enquote{\foreignlanguage{english}{the UK's
+first high-powered, long range laser directed energy weapon (LDEW) trial}}
+\cite{govuk-2022-dragonfire}. La distanza massima delle prove è \SI{3.4}{\kilo\metre};
+\enquote{\foreignlanguage{english}{The capability of DragonFire is classified.}}
+\cite[sez.\ «Notes to editors»]{govuk-2022-dragonfire}.
+
+Il comunicato spiega perché la prova era necessaria: \enquote{\foreignlanguage{english}{The
+ability to deliver high levels of laser power with sufficient accuracy are two of the
+major areas that need to be demonstrated in order to provide confidence in the
+performance and viability of LDEW systems.}} \cite{govuk-2022-dragonfire}.
+E il partner tecnico del Dstl spiega che cosa era già stato dimostrato e che cosa no:
+\enquote{\foreignlanguage{english}{DragonFire has already successfully demonstrated an
+ability to track targets with very high levels of precision and to maintain a laser beam
+on the selected aim-point. This trial has assessed the performance of the laser
+itself}} \cite{govuk-2022-dragonfire}.
+
+\begin{concettochiave}{Un'incertezza alla volta}
+  Secondo il Dstl, l'inseguimento preciso e il mantenimento del fascio sul punto di mira
+  erano già stati dimostrati; la prova del 2022 riguardava la potenza del laser
+  \cite{govuk-2022-dragonfire}. Le due capacità sono state dimostrate in momenti
+  diversi. Leggere questa sequenza come applicazione di un criterio guidato dal rischio
+  (\cref{sec:rischio-spirale}) è un'analisi degli autori: il comunicato non spiega
+  come sia stato deciso l'ordine delle prove.
+\end{concettochiave}
+
+\subsection{Gennaio 2024: bersagli aerei alle Ebridi}
+
+Durante una prova al poligono del MOD alle Ebridi, DragonFire
+\enquote{\foreignlanguage{english}{achieved the UK's first high-power firing of a laser
+weapon against aerial targets}} \cite{govuk-2024-dragonfire}. La portata è classificata;
+il comunicato precisa che è un'arma a vista
+(\enquote{\foreignlanguage{english}{line-of-sight}}). Secondo il comunicato:
+\begin{itemize}
+  \item la precisione equivale a colpire una moneta da una sterlina a un chilometro;
+  \item il costo d'impiego è \enquote{\foreignlanguage{english}{typically less than £10
+        per shot}};
+  \item la prova ha dimostrato la capacità di ingaggiare bersagli aerei
+        \enquote{\foreignlanguage{english}{at relevant ranges}};
+  \item la prova è stata resa possibile da molte altre agenzie governative,
+        \enquote{\foreignlanguage{english}{ensuring all regulatory and safety approval
+        requirements were satisfied}};
+  \item il MOD ha annunciato l'intenzione di finanziare un programma
+        \enquote{\foreignlanguage{english}{to transition the technology from the research
+        environment to the battlefield}}
+\end{itemize}
+\cite{govuk-2024-dragonfire}. Il comunicato ricorda anche le prove precedenti:
+\enquote{\foreignlanguage{english}{the first static high-power laser firing of a
+sovereign UK capability}} e l'inseguimento di bersagli aerei e navali in movimento
+\cite{govuk-2024-dragonfire}.
+
+\subsection{Novembre 2025: il contratto per la Royal Navy}
+
+Il 20 novembre 2025 il MOD annuncia due fatti \cite{govuk-2025-dragonfire}.
+\begin{itemize}
+  \item Nelle prove più recenti alle Ebridi DragonFire ha abbattuto droni che volano fino
+        a \SI{650}{\kilo\metre\per\hour}, con
+        \enquote{\foreignlanguage{english}{a UK first of above-the-horizon tracking,
+        targeting and shooting down such drones}}.
+  \item MBDA UK riceve un contratto da 316 milioni di sterline per consegnare nuovi
+        sistemi alla Royal Navy dal 2027. DragonFire
+        \enquote{\foreignlanguage{english}{will be fitted to a Royal Navy Type 45
+        destroyer by 2027 -- five years faster than originally planned}}.
+\end{itemize}
+Lo stesso comunicato descrive la capacità come consegnata
+\enquote{\foreignlanguage{english}{almost five years faster and be continuously
+improved, representing a fundamentally different rapid approach to defence
+procurement}}. Un dirigente di Leonardo UK, citato nel comunicato, parla di un contratto
+per acquisire una \enquote{\foreignlanguage{english}{Minimum Deployable Capability}} di
+DragonFire \cite{govuk-2025-dragonfire}.
+
+\begin{attenzione}[tre cautele sul comunicato del 2025]
+  \begin{enumerate}
+    \item \textbf{Il piano originale non è nelle fonti.} \enquote{Cinque anni prima del
+          previsto} non si può verificare: nessuna fonte della cartella riporta la data
+          prevista in origine. Lo stesso comunicato scrive una volta
+          \enquote{\foreignlanguage{english}{five years faster}} e una volta
+          \enquote{\foreignlanguage{english}{almost five years faster}}.
+    \item \textbf{\enquote{Minimum Deployable Capability} non è definita.} Nessuna fonte
+          della cartella la definisce. Non va confusa con il \gls{mvp} nell'accezione del
+          GAO (\cref{sec:maturita-gao}) né con quello del manuale Ultralytics
+          (\cref{sec:avanz-ultralytics}): nessuna fonte mette in relazione questi termini
+          (lacuna G-20, \cref{app:C}).
+    \item \textbf{Le date sono previsioni.} Consegne \enquote{dal 2027} e installazione
+          \enquote{entro il 2027} sono impegni annunciati, non fatti.
+  \end{enumerate}
+\end{attenzione}
+
+Un confronto utile per chi pianifica le prove. Il GAO osserva che, negli Stati Uniti,
+gli sviluppatori \enquote{\foreignlanguage{english}{must consult a laser clearing house
+to determine when it is safe to shoot an HEL weapon above the horizon}}, e che questo
+vincolo può impedire un tiro in poligono \cite[p.~20]{gao-23-105868}. Il comunicato
+britannico del 2025 presenta il tiro sopra l'orizzonte come una prima volta nel Regno
+Unito \cite{govuk-2025-dragonfire}. I due testi riguardano paesi diversi: li accostiamo
+solo per mostrare che le autorizzazioni di prova sono un vincolo che le fonti
+registrano.
+
+% -----------------------------------------------------------------------------
+\section{Il quadro del GAO: dal prototipo al programma}
+\label{sec:casi-gao}
+
+Il rapporto GAO-23-105868, del 17 aprile 2023, esamina le armi a energia diretta
+(\eng{directed energy}, DE) del Dipartimento della Difesa statunitense (DOD)
+\cite[p.~1]{gao-23-105868}. Secondo il GAO, il DOD spende circa un miliardo di dollari
+l'anno per queste armi \cite{gao-23-105868-hl}. È un audit: descrive pratiche osservate
+e formula raccomandazioni. La sua domanda centrale è la stessa del
+\cref{cap:maturita-tecnologica}: come si passa da un prototipo riuscito a un programma
+di acquisizione.
+
+\richiamo{sec:maturita-transizione}{La \enquote{valle della morte} fra comunità
+tecnologica e comunità di acquisizione, e la sua origine nel livello di maturità
+richiesto, sono trattate nel capitolo sulla maturità tecnologica. Qui riportiamo solo i
+fatti che il GAO osserva sui programmi a energia diretta.}
+
+\subsection{Che cosa è stato dimostrato}
+
+Secondo il GAO, il DOD e i dipartimenti militari hanno sviluppato
+\enquote{\foreignlanguage{english}{multiple laser weapon system demonstrators and
+prototypes, which have been used in live fire demonstrations to successfully shoot down
+drones}} \cite{gao-23-105868-hl}. Nell'ultimo decennio sono stati dimostrati o
+prototipati più di 20 sistemi; la maggior parte dei laser ad alta energia (\eng{high
+energy laser}, HEL) è nella classe di potenza da 10 a \SI{60}{\kilo\watt}
+\cite[p.~15]{gao-23-105868}.
+
+Un prototipo può avere esiti diversi. Il GAO ne elenca tre:
+\enquote{\foreignlanguage{english}{transitioning successfully demonstrated technologies
+to operational use, leveraging the technology for other uses, or terminating
+unsuccessful efforts and associated technology research}} \cite[p.~9]{gao-23-105868}.
+Anche la chiusura è un esito previsto.
+
+\subsection{Gli ostacoli alla transizione}
+
+Il GAO distingue ostacoli a breve e a lungo termine \cite[pp.~19--22]{gao-23-105868}.
+La \cref{tab:casi-gao-barriere} li riassume.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ostacoli alla transizione delle armi a energia diretta secondo il GAO
+  (pratica osservata).}
+  \label{tab:casi-gao-barriere}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.13\textwidth}L{0.24\textwidth}YL{0.08\textwidth}@{}}
+    \toprule
+    \theadrow \thd{Orizzonte} & \thd{Ostacolo} & \thd{Che cosa osserva il GAO} & \thd{Pagina} \\
+    \midrule
+    Breve termine & Spazio, peso e potenza & integrazione su piattaforme esistenti;
+      alcuni HEL hanno un'efficienza di circa il 25--40\%, il resto dell'energia diventa
+      in parte calore da smaltire & 19--20 \\
+     & Prove & l'accesso ad ambienti operativi è limitato; il tiro sopra l'orizzonte
+      richiede il parere di un centro di coordinamento (\eng{laser clearing house}); le
+      capacità e i limiti possono restare non del tutto noti prima della transizione &
+      20 \\
+     & Base industriale & \enquote{\foreignlanguage{english}{there are no current commercial
+      applications for DE weapons or key technologies}}; le aziende chiedono un chiaro
+      segnale di domanda & 20 \\
+    Lungo termine & Gestione del combattimento & decidere se e quando usare un'arma DE
+      è difficile & 20--21 \\
+     & Tattiche, tecniche e procedure & le tattiche pensate dallo sviluppatore possono
+      non essere quelle dell'utente & 22 \\
+     & Manutenibilità & meccanismi delicati, riparazioni in camera pulita; un sistema
+      schierato è stato rimandato al costruttore negli Stati Uniti & 22 \\
+     & Sicurezza dell'utente & timore di effetti biologici, per esempio l'accecamento &
+      22 \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip\raggedright\footnotesize Fonte: \cite{gao-23-105868}.
+\end{table}
+
+\begin{attenzione}[stessa sigla, parole diverse]
+  Il GAO scrive \enquote{\foreignlanguage{english}{space, weight, and power}}
+  \cite[p.~19]{gao-23-105868}. Il CRS R46925 scrive
+  \enquote{\foreignlanguage{english}{size, weight, and power (SWaP)}}
+  \cite[p.~17]{crs-r46925}. Riportiamo ciascuna forma con la sua fonte e non le
+  fondiamo.
+\end{attenzione}
+
+\subsection{Pianificare la transizione: le pratiche osservate}
+
+\begin{perchinizia}[il partner di transizione]
+  Per un prototipo che dovrà diventare un programma, il dipartimento militare
+  \enquote{\foreignlanguage{english}{needs to identify a transition partner that can
+  support the further development of the new technology}} \cite{gao-23-105868-hl}.
+  Secondo funzionari dell'Air Force, i partner di transizione comprendono di solito gli
+  sviluppatori della tecnologia, la comunità di acquisizione (compresi i PEO) e gli
+  utenti della comunità operativa \cite[p.~27]{gao-23-105868}.
+\end{perchinizia}
+
+Il GAO cita la guida del DOD sulla prototipazione (\eng{DOD Prototyping Guidebook}). La
+guida non è nella cartella delle fonti: la conosciamo solo tramite il GAO. Secondo il
+GAO, la guida chiede che la pianificazione della transizione inizi
+\enquote{\foreignlanguage{english}{as early as possible through collaborative efforts by
+the innovator, project management, and the warfighter}} \cite[p.~10]{gao-23-105868}. La
+versione 2.0 (2019) raccomanda: \enquote{\foreignlanguage{english}{a transition agreement
+between the program manager and transition partner should be drafted within the first
+year of the project and all affected parties should sign the agreement}}
+\cite[p.~24, nota~26]{gao-23-105868}. Il GAO precisa che la versione 3.0 (2022) non dà
+più tempi specifici e misurabili \cite[p.~24, nota~26]{gao-23-105868}. E aggiunge che
+questi accordi \enquote{\foreignlanguage{english}{are not meant to weigh down either the
+innovators or the potential transition partners}} \cite[p.~24]{gao-23-105868}.
+
+I tre dipartimenti militari si comportano in modo diverso.
+\begin{itemize}
+  \item \textbf{Army.} Ha redatto accordi di transizione per programmi che passeranno
+        all'acquisizione a partire dall'anno fiscale 2025. Inserisce squadre di
+        transizione nel progetto di prototipazione. Usa un piano dettagliato, detto
+        \enquote{octagon}, con riunioni semestrali su tempi e ruoli
+        \cite[p.~24]{gao-23-105868}.
+  \item \textbf{Navy.} Ha individuato i potenziali partner, ma non ha accordi
+        documentati per i sistemi esaminati. I funzionari dicono di attendere altre prove
+        prima di redigerli \cite[pp.~25--26]{gao-23-105868}. La Navy riferisce anche che
+        le navi attuali e future non potrebbero fornire potenza e raffreddamento a
+        un'arma DE di potenza significativa, e cita ventilazione, antincendio e
+        raffreddamento come problemi da pianificare presto \cite[p.~26]{gao-23-105868}.
+        La conclusione del GAO: \enquote{\foreignlanguage{english}{Without early
+        transition planning and drafting transition agreements, the Navy risks
+        developing technology that is misaligned with operational needs.}}
+        \cite[p.~26]{gao-23-105868}.
+  \item \textbf{Air Force.} Un prototipo HEL contro droni è stato sviluppato e provato
+        \enquote{\foreignlanguage{english}{for more than 3 years}} prima che fosse
+        individuato un partner di transizione \cite[p.~27]{gao-23-105868}. Il partner,
+        individuato nel 2021, aveva esigenze a cui il prototipo non era del tutto
+        allineato, e nessun finanziamento previsto \cite[p.~28]{gao-23-105868}.
+\end{itemize}
+
+\subsection{Il riscontro degli utenti}
+
+Il GAO richiama le proprie pratiche guida per lo sviluppo di prodotto, che sottolineano
+l'importanza di raccogliere il riscontro del cliente \cite[p.~29]{gao-23-105868}. I tre
+dipartimenti lo raccolgono, ma in modo diverso \cite[pp.~28--31]{gao-23-105868}.
+La \cref{fig:casi-riscontro-gao} riassume i punti di riscontro e le pratiche osservate.
+
+\input{figures/11-riscontro-gao}
+
+\begin{itemize}
+  \item L'Army registra le ore di contatto con i soldati (\eng{soldier touch points},
+        STP). Per un solo sistema ne ha registrate più di 6.200
+        \cite[p.~30]{gao-23-105868}.
+  \item Un soldato ha notato che il laser montato su un veicolo avrebbe sparato
+        attraverso il percorso dei gas di scarico, con il rischio di distorcere il
+        fascio. Gli sviluppatori non se n'erano accorti. Secondo i funzionari, correggere
+        il progetto in quella fase \enquote{\foreignlanguage{english}{would help them
+        avoid costs associated with redesign had the issue been identified later}}
+        \cite[p.~30]{gao-23-105868}.
+  \item La Navy raccoglie il riscontro in modo informale e non lo documenta. Per un
+        sistema con otto prototipi installati in ambienti operativi per due anni, dal
+        2020, i funzionari dicono di non documentare il riscontro
+        \enquote{\foreignlanguage{english}{because they said it wasn't necessary}}
+        \cite[p.~30]{gao-23-105868}.
+  \item Nell'Air Force i piloti, in simulazione, hanno segnalato che dover volare bassi e
+        stabili durante l'uso del laser li rendeva più vulnerabili. Il riscontro non è
+        entrato nel progetto, perché il partner di transizione aveva già fissato i
+        requisiti del dimostratore \cite[p.~31]{gao-23-105868}. In seguito l'Air Force
+        ha rinunciato alla dimostrazione in volo e ha chiuso lo sviluppo
+        \enquote{\foreignlanguage{english}{due to cost increases and other technology
+        challenges}} \cite[p.~31, nota~29]{gao-23-105868}.
+\end{itemize}
+Il riscontro può essere molto concreto. Gli operatori, per esempio, hanno fatto notare
+che possono trovarsi a mangiare mentre usano l'arma: un comando a schermo tattile è
+quindi un problema \cite[p.~28]{gao-23-105868}.
+
+\subsection{Le raccomandazioni}
+
+Il GAO formula quattro raccomandazioni, due alla Navy e due all'Air Force
+\cite[p.~32]{gao-23-105868}: redigere accordi di transizione fra sviluppatori e partner
+entro il primo anno del progetto o il prima possibile (all'Air Force anche: individuare
+presto i partner), e documentare come si raccoglie, si traccia e si incorpora il
+riscontro degli utenti. Il DOD ha accettato tre raccomandazioni e una in parte
+\cite{gao-23-105868-hl}.
+
+% -----------------------------------------------------------------------------
+\section{Un confronto a terra: DE M-SHORAD}
+\label{sec:casi-mshorad}
+
+Il CRS R46925 descrive un programma terrestre dell'Army, il DE M-SHORAD (detto
+Guardian): un laser da \SI{50}{\kilo\watt} su un veicolo Stryker per la difesa aerea a
+corto raggio \cite[p.~9]{crs-r46925}. I fatti riportati dal CRS, spesso tramite la
+stampa, sono questi \cite[p.~10]{crs-r46925}.
+\begin{itemize}
+  \item \textbf{Luglio 2021.} Due prototipi, di Raytheon/Kord e di Northrop Grumman, si
+        confrontano in uno \enquote{\foreignlanguage{english}{shoot-off}} a Fort Sill.
+        Secondo il direttore dell'ufficio responsabile, il sistema abbatte droni ma non
+        colpi di mortaio; Northrop Grumman si ritira.
+  \item \textbf{2022 e 2023.} Il prototipo Raytheon/Kord viene riprovato a White Sands
+        (esercitazione di quattro settimane) e a Yuma (prova a fuoco).
+  \item \textbf{Febbraio 2024.} Secondo notizie di stampa, quattro prototipi su Stryker
+        vengono schierati in Medio Oriente perché i soldati ne provino le prestazioni. Il
+        primo riscontro dei soldati è descritto come
+        \enquote{\foreignlanguage{english}{not overwhelmingly positive}}.
+\end{itemize}
+
+\richiamo{sec:compl-lab-tattico}{La frase dei funzionari riportata dal CRS sulla
+differenza fra laboratorio, poligono e ambiente tattico è discussa nel capitolo su
+complessità e incertezza.}
+
+% -----------------------------------------------------------------------------
+\section{Cronologia: dalla prova a terra alla prova in mare}
+\label{sec:casi-cronologia}
+
+La \cref{tab:casi-cronologia} ordina i fatti datati dei casi. Per ogni programma i passi
+sono in ordine di data; la colonna \enquote{Ambiente} riporta solo ciò che la fonte
+dice. Quando la fonte non lo dice, lo scriviamo. La \cref{fig:casi-cronologia} mostra
+gli stessi fatti in una corsia per programma.
+
+\input{figures/11-cronologia}
+
+\begingroup\small
+\begin{xltabular}{\textwidth}{@{}L{0.13\textwidth}L{0.12\textwidth}YL{0.17\textwidth}L{0.13\textwidth}@{}}
+  \caption{Cronologia dei casi di studio, dalla prova a terra alla prova in mare. Solo
+  fatti datati, ciascuno con la sua fonte; le voci al futuro sono previsioni dichiarate.}
+  \label{tab:casi-cronologia}\\
+  \toprule
+  \theadrow \thd{Data} & \thd{Programma} & \thd{Fatto riportato} & \thd{Ambiente} & \thd{Fonte} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \theadrow \thd{Data} & \thd{Programma} & \thd{Fatto riportato} & \thd{Ambiente} & \thd{Fonte} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{5}{r}{\footnotesize\itshape continua nella pagina seguente}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  2004--2006 & LaWS & esperimenti mostrano che la combinazione coerente dei fasci non è
+    necessaria & esperimenti (Penn State, NRL) & \cite[sez.\ «Appendix C»]{crs-r41526} \\
+  giu 2009 & LaWS & 5 UAV su 5 tentativi & terra: deserto, China Lake &
+    \cite{crs-r41526}\textsuperscript{a} \\
+  mag 2010 & LaWS & 4 UAV su 4 tentativi a circa 1 miglio nautico &
+    da un'isola, sopra l'acqua & \cite{crs-r41526}\textsuperscript{a} \\
+  giu 2010 & LaWS & TRL dichiarato \enquote{approaching 6} (scala DOD) &
+    \enquote{relevant (maritime) environment} & \cite{crs-r41526}\textsuperscript{a} \\
+  lug--set 2012 & LaWS & 3 UAV su 3 tentativi & mare: a bordo della USS Dewey &
+    \cite{crs-r41526}\textsuperscript{a} \\
+  8 apr 2013 & LaWS & annuncio dell'installazione sulla USS Ponce & -- &
+    \cite{crs-r41526}\textsuperscript{b} \\
+  ago 2014 & LaWS & installazione sulla Ponce & mare: Golfo Persico &
+    \cite{crs-r41526}\textsuperscript{b} \\
+  set--nov 2014 & LaWS & dimostrazioni operative (comunicato ONR) & mare: a bordo &
+    \cite{crs-r41526}\textsuperscript{b} \\
+  dic 2014 & LaWS & dichiarato operativo (stampa) & mare: a bordo &
+    \cite{crs-r41526}\textsuperscript{b} \\
+  \midrule
+  2017 & DragonFire & contratto di 30 milioni di sterline al consorzio & -- &
+    \cite{govuk-2024-dragonfire} \\
+  2019 (previsto) & DragonFire & prove previste in ambito marittimo e terrestre
+    (commento della redazione di Naval News; esito non riportato) & mare e terra &
+    \cite[sez.\ «Naval News comments»]{navalnews-2021} \\
+  8 nov 2022 & DragonFire & pubblicazione: prova ad alta potenza e lungo raggio, fino a
+    \SI{3.4}{\kilo\metre} & poligono di Porton Down; tipo di ambiente non specificato &
+    \cite{govuk-2022-dragonfire} \\
+  19 gen 2024 & DragonFire & pubblicazione: primo tiro ad alta potenza contro bersagli
+    aerei & poligono delle Ebridi; tipo di ambiente non specificato &
+    \cite{govuk-2024-dragonfire} \\
+  20 nov 2025 & DragonFire & pubblicazione: abbattimento di droni fino a
+    \SI{650}{\kilo\metre\per\hour}; contratto di 316 milioni di sterline &
+    poligono delle Ebridi & \cite{govuk-2025-dragonfire} \\
+  entro il 2027 (previsto) & DragonFire & installazione su un cacciatorpediniere Type~45
+    & mare: a bordo & \cite{govuk-2025-dragonfire} \\
+  \midrule
+  28 gen 2021 & Rheinmetall--MBDA & pubblicazione: contratto per un dimostratore in ambiente marittimo
+    & -- & \cite{navalnews-2021} \\
+  nov 2021 & Rheinmetall--MBDA & inizio della fase congiunta di integrazione e prova &
+    -- & \cite{rheinmetall-2022} \\
+  data non riportata & Rheinmetall--MBDA & collaudo in fabbrica & terra: poligono di
+    Unterlüß & \cite{rheinmetall-2022} \\
+  giu 2022 & Rheinmetall--MBDA & integrazione a bordo della Sachsen & mare: a bordo &
+    \cite{rheinmetall-2023} \\
+  lug 2022 & Rheinmetall--MBDA & prima campagna di prova & mare: baia di Eckernförde &
+    \cite{rheinmetall-2022} \\
+  30 ago 2022 & Rheinmetall--MBDA & primo tiro contro droni & mare: Baltico, presso
+    Putlos & \cite{rheinmetall-2022} \\
+  22 set 2023 & Rheinmetall--MBDA & pubblicazione: conclusione di sei campagne in quasi un anno, più di
+    cento tiri & mare: a bordo & \cite{rheinmetall-2023} \\
+  \midrule
+  lug 2021 & DE M-SHORAD & \enquote{shoot-off} fra due prototipi & terra: Fort Sill &
+    \cite[p.~10]{crs-r46925} \\
+  2022; 2023 & DE M-SHORAD & nuove prove del prototipo Raytheon/Kord & terra: White
+    Sands; Yuma & \cite[p.~10]{crs-r46925} \\
+  feb 2024 & DE M-SHORAD & quattro prototipi schierati in Medio Oriente (stampa) &
+    terra: impiego da parte dei soldati & \cite[p.~10]{crs-r46925} \\
+\end{xltabular}
+\endgroup
+{\footnotesize \textsuperscript{a}\,CRS R41526, sez.\ «Fiber Solid State Lasers (Fiber
+SSLs)»: dichiarazioni della Navy riportate dal CRS.
+\textsuperscript{b}\,CRS R41526, sez.\ «LaWS Installed and Tested on USS Ponce, Declared
+Operational»: annuncio della Navy, comunicato ONR e stampa riportati dal CRS.\par}
+
+\begin{attenzione}[che cosa la tabella non dice]
+  La tabella non confronta la durata dei programmi. Le fonti non riportano la data di
+  inizio di LaWS e di DragonFire, né il costo totale di LaWS e di Rheinmetall--MBDA.
+  Per DragonFire le date sono quelle di pubblicazione dei comunicati, non quelle delle
+  prove, che i comunicati non riportano. Lo stesso vale per due righe di
+  Rheinmetall--MBDA: l'articolo del 28 gennaio 2021 non riporta la data di assegnazione
+  del contratto \cite{navalnews-2021}; il comunicato del 22 settembre 2023 dice che le
+  prove sono concluse, ma non quando \cite{rheinmetall-2023}.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Che cosa osservano le fonti}
+\label{sec:casi-osservazioni}
+
+La \cref{tab:casi-osservazioni} raccoglie le osservazioni dei casi che toccano temi di
+altri capitoli. La prima colonna riporta ciò che le fonti dicono. L'ultima colonna è
+un'analisi degli autori: indica dove il tema è trattato nel manuale.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Osservazioni dei casi e collegamenti con gli altri capitoli. L'ultima
+  colonna è un'analisi degli autori, non un'affermazione delle fonti.}
+  \label{tab:casi-osservazioni}
+  \small
+  \begin{tabularx}{\textwidth}{@{}YL{0.22\textwidth}L{0.2\textwidth}@{}}
+    \toprule
+    \theadrow \thd{Che cosa riportano le fonti} & \thd{Caso e fonte} &
+      \thd{Collegamento (autori)} \\
+    \midrule
+    Il prototipo si basa su componenti commerciali esistenti, per ridurre i costi di
+      sviluppo e di acquisto & LaWS \cite[sez.\ «Appendix C»]{crs-r41526} &
+      maturità tecnologica, \cref{cap:maturita-tecnologica} \\
+    Le prove passano dal deserto alla prova sopra l'acqua e poi a bordo; Rheinmetall
+      collauda in fabbrica prima di installare a bordo &
+      LaWS \cite{crs-r41526}; Rheinmetall--MBDA \cite{rheinmetall-2022} &
+      filosofia dei modelli, \cref{cap:filosofia-modelli} \\
+    L'inseguimento e il puntamento sono dimostrati prima della prova di potenza &
+      DragonFire \cite{govuk-2022-dragonfire} &
+      sviluppo guidato dal rischio, \cref{cap:sviluppo-guidato-rischio} \\
+    Le prove servono a ridurre i rischi della fase successiva; i dati del prototipo
+      guidano la generazione successiva &
+      Rheinmetall--MBDA \cite{rheinmetall-2023}; LaWS \cite{crs-r41526} &
+      sviluppo guidato dal rischio, \cref{cap:sviluppo-guidato-rischio} \\
+    Il partner di transizione e l'accordo vanno definiti presto, entro il primo anno
+      secondo la guida DOD riportata dal GAO &
+      GAO \cite[pp.~10, 24]{gao-23-105868} & maturità e transizione,
+      \cref{sec:maturita-transizione} \\
+    Il riscontro dell'utente, raccolto e documentato presto, evita costi di
+      riprogettazione; quello ignorato o raccolto a caso è un rischio &
+      GAO \cite[pp.~28--31]{gao-23-105868}; Rheinmetall \cite{rheinmetall-2022} &
+      misurare l'avanzamento, \cref{cap:misurare-avanzamento} \\
+    Potenza e raffreddamento della piattaforma limitano l'integrazione &
+      LaWS \cite{crs-r41526}; GAO \cite[pp.~19--20, 26]{gao-23-105868} &
+      trade-off, \cref{cap:trade-off-set-based} \\
+    Le prove richiedono autorizzazioni di sicurezza e di regolamento &
+      GAO \cite[p.~20]{gao-23-105868}; DragonFire \cite{govuk-2024-dragonfire} &
+      pianificazione, \cref{cap:pianificazione-buffer} \\
+    Fonti diverse riportano valori diversi per la stessa grandezza &
+      LaWS \cite{crs-r41526,crs-r46925} & natura delle fonti, \cref{sec:intro-fonti} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{insintesi}
+  \begin{itemize}
+    \item I casi del capitolo sono \textbf{armi laser ad alta energia}: LaWS (US Navy),
+          il dimostratore Rheinmetall--MBDA sulla fregata Sachsen, DragonFire (Regno
+          Unito) e, a terra, il DE M-SHORAD dell'Army. Il rapporto GAO-23-105868 dà il
+          quadro delle pratiche osservate nel DOD.
+    \item Le fonti sono di tipo diverso: rapporti del CRS e del GAO, comunicati aziendali
+          e governativi. I comunicati \textbf{annunciano risultati} ma non riportano dati
+          di prova: vanno attribuiti a chi li afferma.
+    \item Fonti diverse danno \textbf{valori diversi} per la stessa grandezza (potenza
+          di LaWS: 33, 32 o \SI{30}{\kilo\watt}). Si riporta ogni valore con la sua fonte.
+    \item LaWS è nato da \textbf{laser industriali commerciali}, provati dal deserto alla
+          nave fra il 2009 e il 2014. Il CRS nel 2015 elencava ancora quattro sfide
+          aperte, fra cui il passaggio dal prototipo alla produzione di serie.
+    \item Secondo Rheinmetall, i risultati di più di cento tiri in sei campagne
+          serviranno a \textbf{ridurre i rischi} di una possibile fase successiva.
+    \item DragonFire ha dimostrato \textbf{prima l'inseguimento e il puntamento, poi la
+          potenza}, secondo il Dstl. Il \enquote{cinque anni prima del previsto} del 2025
+          non è verificabile con le fonti della cartella.
+    \item Il GAO osserva che la transizione richiede \textbf{partner e accordi definiti
+          presto} e un \textbf{riscontro degli utenti documentato}; raccomanda entrambi a
+          Navy e Air Force.
+  \end{itemize}
+\end{insintesi}

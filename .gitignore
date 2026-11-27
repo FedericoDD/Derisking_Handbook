@@ -1,0 +1,4 @@
+build/
+dist/
+*.synctex.gz
+build-tmp/

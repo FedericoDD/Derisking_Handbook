@@ -1,0 +1,734 @@
+% =============================================================================
+%  Misurare l'avanzamento
+%  Proprietario: gruppo [08+09+10]. Vedi notes/registro.md per concetti, fonti e label.
+%  Verifica delle affermazioni: notes/g4-verifica.md
+% =============================================================================
+\chapter{Misurare l'avanzamento}
+\label{cap:misurare-avanzamento}
+
+\chapterintro{Sapere a che punto è un progetto non significa contare le attività chiuse.
+Un progetto può aver chiuso molte attività e non sapere ancora se il sistema
+funzionerà. Questo capitolo raccoglie le misure che le fonti propongono: le misure tecniche
+del NASA SEH (MOE, MOP, TPM) e il processo di valutazione tecnica, i rapporti di
+avanzamento richiesti da ECSS-M-ST-10C, il Measurement performance domain del PMBOK~7, il
+consumo dei buffer della CCPM e la revisione mensile dei costi di Kelly. Chiude con due pratiche aziendali di Ultralytics, il ciclo
+degli OKR e il flusso di sviluppo prodotto, con una nota su che cosa se ne può trasferire
+all'hardware.}
+
+\begin{perchinizia}[due domande diverse]
+  Misurare l'avanzamento vuol dire rispondere a due domande. La prima: \emph{stiamo
+  facendo il lavoro previsto, nei tempi e nei costi previsti?} La seconda: \emph{il
+  sistema che stiamo costruendo soddisferà i requisiti?} Il NASA SEH le chiama
+  rispettivamente \enquote{produttività del lavoro tecnico} (avanzamento rispetto ai piani)
+  e \enquote{qualità del prodotto tecnico} (avanzamento rispetto ai requisiti), nella
+  Fig.~6.7-1~\cite[§6.7, p.~158]{nasa-seh-2016}. Un piano rispettato non garantisce la
+  seconda risposta.
+\end{perchinizia}
+
+% -----------------------------------------------------------------------------
+\section{Le misure tecniche secondo NASA: MOE, MOP e TPM}
+\label{sec:avanz-tpm}
+
+\subsection{Tre livelli di misura}
+
+Il NASA SEH distingue tre tipi di misura tecnica, che vanno dal punto di vista di chi usa
+il sistema a quello di chi lo costruisce.
+
+\paragraph{MOE.} Il SEH introduce le misure di efficacia \eng{Measures of
+Effectiveness} nel §4.1.
+
+\begin{definizione}{Misure di efficacia (ingl.\ \emph{Measures of Effectiveness}, MOE),
+  secondo NASA}{NASA SEH, §4.1.1.2.5, p.~52~\cite{nasa-seh-2016}}
+  \label{def:avanz-moe}\index{MOE (NASA)}%
+  \testooriginale{Measures of Effectiveness (MOEs) are the measures of success that are
+  designed to correspond to accomplishment of the system objectives as defined by the
+  stakeholder's expectations.}
+  \traduzione Le misure di efficacia (MOE) sono le misure di successo concepite per
+  corrispondere al raggiungimento degli obiettivi del sistema, come definiti dalle
+  aspettative degli stakeholder.
+\end{definizione}
+
+\noindent Le MOE sono espresse dal punto di vista
+degli stakeholder e possono coincidere con i criteri di successo della missione o del
+progetto~\cite[§4.1.1.2.5, p.~52]{nasa-seh-2016}.
+
+\paragraph{MOP.} Le misure di prestazione \eng{Measures of Performance} sono
+introdotte nel §4.2.
+
+\begin{definizione}{Misure di prestazione (ingl.\ \emph{Measures of Performance}, MOP),
+  secondo NASA}{NASA SEH, §4.2.1.2.5, p.~61~\cite{nasa-seh-2016}}
+  \label{def:avanz-mop}\index{MOP (NASA)}%
+  \testooriginale{Measures of Performance (MOPs) define the performance characteristics
+  that the system should exhibit when fielded and operated in its intended environment.}
+  \traduzione Le misure di prestazione (MOP) definiscono le caratteristiche di prestazione
+  che il sistema dovrebbe mostrare quando è messo in servizio e usato nell'ambiente
+  previsto.
+\end{definizione}
+
+\noindent Le MOP derivano dalle MOE, ma sono espresse in termini più tecnici, dal
+punto di vista del fornitore. Di solito servono più MOP, quantitative e misurabili, per
+soddisfare una MOE, che può essere qualitativa~\cite[§4.2.1.2.5, p.~61]{nasa-seh-2016}.
+
+\paragraph{TPM.} Le misure di prestazione tecnica sono un sottoinsieme speciale. Nel
+§4.2 il SEH le descrive così:
+
+\begin{quote}
+  \foreignquote{english}{Technical Performance Measures (TPMs) are physical or functional
+  characteristics of the system associated with or established from the MOPs that are
+  deemed critical or key to mission success.}~\cite[§4.2.1.2.5, p.~61]{nasa-seh-2016}
+\end{quote}
+
+La definizione del glossario mette l'accento sull'uso nel tempo.
+
+\begin{definizione}{Misure di prestazione tecnica (ingl.\ \emph{Technical Performance
+  Measures}, TPM), secondo NASA}{NASA SEH, App.~B (glossario), p.~194~\cite{nasa-seh-2016}}
+  \label{def:avanz-tpm}\index{TPM (NASA)}%
+  \testooriginale{A set of performance measures that are monitored by comparing the
+  current actual achievement of the parameters with that anticipated at the current time
+  and on future dates. TPMs are used to confirm progress and identify deficiencies that
+  might jeopardize meeting a system requirement. Assessed parameter values that fall
+  outside an expected range around the anticipated values indicate a need for evaluation
+  and corrective action. Technical performance measures are typically selected from the
+  defined set of Measures Of Performance (MOPs).}
+  \traduzione Un insieme di misure di prestazione che si monitorano confrontando il valore
+  effettivamente raggiunto dai parametri con quello previsto per il momento attuale e per
+  le date future. Le TPM servono a confermare l'avanzamento e a individuare le carenze che
+  potrebbero compromettere il rispetto di un requisito di sistema. Valori dei parametri
+  che cadono fuori da un intervallo atteso intorno ai valori previsti indicano la
+  necessità di una valutazione e di un'azione correttiva. Le misure di prestazione tecnica
+  si scelgono di solito dall'insieme definito delle MOP.
+\end{definizione}
+
+Il testo del §4.2 aggiunge due dettagli. Il confronto si fa con il valore raggiunto
+\foreignquote{english}{or best estimate}; e le carenze che le TPM rivelano possono mettere
+a rischio un requisito critico \foreignquote{english}{or put the project at cost or
+schedule risk}~\cite[§4.2.1.2.5, p.~61]{nasa-seh-2016}. Una TPM è quindi uno strumento di
+\emph{derisking}: segnala presto che un parametro critico si sta allontanando dal
+previsto.
+
+\begin{attenzione}[dove finisce il SEH]
+  Per i dettagli su MOP e TPM, sulle loro relazioni e sugli esempi, il SEH rimanda alla
+  \emph{NASA Expanded Guidance for Systems Engineering}, §6.7.2.6.2~\cite[p.~61]{nasa-seh-2016}.
+  Quel documento non è nella cartella delle fonti (\cref{app:C}, lacuna G-05). Questo
+  capitolo si limita al testo del SEH.
+\end{attenzione}
+
+\subsection{Le TPM minime e le altre misure nel SEMP}
+
+L'Appendice~J del SEH descrive il contenuto del piano di gestione dell'ingegneria dei
+sistemi \eng{Systems Engineering Management Plan, SEMP}. La sezione~7.4 del SEMP descrive
+le TPM derivate da MOE e MOP, che servono a \foreignquote{english}{define and track the
+technical progress of the systems engineering effort}~\cite[App.~J, §7.4,
+p.~231]{nasa-seh-2016}. Il SEH riporta le TPM minime richieste dalla NPR~7123.1, una
+direttiva NASA che non è nella cartella (lacuna G-06)~\cite[App.~J, §7.4,
+p.~231]{nasa-seh-2016}:
+\begin{enumerate}
+  \item \foreignquote{english}{Mass margins for projects involving hardware};
+  \item \foreignquote{english}{Power margins for projects that are powered};
+  \item andamento delle revisioni, compresa la chiusura delle azioni e delle discrepanze
+    emerse nelle revisioni, per tutti i progetti hardware e software.
+\end{enumerate}
+
+Il SEH elenca poi altre misure che il progetto \foreignquote{english}{should}
+considerare~\cite[App.~J, §7.4, p.~231]{nasa-seh-2016}. La
+\cref{tab:avanz-misure-semp} le riassume.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Altre misure da considerare secondo il NASA SEH, App.~J, §7.4, p.~231
+  (raccomandazione). Sigle espanse secondo l'App.~A del SEH, pp.~173--175.}
+  \label{tab:avanz-misure-semp}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{4.2cm} Y@{}}
+    \toprule
+    \theadrow\thd{Andamento} & \thd{Esempi indicati dal SEH}\\
+    \midrule
+    Requisiti & crescita percentuale, chiusura dei TBD/TBR, numero di modifiche\\
+    Interfacce & percentuale di ICD approvati, riduzione dei TBD/TBR, modifiche ai
+      requisiti di interfaccia\\
+    Verifica & chiusure, deviazioni e deroghe approvate o aperte\\
+    Software & requisiti per build o rilascio rispetto al piano\\
+    Problemi e discrepanze & rapporti aperti e chiusi\\
+    Costi & piano, consuntivo, spese future non allocate (UFE), EVM, nuova autorità di
+      impegno (NOA)\\
+    Schedula & \foreignquote{english}{critical path slack/float, critical milestone
+      dates}\\
+    Personale & equivalenti a tempo pieno (FTE), anni-lavoro equivalenti (WYE)\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+La stessa sezione propone quattro domande chiave. Una è particolarmente utile all'inizio
+di un progetto: \foreignquote{english}{How will we measure progress against the plans and
+schedules?}~\cite[App.~J, §7.4, p.~231]{nasa-seh-2016}
+
+\richiamo{sec:pianif-cammino-critico}{Float e cammino critico secondo NASA sono definiti
+nel \cref{cap:pianificazione-buffer}.}
+
+\subsection{Un esempio: il budget di puntamento come parametro da seguire}
+
+L'ESA Pointing Error Engineering Handbook non parla di TPM. Mostra però che cosa serve
+perché un parametro di prestazione sia definito senza ambiguità, che è la condizione per
+seguirlo nel tempo. È usato qui solo come esempio di budget.
+
+\begin{esempio}[che cosa serve per specificare un errore di puntamento]
+  Secondo l'handbook ESA, un requisito di errore di puntamento è la specifica della
+  probabilità che l'uscita del sistema non si discosti dal valore obiettivo più di una
+  quantità data, con un livello di confidenza $P_c$~\cite[§6.1, p.~28]{esa-pointing-hb}.
+  Per definirlo senza ambiguità servono, fra l'altro~\cite[§6.2, p.~28]{esa-pointing-hb}:
+  \begin{itemize}
+    \item il valore d'errore richiesto;
+    \item l'interpretazione statistica (\emph{ensemble}, temporale o mista);
+    \item la deviazione per asse o come semi-angolo di cono, nel sistema di riferimento
+      su cui si impone il requisito;
+    \item l'indice d'errore da limitare (per esempio APE, RPE o PDE);
+    \item il periodo di valutazione e il livello di confidenza.
+  \end{itemize}
+  Per ripartire l'errore di sistema fra i sottosistemi l'handbook descrive due approcci:
+  una ripartizione lineare, che è conservativa, e una ripartizione secondo le
+  caratteristiche di probabilità dei contributi~\cite[§6.4, p.~31]{esa-pointing-hb}.
+
+  \emph{Lettura degli autori.} Se un parametro come l'errore di puntamento fosse scelto
+  come TPM, ognuno di questi elementi andrebbe fissato prima di cominciare a seguirlo:
+  senza livello di confidenza e indice d'errore, il confronto fra valore previsto e
+  valore raggiunto non ha significato.
+\end{esempio}
+
+% -----------------------------------------------------------------------------
+\section{La valutazione tecnica e le revisioni}
+\label{sec:avanz-revisioni}
+
+\subsection{Il processo di Technical Assessment}
+
+\begin{definizione}{Valutazione tecnica (ingl.\ \emph{Technical Assessment}), secondo
+  NASA}{NASA SEH, §6.7, p.~155~\cite{nasa-seh-2016}}
+  \label{def:avanz-technical-assessment}\index{Technical Assessment (NASA)}%
+  \testooriginale{Technical assessment is the crosscutting process used to help monitor
+  technical progress of a program/project through periodic technical reviews and through
+  monitoring of technical indicators such as MOEs, MOPs, Key Performance Parameters
+  (KPPs), and TPMs.}
+  \traduzione La valutazione tecnica è il processo trasversale usato per aiutare a
+  monitorare l'avanzamento tecnico di un programma o progetto, attraverso revisioni
+  tecniche periodiche e il monitoraggio di indicatori tecnici come MOE, MOP, parametri
+  chiave di prestazione (KPP) e TPM.
+\end{definizione}
+
+La valutazione considera sei criteri: allineamento agli obiettivi strategici dell'agenzia;
+adeguatezza dell'approccio di gestione; adeguatezza dell'approccio tecnico; adeguatezza
+delle stime integrate di costo e tempo e della strategia di finanziamento; adeguatezza e
+disponibilità delle risorse non di bilancio; adeguatezza dell'approccio alla gestione del
+rischio~\cite[§6.7.1, p.~157]{nasa-seh-2016}.
+
+\subsection{Il ciclo pianificazione--stato--valutazione--decisione}
+
+Il SEH descrive un ciclo continuo: si pianifica, si riporta lo stato, lo si valuta e si
+decide. Se lo stato non è soddisfacente si ripianifica (Fig.~6.7-2)~\cite[§6.7.1.2.1,
+p.~159]{nasa-seh-2016}. Il ciclo vale a ogni livello della gerarchia del progetto. I dati
+salgono aggregati; le decisioni scendono come azioni~\cite[§6.7.1.2.1,
+p.~159]{nasa-seh-2016}.
+
+Per il riporto dello stato e la valutazione, il SEH indica alcuni principi di buona
+pratica~\cite[§6.7.1.2.1, p.~159]{nasa-seh-2016}:
+\begin{itemize}
+  \item usare un insieme concordato di misure tecniche ben definite;
+  \item riportarle in un formato coerente a tutti i livelli del progetto;
+  \item conservare i dati storici, per vedere le tendenze e confrontare progetti;
+  \item aggregare le misure in modo logico, per esempio secondo la WBS o la PBS;
+  \item sostenere le valutazioni con misure quantitative del rischio;
+  \item \foreignquote{english}{Summarize the condition of the project by using
+    color-coded (red, yellow, and green) alert zones for all technical measures.}
+\end{itemize}
+
+Sulla frequenza, il SEH raccomanda un controllo regolare, per esempio mensile, e più
+frequente quando i cambiamenti sono rapidi o c'è motivo di preoccupazione. Le revisioni
+principali, come PDR e CDR, sono i momenti in cui misure e tendenze vanno esaminate con
+cura. Se una tendenza porta a un esito sfavorevole, l'azione correttiva
+\foreignquote{english}{should begin as soon as practical}~\cite[§6.7.1.2.2,
+p.~159]{nasa-seh-2016}.
+
+\subsection{Revisioni: un esame, non una scadenza}
+
+Il SEH mette in guardia contro un uso delle revisioni come semplici traguardi
+contrattuali:
+
+\begin{quote}
+  \foreignquote{english}{Conduct milestone reviews to enable a critical and valuable
+  assessment to be performed. These reviews are not to be solely used to meet contractual
+  or scheduling incentives. These reviews have specific entrance criteria and should be
+  conducted when these are met.}~\cite[riquadro \enquote{Crosscutting Technical Management
+  Keys}, p.~114]{nasa-seh-2016}
+\end{quote}
+
+\noindent Una revisione tenuta alla data prevista ma senza i criteri d'ingresso
+soddisfatti non misura l'avanzamento: lo maschera. La Tab.~6.7-1 del SEH
+(pp.~161--163) riassume scopo, collocazione e risultati delle revisioni del ciclo di
+vita~\cite[§6.7, pp.~161--163]{nasa-seh-2016}.
+
+\richiamo{sec:ciclo-fasi-nasa}{La sequenza delle revisioni NASA (MCR, SRR, MDR/SDR, PDR,
+CDR\ldots) e la loro collocazione nelle fasi sono trattate nel
+\cref{cap:ciclo-di-vita-fasi}.}
+
+\subsection{Earned value: definizione NASA e critica di Leach}
+
+Il glossario del SEH definisce la gestione del valore guadagnato \eng{Earned Value
+Management, EVM}.
+
+\begin{definizione}{Gestione del valore guadagnato (ingl.\ \emph{Earned Value
+  Management}, EVM), secondo NASA}{NASA SEH, App.~B (glossario), pp.~180--181~\cite{nasa-seh-2016}}
+  \label{def:avanz-evm}\index{EVM (NASA)}%
+  \testooriginale{A tool for measuring and assessing project performance through the
+  integration of technical scope with schedule and cost objectives during the execution
+  of the project.}
+  \traduzione Uno strumento per misurare e valutare le prestazioni del progetto
+  integrando il contenuto tecnico con gli obiettivi di schedula e di costo durante
+  l'esecuzione del progetto.
+\end{definizione}
+
+\noindent La voce del glossario prosegue oltre questa frase. Secondo lo stesso glossario,
+due caratteristiche essenziali di un EVM efficace sono l'integrità dei dati e analisi
+mensili mirate, per esempio sugli elementi rischiosi della WBS~\cite[App.~B,
+p.~181]{nasa-seh-2016}.
+
+Leach, a sostegno della CCPM, sostiene invece che \foreignquote{english}{Very few people
+really understand the meaning of earned value measurements, and how to use them for
+project management}~\cite[p.~15]{leach-1999-ccpm}. È l'opinione dell'autore, sostenuta da
+una citazione di un altro autore (Powers, 1997)~\cite[p.~15]{leach-1999-ccpm}; non è un
+confronto documentato fra i due metodi.
+
+\subsection{Avanzamento verso i requisiti: una voce aziendale}
+
+In un podcast di Siemens, Tim Kinman descrive la gestione del programma per
+\enquote{event gates}, a cui si lega la verifica dell'avanzamento rispetto alla consegna.
+Secondo Kinman si misura l'avanzamento delle squadre
+\foreignquote{english}{relative to the requirements through some verification and
+simulation results}, fino alla verifica e validazione finali~\cite[trascrizione,
+intervento di T.~Kinman]{siemens-mbse-ep1}. È l'affermazione di un intervistato in un
+podcast aziendale: va letta come testimonianza, non come pratica documentata.
+
+% -----------------------------------------------------------------------------
+\section{I rapporti di avanzamento secondo ECSS}
+\label{sec:avanz-ecss}
+
+ECSS-M-ST-10C descrive il reporting regolare come strumento per scambiare informazioni
+sull'avanzamento~\cite[§4.2.3, p.~15]{ecss-m-st-10c}. I requisiti normativi sono nella
+clausola~5.2.2.
+\begin{itemize}
+  \item Il cliente di livello più alto specifica un sistema di reporting e un sistema di
+    monitoraggio delle azioni~\cite[§5.2.2.1 a, p.~31]{ecss-m-st-10c}.
+  \item Le riunioni formali fra cliente e fornitore servono
+    \foreignquote{english}{to review progress against approved project planning} e ad
+    affrontare deviazioni o modifiche importanti~\cite[§5.2.2.1 c, p.~31]{ecss-m-st-10c}.
+  \item \foreignquote{english}{The supplier shall prepare and submit progress reports to
+    his customer in conformance with Annex E.}~\cite[§5.2.2.2 a, p.~32]{ecss-m-st-10c}
+  \item Il fornitore avvisa il cliente, entro un tempo concordato, di ogni evento che
+    potrebbe compromettere in modo significativo gli obiettivi di costo, prestazione
+    tecnica e tempi~\cite[§5.2.2.2 c, p.~32]{ecss-m-st-10c}.
+\end{itemize}
+
+L'Annex~E (normativo) fissa il contenuto del rapporto di avanzamento. Il suo scopo è
+\foreignquote{english}{to provide all actors with actual information concerning the
+status of the project}~\cite[Annex~E, E.1.2, p.~44]{ecss-m-st-10c}. La
+\cref{tab:avanz-annex-e} ne elenca le voci.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Contenuto del rapporto di avanzamento secondo ECSS-M-ST-10C, Annex~E, E.2.1,
+  p.~44 (requisito normativo).}
+  \label{tab:avanz-annex-e}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c Y@{}}
+    \toprule
+    \theadrow\thd{N.} & \thd{Contenuto}\\
+    \midrule
+    1 & la valutazione del project manager sulla situazione attuale rispetto alle
+      previsioni e ai rischi\\
+    2 & lo stato di avanzamento del lavoro svolto dal fornitore\\
+    3 & \foreignquote{english}{Status and trends of agreed key performance and engineering
+      data parameters}\\
+    4 & \foreignquote{english}{Adverse trends in technical and programmatic performance and
+      proposals for remedial actions}\\
+    5 & la pianificazione delle azioni correttive\\
+    6 & un rapporto consolidato dai rapporti dei fornitori di livello inferiore\\
+    7 & l'avanzamento di tutte le azioni dal rapporto precedente\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{attenzione}[TPM NASA e parametri chiave ECSS: non fonderli]
+  Le voci~3 e~4 dell'Annex~E chiedono stato e tendenze dei parametri chiave concordati e
+  le tendenze sfavorevoli. Il ruolo è simile a quello delle TPM del NASA SEH. Però
+  ECSS-M-ST-10C non usa il termine TPM e il SEH non usa i termini dell'Annex~E: è un
+  accostamento degli autori, da non trasformare in un'equivalenza.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Il Measurement performance domain del \texorpdfstring{PMBOK~7}{PMBOK 7}}
+\label{sec:avanz-pmbok}
+
+\subsection{Natura della fonte e definizione}
+
+Il \gls{pmbok}~7 è una guida generale di project management~\cite{pmbok-7}: i suoi
+enunciati sono linee guida, non requisiti. Il Measurement performance domain è uno degli
+otto domini della guida.
+
+\begin{definizione}{Measurement performance domain, secondo il PMBOK~7}{PMBOK~7, §2.7,
+  p.~164~\cite{pmbok-7}}
+  \label{def:avanz-measurement-domain}\index{Measurement performance domain (PMBOK 7)}%
+  \testooriginale{Measurement involves assessing project performance and implementing
+  appropriate responses to maintain optimal performance.}
+  \traduzione La misura comporta il valutare le prestazioni del progetto e attuare le
+  risposte adeguate per mantenere prestazioni ottimali.
+\end{definizione}
+
+Il dominio valuta quanto il lavoro svolto rispetta le metriche fissate nel Planning
+performance domain, per esempio con le baseline definite in quella
+sede~\cite[§2.7, p.~164]{pmbok-7}. La guida sottolinea che il valore delle misure non sta
+nel raccogliere e diffondere i dati, ma \foreignquote{english}{in the conversations about
+how to use the data to take appropriate action}~\cite[§2.7, p.~165]{pmbok-7}.
+
+\richiamo{sec:pianif-pmbok}{Metriche, baseline e soglie si fissano nella pianificazione:
+\cref{cap:pianificazione-buffer}.}
+
+\subsection{Indicatori anticipatori e indicatori a consuntivo}
+
+La guida distingue due tipi di indicatori chiave di prestazione \eng{key performance
+indicators}~\cite[§2.7.1.1, p.~166]{pmbok-7}.
+\begin{itemize}
+  \item \textbf{Anticipatori} \eng{leading indicators}: prevedono cambiamenti o tendenze.
+    Usati bene, possono ridurre il rischio di prestazione, perché individuano gli
+    scostamenti prima che superino la soglia di tolleranza. Alcuni sono difficili da
+    quantificare: la guida cita come esempi la mancanza di un processo di gestione del
+    rischio, stakeholder non disponibili o non coinvolti, criteri di successo mal
+    definiti~\cite[§2.7.1.1, p.~166]{pmbok-7}.
+  \item \textbf{A consuntivo} \eng{lagging indicators}: misurano prodotti o eventi dopo il
+    fatto, per esempio il numero di prodotti completati, lo scostamento di tempi o costi,
+    le risorse consumate. Sono più facili da misurare~\cite[§2.7.1.1, p.~166]{pmbok-7}.
+\end{itemize}
+
+Misurare costa tempo; per questo i gruppi \foreignquote{english}{should only measure what
+is relevant}~\cite[§2.7.1.2, p.~167]{pmbok-7}. La guida riassume le caratteristiche delle
+metriche efficaci con l'acronimo SMART: \emph{Specific}, \emph{Meaningful},
+\emph{Achievable}, \emph{Relevant}, \emph{Timely}, e ricorda che alcuni usano termini
+alternativi, come \emph{measurable} o \emph{time bound}~\cite[§2.7.1.2, p.~167]{pmbok-7}.
+
+\subsection{Che cosa misurare}
+
+La guida propone sette categorie: metriche dei prodotti, consegna, prestazioni rispetto
+alla baseline, risorse, valore per il business, stakeholder e
+previsioni~\cite[§2.7.2, p.~168]{pmbok-7}. Fra le metriche dei prodotti compaiono anche
+misure di prestazione e misure di prestazione tecnica~\cite[§2.7.2.1, p.~168]{pmbok-7}.
+La \cref{tab:avanz-pmbok-nasa} le affianca a quelle del NASA SEH.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Misure di prestazione e TPM: corrispondenza indicativa fra NASA SEH e
+  PMBOK~7, con fonte per colonna. Le due fonti non si citano a vicenda.}
+  \label{tab:avanz-pmbok-nasa}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{2.4cm} Y Y@{}}
+    \toprule
+    \theadrow\thd{Termine} & \thd{NASA SEH (handbook)} & \thd{PMBOK~7, §2.7.2.1, p.~168
+      (linea guida)}\\
+    \midrule
+    Misure di prestazione & MOP: \foreignquote{english}{define the performance
+      characteristics that the system should exhibit when fielded and operated in its
+      intended environment} (§4.2.1.2.5, p.~61) & \foreignquote{english}{Measures of
+      performance characterize physical or functional attributes relating to the system
+      operation.}\\
+    TPM & caratteristiche fisiche o funzionali legate alle MOP e critiche per il successo
+      della missione; seguite nel tempo rispetto ai valori previsti (p.~61; glossario,
+      p.~194) & \foreignquote{english}{Quantifiable measures of technical performance are
+      used to ensure system components meet technical requirements.}\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{attenzione}[stesso nome, definizioni diverse]
+  Nel NASA SEH le TPM derivano dalle MOP e sono scelte perché critiche per il successo
+  della missione (\cref{def:avanz-tpm}). Il PMBOK~7 non lega le due misure fra loro nel
+  passo citato e non parla di parametri critici. Usare la definizione della fonte che si
+  sta applicando, senza fonderle.
+\end{attenzione}
+
+\subsection{Prestazioni rispetto alla baseline e previsioni}
+
+Le baseline più comuni sono di costo e di tempo~\cite[§2.7.2.3, p.~169]{pmbok-7}. Per i
+tempi la guida osserva che date d'inizio e di fine in ritardo indicano che il progetto non
+segue il piano anche quando le attività non sono sul cammino critico~\cite[§2.7.2.3,
+p.~169]{pmbok-7}. Con la gestione del valore guadagnato \eng{earned value management} la
+guida descrive scostamenti e indici di tempo e di costo (SV, SPI, CV,
+CPI)~\cite[§2.7.2.3, p.~170]{pmbok-7}. Per le previsioni descrive la stima a finire
+(\emph{estimate to complete}, ETC) e la stima a completamento (\emph{estimate at
+completion}, EAC): un calcolo comune per l'EAC, se si assume che le prestazioni passate
+indichino quelle future, è il budget a completamento diviso per il CPI~\cite[§2.7.2.7,
+p.~174]{pmbok-7}.
+
+\subsection{Le insidie della misura}
+
+La guida elenca alcune insidie~\cite[§2.7.4, pp.~181--182]{pmbok-7}.
+\begin{itemize}
+  \item \textbf{Effetto Hawthorne}: il solo fatto di misurare influenza il comportamento.
+  \item \textbf{Metrica di vanità} \eng{vanity metric}: mostra dati ma non aiuta a
+    decidere.
+  \item \textbf{Demoralizzazione}: obiettivi irraggiungibili fanno calare il morale;
+    obiettivi ambiziosi sono accettabili, ma quelli irrealistici possono essere
+    controproducenti.
+  \item \textbf{Uso distorto delle metriche}: per esempio lavorare su attività facili e
+    fuori sequenza per migliorare gli indicatori.
+  \item \textbf{Bias di conferma} e \textbf{correlazione scambiata per causalità}.
+\end{itemize}
+
+\subsection{Soglie e piani di eccezione}
+
+Parte della misura è avere piani concordati per le misure che escono dalle soglie. Le
+soglie si fissano per tempi, budget e altre misure; l'ampiezza dello scostamento ammesso
+dipende dalla tolleranza al rischio degli stakeholder~\cite[§2.7.5, p.~182]{pmbok-7}.
+Nell'esempio della Fig.~2-31 la soglia di budget è a $+10\,\%$ e $-20\,\%$ della spesa
+prevista, e il superamento della soglia superiore attiva il piano di
+eccezione~\cite[§2.7.5, p.~182]{pmbok-7}.
+
+\begin{attenzione}[tre modi di segnalare uno scostamento: analisi degli autori]
+  Il NASA SEH suggerisce zone di allerta a colori per le misure tecniche
+  (\cref{sec:avanz-revisioni}); Leach usa i terzi del buffer CCPM
+  (\cref{sec:pianif-ccpm}); il PMBOK~7 parla di soglie con un piano di eccezione. Hanno
+  in comune l'idea di decidere \emph{prima} che cosa fare quando una misura esce
+  dall'intervallo. Le fonti non si citano fra loro: le soglie numeriche di una non vanno
+  usate per un'altra.
+\end{attenzione}
+
+\begin{attenzione}[che cosa manca nel testo estratto]
+  Gli esiti attesi del dominio e il modo di verificarli sono nella Tab.~2-9 della guida
+  (p.~184), che nel file della cartella è un'immagine senza testo estratto. Il PMBOK~7
+  non usa la sigla VUCA.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Buffer e costi come misure di avanzamento}
+\label{sec:avanz-buffer}
+
+\subsection{Il consumo dei buffer nella CCPM}
+
+Nella CCPM la misura principale dell'avanzamento è la penetrazione dei buffer, misurata in
+giorni. Secondo Leach, \foreignquote{english}{Everyone understands buffer management,
+measured in days of buffer penetration.}~\cite[p.~15]{leach-1999-ccpm} La penetrazione
+decide quando pianificare un'azione e quando eseguirla~\cite[p.~15]{leach-1999-ccpm}. Le
+soglie (un terzo, due terzi) e la frequenza di controllo sono descritte nel
+\cref{cap:pianificazione-buffer}.
+
+\richiamo{sec:pianif-ccpm}{Buffer di progetto, buffer di alimentazione e soglie di
+gestione secondo Leach.}
+
+\subsection{La revisione mensile dei costi di Kelly}
+
+La regola~6 di Kelly chiede una revisione dei costi che guardi anche al futuro:
+
+\begin{quote}
+  \foreignquote{english}{There must be a monthly cost review covering not only what has
+  been spent and committed but also projected costs to the conclusion of the
+  program.}~\cite[regola~6]{lm-kelly-14}
+\end{quote}
+
+\noindent È una regola aziendale (\cref{sec:squadre-kelly}). Il punto chiave è il costo
+previsto a finire, non solo il consuntivo. ECSS-M-ST-10C riporta le sigle EAC
+(\emph{estimate at completion}) ed ETC (\emph{estimate to completion}) nell'elenco delle
+abbreviazioni~\cite[§3.3, p.~11]{ecss-m-st-10c}, ma non le sviluppa nel testo; la gestione
+di costi e tempi è demandata a ECSS-M-ST-60, non presente nella cartella~\cite[Annex~A
+\texttt{<7>}, p.~36]{ecss-m-st-10c} (lacuna G-04). Il PMBOK~7 descrive ETC ed EAC come
+misure di \emph{earned value} (\cref{sec:avanz-pmbok})~\cite[§2.7.2.7, p.~174]{pmbok-7}.
+
+% -----------------------------------------------------------------------------
+\section{Il ciclo degli OKR secondo Ultralytics}
+\label{sec:avanz-okr}
+
+Gli OKR sono definiti nel \cref{cap:organizzazione-squadre}. Qui interessa come
+Ultralytics dice di usarli per misurare l'avanzamento. Tutto il paragrafo riporta
+\textbf{affermazioni aziendali}.
+
+\richiamo{sec:squadre-okr}{Definizione, componenti e livelli degli OKR secondo
+Ultralytics.}
+
+\subsection{Un ciclo di tredici settimane}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Ciclo degli OKR secondo Ultralytics, sez.\ «OKR Cycle» (affermazione
+  aziendale)~\cite{ultralytics-okrs}.}
+  \label{tab:avanz-ciclo-okr}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l l Y@{}}
+    \toprule
+    \theadrow\thd{Fase} & \thd{Quando} & \thd{Azioni}\\
+    \midrule
+    Planning & settimana 1 & fissare gli OKR del trimestre\\
+    Execution & settimane 2--12 & seguire l'avanzamento con check-in settimanali\\
+    Review & settimana 13 & valutare gli OKR e analizzare i risultati\\
+    Retrospective & dopo la review & imparare, correggere e portare avanti ciò che si è
+      capito\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Fra i principi di progetto degli OKR, l'handbook indica di puntare a un raggiungimento del
+70--80\,\%: \foreignquote{english}{hitting 100\% means targets weren't bold enough}. Gli
+obiettivi sono al massimo 3--5 per livello, con 3--5 risultati chiave
+ciascuno~\cite[sez.\ «Setting Effective OKRs»]{ultralytics-okrs}.
+
+\subsection{La scala di valutazione}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Scala di valutazione degli OKR secondo Ultralytics, sez.\ «Grading Scale»
+  (affermazione aziendale)~\cite{ultralytics-okrs}.}
+  \label{tab:avanz-scala-okr}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l l Y@{}}
+    \toprule
+    \theadrow\thd{Punteggio} & \thd{Stato} & \thd{Interpretazione}\\
+    \midrule
+    0,0--0,3 & Missed & molto sotto l'obiettivo\\
+    0,4--0,6 & Progress & avanzamento significativo, ma sotto l'obiettivo\\
+    0,7--0,9 & Success & raggiunto o quasi: \foreignquote{english}{this is the goal}\\
+    1,0 & Exceeded & forse servono obiettivi più ambiziosi nel ciclo successivo\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+L'handbook lo ribadisce: \foreignquote{english}{A score of 0.7 is a success, not a
+failure.}~\cite[sez.\ «Grading Scale»]{ultralytics-okrs}
+
+\subsection{Gli errori da evitare}
+
+Fra gli errori elencati~\cite[sez.\ «Common Pitfalls to Avoid»]{ultralytics-okrs}, tre
+riguardano la misura dell'avanzamento:
+\begin{itemize}
+  \item \textbf{Task Lists}: \foreignquote{english}{Confusing OKRs with project plans};
+  \item \textbf{Infrequent Check-ins}: \foreignquote{english}{Waiting until quarter-end to
+    review progress};
+  \item \textbf{No Mid-Quarter Adjustments}: \foreignquote{english}{Being too rigid when
+    priorities shift}.
+\end{itemize}
+
+\begin{attenzione}[OKR e TPM: che cosa si trasferisce all'hardware]
+  \emph{Analisi degli autori, non della fonte.}
+  \begin{itemize}
+    \item \textbf{Si trasferisce}: il controllo frequente (check-in settimanali) invece
+      di una sola verifica a fine periodo; la distinzione fra obiettivo e piano di
+      attività; la retrospettiva dopo ogni ciclo.
+    \item \textbf{Non si trasferisce}: la scala di valutazione. Per un OKR un punteggio
+      di 0,7 è un successo voluto, perché gli obiettivi sono ambiziosi per costruzione.
+      Una TPM, invece, segue un parametro legato a un requisito: un valore fuori
+      dall'intervallo atteso chiede una valutazione e un'azione correttiva
+      (\cref{def:avanz-tpm}). Applicare la logica \enquote{70\,\% è un successo} a un
+      margine di massa o di potenza confonderebbe ambizione e conformità. Anche il
+      PMBOK~7, fra le insidie della misura, avverte che obiettivi irrealistici possono
+      essere controproducenti~\cite[§2.7.4, p.~181]{pmbok-7}.
+    \item \textbf{Da adattare}: il ciclo trimestrale. In hardware molti risultati
+      misurabili dipendono da fabbricazione e prove con tempi lunghi; il ciclo va legato
+      alle milestone tecniche del progetto.
+  \end{itemize}
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Il flusso di sviluppo prodotto di Ultralytics}
+\label{sec:avanz-ultralytics}
+
+L'handbook di Ultralytics descrive anche un flusso di sviluppo delle funzioni di
+prodotto~\cite{ultralytics-product-dev}. Riguarda software pubblicato di continuo, ma
+contiene alcune pratiche di misura e di decisione. Tutto il paragrafo riporta
+\textbf{affermazioni aziendali}.
+
+\subsection{Principi dichiarati}
+
+Fra i principi di base e i valori di sviluppo l'handbook elenca~\cite[sez.\ «Core
+Principles» e «Development Values»]{ultralytics-product-dev}:
+\begin{itemize}
+  \item \foreignquote{english}{Ship Fast, Learn Faster: 2-week iteration cycles,
+    MVP-first approach};
+  \item \foreignquote{english}{Bias to action: Prototype in days, ship in weeks, not
+    months};
+  \item \foreignquote{english}{Minimum Viable Product: Release 80\% solution fast,
+    iterate to 100\%};
+  \item \foreignquote{english}{Continuous deployment: Main branch is always
+    production-ready}.
+\end{itemize}
+
+\begin{attenzione}[due accezioni di MVP]
+  Ultralytics usa \gls{mvp} nel senso di \enquote{rilasciare in fretta una soluzione
+  all'80\,\% e completarla iterando}. Il GAO usa la stessa sigla in un altro senso, nel
+  contesto delle acquisizioni della Difesa USA (\cref{cap:maturita-tecnologica}). Le due
+  accezioni non vanno fuse (\cref{app:C}, lacuna G-20).
+\end{attenzione}
+
+\richiamo{sec:maturita-gao}{L'accezione GAO di MVP è trattata nel
+\cref{cap:maturita-tecnologica}.}
+
+\subsection{Criteri di successo, alternative e piano di ritorno}
+
+Tre pratiche del flusso riguardano la misura e la decisione.
+\begin{itemize}
+  \item \textbf{Criteri di successo definiti prima.} La sezione «Feature Success Criteria»
+    chiede di definire \foreignquote{english}{before building} metriche d'uso, obiettivi
+    di prestazione, riscontro degli utenti e tasso di adozione~\cite[sez.\ «Feature
+    Success Criteria»]{ultralytics-product-dev}.
+  \item \textbf{Documento di progetto per le funzioni grandi.} Per le funzioni con più
+    di due settimane di lavoro di ingegneria si scrive un \emph{design doc} con
+    \foreignquote{english}{alternatives considered} e metriche di successo, criteri di
+    successo quantitativi e una valutazione del rischio:
+    \foreignquote{english}{Technical risks, dependencies, rollback plan}. Per le funzioni
+    piccole basta una decisione \foreignquote{english}{Go/No-go: Manager approval to
+    proceed}~\cite[sez.\ «2. Design \& Specification»]{ultralytics-product-dev}.
+  \item \textbf{Piano di ritorno documentato.} Nella lista di controllo prima del rilascio
+    compare \foreignquote{english}{Rollback plan documented}~\cite[sez.\ «5. Release \&
+    Launch»]{ultralytics-product-dev}.
+\end{itemize}
+
+\begin{attenzione}[flusso di sviluppo: che cosa si trasferisce all'hardware]
+  \emph{Analisi degli autori, non della fonte.}
+  \begin{itemize}
+    \item \textbf{Si trasferisce}: definire i criteri di successo prima di costruire;
+      documentare le alternative considerate; una decisione esplicita di procedere o
+      fermarsi prima di impegnare risorse; una valutazione del rischio che includa le
+      dipendenze.
+    \item \textbf{Non si trasferisce}: i \textbf{tempi di ciclo}. Cicli di due settimane
+      e prototipi \enquote{in giorni} presuppongono che costruire e provare costi poco. In
+      hardware la fabbricazione, gli acquisti e le prove ambientali impongono tempi
+      diversi, e gli ordini a lungo termine vanno avviati molto prima
+      (\cref{sec:pianif-long-lead}).
+    \item \textbf{Non si trasferisce}: il \textbf{rollback}. Nel software si torna alla
+      versione precedente. In hardware un pezzo fabbricato, un ordine emesso o un'unità
+      consumata in una prova non si annullano. L'equivalente più vicino è decidere
+      \emph{prima} quali impegni sono reversibili e quali no.
+    \item \textbf{Con cautela}: la \enquote{soluzione all'80\,\%}. In un sistema hardware
+      un sottosistema all'80\,\% può impedire l'integrazione dell'intero sistema; il
+      concetto di modello di sviluppo o ingegneristico (\cref{cap:filosofia-modelli}) è
+      il riferimento più vicino nelle fonti istituzionali, ma nessuna fonte li mette in
+      relazione.
+  \end{itemize}
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\begin{insintesi}
+  \begin{itemize}
+    \item NASA distingue MOE (punto di vista degli stakeholder), MOP (prestazioni,
+      punto di vista del fornitore) e TPM (parametri critici seguiti nel tempo rispetto
+      al previsto). Un valore fuori intervallo chiede valutazione e azione
+      correttiva~\cite{nasa-seh-2016}.
+    \item Le TPM minime riportate dal SEH sono margini di massa, margini di potenza e
+      andamento delle revisioni; il SEH elenca anche andamenti di requisiti, interfacce,
+      verifiche, costi, schedula e personale.
+    \item Il Technical Assessment è un ciclo continuo pianificazione--stato--valutazione--decisione;
+      le revisioni si tengono quando i criteri d'ingresso sono soddisfatti, non solo per
+      rispettare una data.
+    \item ECSS richiede rapporti di avanzamento secondo l'Annex~E, con stato e tendenze
+      dei parametri chiave e le tendenze sfavorevoli~\cite{ecss-m-st-10c}.
+    \item PMBOK~7 (linea guida): la misura serve a decidere, non a raccogliere dati;
+      indicatori anticipatori e a consuntivo; metriche SMART; earned value e previsioni
+      (ETC, EAC); insidie della misura; soglie con piani di eccezione~\cite{pmbok-7}. Le
+      sue misure di prestazione e TPM non coincidono con quelle NASA.
+    \item CCPM: penetrazione dei buffer come misura (Leach); Kelly: revisione mensile dei
+      costi, compreso il costo a finire.
+    \item Ultralytics (aziendale, software): OKR trimestrali con check-in settimanali e
+      0,7 come successo; criteri di successo definiti prima di costruire; tempi di ciclo
+      e rollback non si trasferiscono all'hardware così come sono.
+  \end{itemize}
+\end{insintesi}

@@ -1,0 +1,5 @@
+FONTE: boehm-1986-spiral (B. W. Boehm, "A Spiral Model of Software Development and Enhancement", ACM SIGSOFT Software Engineering Notes 11(4), Aug 1986, pp. 14-24 (versione precedente all articolo IEEE Computer 1988, che NON e nella cartella))
+Il PDF e' una scansione: lo strato di testo e' illeggibile e sul sistema non c'e' un OCR.
+NON usare grep su questo file. Le citazioni vanno verificate A VISTA sulle immagini delle pagine in
+notes/sources/boehm-1986-spiral-pagine/p-NN.png (NN = pagina del PDF, 11 pagine) e registrate nel log
+di verifica con esito "VERIFICATO A VISTA" e il numero di pagina.

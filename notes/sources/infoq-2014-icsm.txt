@@ -1,0 +1,656 @@
+TITLE: Q&A with Barry Boehm and Richard Turner on The Incremental Commitment Spiral Model - InfoQ
+
+BT
+
+## InfoQ Software Architects' Newsletter
+
+A monthly overview of things you need to know as an architect or aspiring architect.
+
+View an example
+
+Enter your e-mail address
+
+Select your country
+
+Select a country
+
+I consent to InfoQ.com handling my data as explained in this Privacy Notice.
+
+We protect your privacy.
+
+Close
+
+Learning budget left this year? Use it for a QCon conference or a live InfoQ certification cohort, if your employer's policy allows.
+
+Explore your options.
+
+Close
+
+Toggle Navigation
+
+Facilitating the Spread of Knowledge and Innovation in Professional Software Development
+
+English edition
+
+English edition
+
+Chinese edition
+
+Japanese edition
+
+French edition
+
+Write for InfoQ
+
+Search
+
+Register
+Sign in
+
+## Unlock the full InfoQ experience
+
+Unlock the full InfoQ experience by logging in! Stay updated with your favorite authors and topics, engage with content, and download exclusive resources.
+
+Log In
+
+or
+
+### Don't have an InfoQ account?
+
+Register
+
+Stay updated on topics and peers that matter to youReceive instant alerts on the latest insights and trends.
+
+Quickly access free resources for continuous learningMinibooks, videos with transcripts, and training materials.
+
+Save articles and read at anytimeBookmark articles to read whenever youre ready.
+
+Logo - Back to homepage
+
+News
+Articles
+Presentations
+Podcasts
+Guides
+
+### Topics
+
+Development
+
+Java
+
+Kotlin
+
+.Net
+
+C#
+
+Swift
+
+Go
+
+Rust
+
+JavaScript
+
+### Featured in Development
+
+####
+Getting CRA Compliant Hardens the Code and Gets Your Company Closer to Digital Sovereignty
+
+In this episode, Christopher "CRob" Robinson, CTO of OpenSSF, Akrites, and chief security architect of the Linux Foundation, explores the state of software supply chain security amid multiple security incidents and explains how tools like Scorecard, the Security Baseline framework, and SLSA help harden software.
+
+All in development
+
+Architecture & Design
+
+Architecture
+
+Enterprise Architecture
+
+Scalability/Performance
+
+Design
+
+Case Studies
+
+Microservices
+
+Service Mesh
+
+Patterns
+
+Security
+
+### Featured in Architecture & Design
+
+####
+Simulation Can Tell You What Your Agents are Actually Doing: A Conversation with Zhou Yu
+
+Michael Stiefel spoke to Zhou Yu about using dynamic simulations to evaluate AI agents. One particular focus was conversational agents where actions depend on prior responses, and the non-deterministic nation of LLMs means you cannot rely on static, reference-based benchmarks. You need to test them using dynamic simulations that incorporate different personas, goals, and corner cases.
+
+All in architecture-design
+
+AI Infrastructure
+
+Big Data
+
+Machine Learning
+
+NoSQL
+
+Database
+
+Data Analytics
+
+Streaming
+
+### Featured in AI, ML & Data Engineering
+
+####
+Inferencing for Enterprises
+
+Dio Rettori discusses the operational realities of enterprise AI inference. Moving beyond fast token generation, he explores why inference requires dedicated systems engineering, tackles GPU utilization pitfalls, compares on-prem versus cloud TCO, and analyzes multi-agent latency determinism. He shares why teams must embed domain ontology directly into models rather than relying solely on RAG.
+
+All in ai-ml-data-eng
+
+Culture & Methods
+
+Agile
+
+Diversity
+
+Leadership
+
+Lean/Kanban
+
+Personal Growth
+
+Scrum
+
+Sociocracy
+
+Software Craftmanship
+
+Team Collaboration
+
+Testing
+
+UX
+
+### Featured in Culture & Methods
+
+####
+The Influence Toolkit
+
+Henry Wilson shares actionable tools from the BBC Sounds re-architecture to help senior engineering leaders drive technical strategy. He discusses building buy-in, navigating active resistors, using RFCs and ADRs, and balancing tradeoffs - showing that effective software architecture is fundamentally about communication, relationship-building, and organizational influence.
+
+All in culture-methods
+
+DevOps
+
+Infrastructure
+
+Continuous Delivery
+
+Automation
+
+Containers
+
+Cloud
+
+Observability
+
+### Featured in DevOps
+
+####
+AI-Assisted Software Delivery: from Code to Production
+
+The panelists explore how engineering teams adapt delivery architectures, pipelines, security, and governance for AI-assisted development. They share practical strategies for verifying AI-generated code, solving testing and deployment bottlenecks, maintaining human oversight, and measuring AI’s true impact on software velocity, quality, reliability, and operational cost.
+
+All in devops
+
+Events
+
+### Helpful links
+
+About InfoQ
+
+InfoQ Editors
+
+Write for InfoQ
+
+About C4Media
+
+Diversity
+
+### Choose your language
+
+En
+
+中文
+
+日本
+
+Fr
+
+Jan9,2027
+
+AI Engineering Certification
+
+Work through your production AI decisions with senior engineers from other companies. Apply their perspectives to challenges from your own work.
+Online. Register Now.
+
+Jan12,2027
+
+High-Performing Teams Certification
+
+Compare team design, delivery flow, AI roles, and metrics with experienced practitioners.
+Online. Register Now.
+
+Jan21,2027
+
+AI Engineering Certification
+
+Building RAG pipelines or AI agents? Work through retrieval, context, evals, and reliability decisions with experienced practitioners.
+Online. Register Now.
+
+Jan22,2027
+
+Architect Certification
+
+Distributed systems, decentralized decisions, platform engineering, and AI architecture.
+Online. Register Now.
+
+Nov16-20,2026
+
+QCon San Francisco
+
+What's working across AI, architecture, and leadership, from the teams doing it.
+Register. Early bird ends Nov 10.
+
+Dec15-16,2026
+
+QCon AI New York
+
+Production AI across agents, context, evals, security, and infrastructure, from the senior engineers building it.
+Register. Early bird ends Nov 10.
+
+Apr13-16,2027
+
+QCon London
+
+What early-adopter teams have proven in production, across 15 engineering tracks.
+Register. Early bird ends Nov 10.
+
+Jul8-9,2027
+
+QCon AI Boston
+
+Learn from the decisions and trade-offs behind AI systems already running in production.
+Registration open.
+
+InfoQ Homepage
+
+Articles
+
+Q&A with Barry Boehm and Richard Turner on The Incremental Commitment Spiral Model
+
+Guardrails, Not Gatekeepers: How to Govern AI Tooling Spend Without Slowing Developers (Webinar Dec 10th)
+
+#
+Q&A with Barry Boehm and Richard Turner on The Incremental Commitment Spiral Model
+
+Aug 27, 2014
+
+9
+min read
+
+by
+
+Ben Linders
+
+#### Follow us on
+
+Youtube232K Followers
+
+Linkedin26K Followers
+
+InstagramNew
+
+RSS19K Readers
+
+X57.1k Followers
+
+Facebook21K Likes
+
+BlueskyNew
+
+Like
+
+Reading list
+
+Defining and applying suitable processes in an organization can be difficult since processes have to support the specific goals and needs of the organization.
+
+The book The Incremental Commitment Spiral Model: Principles and Practices for Successful Systems and Software by Barry Boehm, Jo Ann Lane, Supannika Koolmanojwong and Richard Turner takes a different approach to process management by describing a process model generator.
+
+It can help organizations to explore different process models and combinations of models to come to a solution that would fit each project’s stakeholder goals and current needs.
+
+#### Related Sponsors
+
+#### Related Sponsor
+
+December 15–16, 2026.
+
+Examine how senior practitioners run agents, evals, model serving, and AI-assisted engineering in production, including what failed and what changed. Register Now.
+
+You can download a sample of the book which contains the chapter describing the principle of concurrent multidiscipline engineering.
+
+InfoQ did an interview with Barry Boehm and Richard Turner about the principles underlying the Incremental Commitment Spiral Model (ICSM), applying the ICSM, benefits that organization can get from it, and how the ICSM can be used to help organizations determine under what conditions to use software-intensive agile frameworks like Scrum, DSDM, SAFe, or DAD.
+
+InfoQ: Can you briefly explain the Incremental Commitment Spiral Model (ICSM) for the InfoQ readers?
+
+Richard: The ICSM is the latest instantiation of the original software-oriented spiral model concepts Barry introduced in his 1988 paper, and includes the insights we have gained over the last 3 decades of experience implementing it in real world projects, including extensions to cyber-physical-human systems. While maintaining the fundamental risk-based, iterative approach, ICSM has been extended, adapted and refined from the original model. To avoid common misunderstandings (something known as hazardous spiral look-alikes), we have also emphasized the underlying principles as a means of focusing attention less on the spiral diagram and more on the rationale that leads to successful systems.
+
+Barry: It is not a single one-size-fits-all process model, but a process model generator that enables projects to use their risk patterns to determine their best-fit process. It has a set of common risk patterns that indicate when it is best to use various forms of agile, plan-driven, or other forms of development. Its incremental commitment decision points enable projects to adapt their processes as new needs and opportunities arise.
+
+InfoQ: What is the purpose of the ICSM, and how can projects apply it?
+
+Barry: Its main purpose is to provide organizations with increasingly diverse classes of projects with an alternative to trying to fit them all to a one-size-fits-all process model, but also to use its four guiding principles as a basis for achieving shared project values.
+
+Richard: As Barry indicated, ICSM is a model generator - a framework from which organizations can create, manage and evolve life cycle models that are supportive of their often unique development environment. It is fairly easy to begin to apply the 4 principles, and there is information in the book on how to incrementally implement the ICSM. It does, however, take some serious thought about your current processes, why they are defined as they are, and clear insight into the values of all the critical stakeholders.
+
+InfoQ: There are four key principles which are underlying the ICSM. Which are they, and what makes them so important?
+
+Barry: The four principles are:
+
+Stakeholder value-based guidance. Neglecting success-critical stakeholders generally leads to an unsuccessful project or enterprise.
+
+Incremental commitment and accountability. In an era of increasingly rapid change, single-step, fixed requirements projects generally lead to obsolete systems.
+
+Concurrent multi-discipline engineering. Sequential requirements-first or hardware-first approaches take too long and often over-constrain attractive cyber-physical-human systems solutions. Multiple stakeholder value propositions require concurrent attention to their reconciliation.
+
+Evidence- and risk-based decisions. Shortfalls in evidence of a proposed system’s superiority or feasibility are uncertainties and risks of unsuccessful projects. Chapters 13 and 14 elaborate on how to develop and evaluate evidence.
+
+Chapters 1 through 4 elaborate on the principles via failure and success stories and implementation guidance.
+
+InfoQ: Can you name some of the benefits that organizations can get from using the ICSM.
+
+Richard: Given the current and most likely continuing instability resulting from rapid change in both stakeholder needs and the technology to address them, adaptability of the development process is a key competitive advantage. It provides both a significant market discriminator as well as a higher probability of success.
+
+Barry: Some of the benefits are ensuring project success by making winners of the project’s success-critical stakeholders, reducing rework, technical debt, and project overruns by using risk- and evidence-based decision milestones and better adapting to increasing rates of change via incremental system definition and development. As cyber-physical-human systems become more prevalent (Internets of Things, autonomous devices, Google, Amazon), it can help software-intensive organizations succeed in developing and interacting with more complex cyber-physical-human systems. Summaries of benefits are provided at the end of Chapter 0 and in Chapter 12.
+
+InfoQ: The ICSM is not a monolithic one-size-fits-all process model. Organizations can use the model to define and enhance their processes. Can you elaborate on that?
+
+Barry: Table 11.3 in Chapter 11 provides criteria (size/complexity, rate of change, criticality, non-developmental item support, personnel capability) for determining agile and 9 other common process cases. These can provide a starting point, but the ICSM also has milestone decision criteria for adjusting the process to meet a changing or better-understood situation. This can include using different processes for different parts of a large system.
+
+Richard: I think this needs a bit of amplification. In some environments, there may be multiple processes, with multiple development cadences, in play concurrently, and the ICSM provides a means of coordinating and synchronizing these processes. In other situations, particularly long developments or complex operational environments, the processes must evolve to meet the needs of the system and the environment.
+
+InfoQ: I like the case studies that are provided in the book, for me they visualize how the ICSM can be deployed. Could you highlight one of the case studies?
+
+Barry: A good one to highlight is the successful Intravenous Medical Pump project in Chapter 1. It had complex combinations of hardware, software, and human factors to address, stringent safety requirements, and a very competitive schedule, and used the ICSM approach to produce a technical award-winning and highly successful marketplace product line.
+
+InfoQ: Is it possible to combine the ICSM with agile frameworks like Scrum, DSDM, SAFe, or DAD? Can you give some examples showing how it can be done?
+
+Barry: One of the common processes referred to above, Architected Agile, is very similar to DAD. Table 12-1 in Chapter 12 identifies a couple of dozen good practices that are compatible with various of the common cases, including Scrum, DSDM, and SAFe.
+
+Richard: The coordination and evolution capability allows ICSM to incorporate component-specific methods (e.g. RAD, SAFe, and Scrum, as well as DO-178C and other compliance-driven methods) without overwhelming the other components that may be more effectively developed using other approaches. Again, regarding question 6, it might be reasonable to say that most of the modern agile software techniques are heavily based on the concepts captured in the original software version of the spiral model, and so that common heritage is key to the ease of their inclusion within ICSM-based processes.
+
+InfoQ: The ICSM also covers dealing with risks and opportunities, suggesting an incremental approach. How can you do this, and what is the advantage of addressing risks and opportunities incrementally?
+
+Barry: The longer a risk is not addressed, the more risky commitments the project will make, causing an increasing buildup of technical debt that is increasingly expensive to pay off. Chapter 15 addresses the five major ways of dealing with risk: buying information, risk avoidance, risk transfer, risk reduction, and risk acceptance. Buying information via prototyping, modeling, simulation, stakeholder interviews, reference checking, or other methods is the best way to determine which of the other four approaches to take. The three ICSM system definition stages, Exploration, Valuation, and Foundations, are all about buying information to reduce risk and acting on it, as discussed in Chapters 6, 7, and 8. Chapter 9 provides an approach in which a separate agile systems engineering team addresses emerging changes and risks, and rebaselines the plans for the next development increment while the developers are thereby stabilized in completing the current increment. Each of these chapters include a list of most frequent risks to watch for at the end of the phase, and illustrates the practices via a single-thread Medical First Responder System example.
+
+InfoQ: If an organization would like to deploy the ICSM, what would be a way for them to start?
+
+Barry: It is best to start incrementally with the practices that would be most cost-effective to implement, such as adding feasibility evidence to the items to be evaluated at decision milestones, prioritizing increment features to support timeboxing, and adding an agile change assessment and increment rebaselining team to the development phases, as discussed on Section 0.5 of Chapter 0. As a bottom line, given that incremental commitment is one of the four ISCM Principles, it is not a bad idea for organizations to incrementally commit to the adoption of the full set of ICSM practices. Other ways to start would be to visit the ICSM web site at http://csse.usc.edu/ICSM, which will include times and locations for upcoming ICSM tutorials.
+
+## About the Book Authors
+
+Dr. Barry Boehm is the TRW Professor of Software Engineering and the USC Distinguished Professor of Computer Science, Industrial and Systems Engineering, and Astronautics. He is also the Director of Research of the DoD-Stevens-USC Systems Engineering Research Center, and the founding Director of the USC Center for Systems and Software Engineering. He was director of DARPA-ISTO 1989-92, at TRW 1973-89, at Rand Corporation 1959-73, and at General Dynamics 1955-59. His contributions include the COCOMO family of cost models and the Spiral family of process models. He has honorary Sc.D. degrees from the U. of Massachusetts and the Chinese Academy of Sciences. He is a Fellow of the primary professional societies in computing (ACM), aerospace (AIAA), electronics (IEEE), and systems engineering (INCOSE), and a member of the U.S. National Academy of Engineering.
+
+Dr. Richard Turner has over thirty years of experience in systems, software and acquisition engineering. He developed and acquired software in the private and public sectors and consulted for government and commercial organizations. He is currently a Distinguished Service Professor at the Stevens Institute of Technology in Hoboken, New Jersey. A core member of the author team for CMMI, Dr. Turner is now active in the agile, lean and kanban communities. He is also an author of the IEEE Computer Society/PMI Software Extension for the Guide to the PMBOK. Dr. Turner’s current research includes using kanban and service concepts to transform systems engineering and applying lean and complexity concepts to critical system development and acquisition. He is a Golden Core awardee of the IEEE Computer Society, a fellow of the Lean Systems Society, and co-author of four books: The Incremental Commitment Spiral Model, co-authored with Barry Boehm, Jo Ann Lane, and Supannika Koolmanojwong, Balancing Agility and Discipline: A Guide for the Perplexed, co-authored with Barry Boehm, CMMI Survival Guide: Just Enough Process Improvement, co-authored with Suzanne Garcia, and CMMI Distilled.
+
+### Rate this Article
+
+Adoption
+
+Style
+
+Author Contacted
+
+####
+
+This content is in the Architecture topic
+
+Related Topics:
+
+Culture & Methods
+
+Iteration
+
+Process Adoption
+
+Governance
+
+Risk Management
+
+Book Review
+
+Adoption
+
+Agile Techniques
+
+Enterprise Architecture
+
+Agile
+
+Stakeholder
+
+Security
+
+Architecture
+
+InfoQ
+
+#### Related Editorial
+
+#### Popular across InfoQ
+
+Discord Rewrites Desktop and Mobile Clients in Rust Using Zed's GPU-Accelerated Rendering Framework
+
+PostgreSQL 19 Released with Online Table Repacking and Query Planning Controls
+
+Simulation Can Tell You What Your Agents are Actually Doing: A Conversation with Zhou Yu
+
+AWS Releases a Free Local Emulator of AWS Built Entirely by Agents
+
+Vercel Releases UI SDK for Agents to Compose UI from Reusable Behaviors
+
+Google Donates Agent Substrate and gVisor to the CNCF to Secure AI Agents at Scale
+
+###
+
+### The InfoQ Newsletter
+
+A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers.
+
+View an example
+
+Enter your e-mail address
+
+Select your country
+
+Select a country
+
+I consent to InfoQ.com handling my data as explained in this Privacy Notice.
+
+We protect your privacy.
+
+Development
+
+QCon San Francisco 2026: Use AI to Multiply Your Team as a Staff Engineer
+
+Discord Rewrites Desktop and Mobile Clients in Rust Using Zed's GPU-Accelerated Rendering Framework
+
+Getting CRA Compliant Hardens the Code and Gets Your Company Closer to Digital Sovereignty
+
+Architecture & Design
+
+OpenAI Scales Git for Coding Agents with Pando
+
+Agoda Reduces API Code Review Time by 64% with Modular Architecture
+
+Simulation Can Tell You What Your Agents are Actually Doing: A Conversation with Zhou Yu
+
+Culture & Methods
+
+QCon San Francisco 2026: Scaling Tech by Aligning Humans
+
+Producing Healthy Code with Artificial Intelligence Costs Fewer Tokens
+
+The Influence Toolkit
+
+AI, ML & Data Engineering
+
+Inferencing for Enterprises
+
+Engineering Around Non-Determinism: Evals, Grounding, and Release Gates for AI-Drafted Suspicious Reports
+
+QCon San Francisco 2026: Lessons from Building a $100M Product in Six Weeks at OpenAI
+
+DevOps
+
+CNCF Research Shows Virtual Machines Remain Central as AI Workloads Evolve
+
+QCon San Francisco 2026: Securing AI Agents in Production
+
+Claude Code Has Been Leaking Secrets through its "Don't Ask Again" Feature
+
+##
+The InfoQ Newsletter
+
+A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers.
+
+View an example
+
+Get a quick overview of content published on a variety of innovator and early adopter technologies
+
+Learn what you don’t know that you don’t know
+
+Stay up to date with the latest information from the topics you are interested in
+
+Enter your e-mail address
+
+Select your country
+
+Select a country
+
+I consent to InfoQ.com handling my data as explained in this Privacy Notice.
+
+We protect your privacy.
+
+#### Building AI systems for production?
+
+Test your approach against the decisions and trade-offs of senior practitioners running agents, evals, model serving, and AI-assisted engineering in production.
+
+See what worked, what failed, and what they would do differently. Bring those lessons back to your team to make better-informed architecture and delivery decisions.
+
+REGISTER NOW
+
+QCon AI New York · December 15–16, 2026
+
+### Menu
+
+Home
+
+About InfoQ
+
+Create account
+
+About C4Media
+
+Log In
+
+Media Kit
+
+QCon Conferences
+
+Events
+
+Diversity
+
+Write for InfoQ
+
+InfoQ Editors
+
+InfoQ Developer Marketing Blog
+
+### Online Certifications
+
+InfoQ AI Engineering CertificationNext cohort: Jan 9, 2027 · Americas
+
+InfoQ High-Performing Teams CertificationNext cohort: Jan 12, 2027
+
+InfoQ AI Engineering CertificationNext cohort: Jan 21, 2027 · Americas
+
+InfoQ AI Engineering CertificationNext cohort: Jan 22, 2027 · EMEA
+
+InfoQ Architect CertificationNext cohort: Jan 22, 2027
+
+All certifications→
+
+### QCon Conferences
+
+QCon San Francisco 2026Nov 16–20, 2026 · San Francisco
+
+QCon AI New York 2026Dec 15–16, 2026 · New York
+
+QCon London 2027Apr 13–16, 2027 · London
+
+QCon AI Boston 2027Jul 8–9, 2027 · Boston
+
+All conferences→
+
+### Podcasts and Newsletters
+
+The InfoQ PodcastListen →
+Engineering Culture PodcastListen →
+The Software Architects’ NewsletterSubscribe →
+
+### Follow us on
+
+YouTube232K Followers
+
+LinkedIn26K Followers
+
+InstagramNew
+
+X57K Followers
+
+Facebook21K Likes
+
+BlueskyNew
+
+RSS19K Readers
+
+### Contact
+
+General Feedbackfeedback@infoq.com
+
+Advertisingsales@infoq.com
+
+Editorialeditors@infoq.com
+
+Marketingmarketing@infoq.com
+
+InfoQ.com and all content copyright © 2006-2026 C4Media Inc.
+
+Privacy Notice
+
+Terms and Conditions
+
+Cookie Policy
+
+Cookie Settings
+
+BT

@@ -1,0 +1,1356 @@
+Our reference: BUSHOR 1126
+
+P-authorquery-v9
+
+AUTHOR QUERY FORM
+Journal: BUSHOR
+
+Please email your responses and any corrections to bushor@indiana.edu
+
+Article Number: 1126
+Dear Author,
+Please check your proof carefully and mark all corrections at the appropriate place in the proof (e.g., by using on-screen
+annotation in the PDF file) or compile them in a separate list. Note: if you opt to annotate the file with software other than
+Adobe Reader then please also highlight the appropriate place in the PDF file. To ensure fast publication of your paper please
+return your corrections within 48 hours.
+For correction or revision of any artwork, please consult http://www.elsevier.com/artworkinstructions.
+Any queries or remarks that have arisen during the processing of your manuscript are listed below and highlighted by flags in
+the proof. Click on the ‘Q’ link to go to the location in the proof.
+Location in
+article
+Q1
+
+Query / Remark: click on the Q link to go
+Please insert your reply or correction at the corresponding line in the proof
+Please confirm that given names and surnames have been identified correctly.
+
+Please check this box or indicate your approval if
+you have no corrections to make to the PDF file
+
+Thank you for your assistance.
+
+BUSHOR 1126 1–7
+Business Horizons (2014) xxx, xxx—xxx
+
+Available online at www.sciencedirect.com
+
+ScienceDirect
+www.elsevier.com/locate/bushor
+
+1
+2
+
+ORGANIZATIONAL PERFORMANCE
+
+What a difference a word makes: Understanding
+threats to performance in a VUCA world
+
+4
+3
+
+5
+Q1
+
+Nathan Bennett a,*, G. James Lemoine b
+
+6
+7
+8
+9
+10
+
+a
+
+Robinson College of Business, Georgia State University, Tower Place 200, Suite 400,
+3348 Peachtree Road NE, Atlanta, GA 30326, U.S.A.
+b
+Scheller College of Business, Georgia Institute of Technology, 800 W. Peachtree Street, Atlanta,
+GA 30308, U.S.A.
+
+KEYWORDS
+VUCA;
+Volatility;
+Uncertainty;
+Complexity;
+Ambiguity;
+Leadership
+
+10
+
+Abstract VUCA is an acronym that has recently found its way into the business
+lexicon. The components it refers to–—volatility, uncertainty, complexity, and
+ambiguity–—are words that have been variously used to describe an environment
+which defies confident diagnosis and befuddles executives. In a ‘VUCA world,’ both
+pundits and executives have said, core activities essential to driving organizational
+performance–—like strategic planning–—are viewed as mere exercises in futility. VUCA
+conditions render useless any efforts to understand the future and to plan responses.
+When leaders are left with little to do other than wring their hands, organizational
+performance quickly falls at risk. In this installment of Organizational Performance,
+we demonstrate that by overlooking important differences in the conditions that
+volatility, uncertainty, complexity, and ambiguity describe, we have disempowered
+leaders. We show how leaders can appreciate the differences among each of these
+challenging situations in order to properly allocate scarce resources to preserve and
+enhance organizational performance.
+# 2014 Kelley School of Business, Indiana University. Published by Elsevier Inc. All
+rights reserved.
+
+11
+12
+13
+14
+15
+16
+17
+19
+18
+20
+21
+22
+
+22
+
+1. Living in a VUCA world
+‘‘Across many industries, a rising tide of volatility, uncertainty, and business complexity is
+roiling markets and changing the nature of
+competition.’’ (Doheny, Nagali, & Weig, 2012)
+Observations such as this, from a recent issue of
+the McKinsey Quarterly, have been used to energize
+leaders as they rise to confront yet another day in
+
+unpredictable times–—as well as to sell these
+same leaders consulting services. Employing an
+acronym for volatility, uncertainty, complexity,
+and ambiguity1 (VUCA), pundits and leaders alike
+have asserted that we now live in a ‘VUCA world.’
+This ongoing churn in the business environment
+creates myriad traps for leaders. Of course, optimists see the edge a company can gain if its leaders
+master the accompanying challenges. For example:
+
+23
+24
+25
+26
+27
+28
+29
+30
+32
+31
+33
+
+* Corresponding author
+E-mail addresses: nate@gsu.edu (N. Bennett),
+jim.lemoine@scheller.gatech.edu (G.J. Lemoine)
+
+1
+The acronym VUCA originated in the U.S. military (Whiteman,
+1998).
+
+0007-6813/$ — see front matter # 2014 Kelley School of Business, Indiana University. Published by Elsevier Inc. All rights reserved.
+http://dx.doi.org/10.1016/j.bushor.2014.01.001
+
+34
+35
+36
+37
+
+BUSHOR 1126 1–7
+
+2
+
+ORGANIZATIONAL PERFORMANCE
+
+31
+32
+33
+
+85
+
+‘‘Volatility
+provides
+(Warwick-Ching, 2013)
+
+profit
+
+opportunity.’’
+
+34
+35
+
+‘‘Uncertainty is opportunity.’’ (Hemingway &
+Marquart, 2013)
+
+36
+37
+
+‘‘Simplifying IT complexity [is] a major opportunity.’’ (Boston Consulting Group, 2013)
+
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+
+‘‘Ambiguity equals opportunity.’’ (Amerasia Consulting Group, 2013)
+Capitalizing on opportunity first requires understanding it; reviewing what leaders have said and
+done thus far, however, there is ample evidence of
+misunderstanding. Three significant problems exist
+in how leaders have employed these terms. First,
+their use has been cavalier: VUCA has become a cute,
+trendy way of saying ‘unpredictable change.’ As an
+experiment, perform a web search for any two of the
+four words comprising VUCA. You’ll probably realize
+two things: all four are typically used as a set in
+executive interviews, consultant blogs, and the business press, and they’re treated as synonyms. Though
+the words do have related meanings, it’s the differences among them that are most valuable for leaders
+to understand. We contend that the term VUCA offers
+a mélange that is dangerous in its consequences. The
+four components of the VUCA acronym have unique
+meanings that should be instructive to leaders; instead, useful differences between the terms are
+glossed over and their value lost.
+Second, even when pundits and leaders are sensitive to the differences in meaning, there is a lack
+of information regarding just what it is that leaders
+should do in order to confront one or another of
+these conditions. Executives often mention in interviews and press releases the difficulties of ‘‘doing
+business in a VUCA world,’’ but quickly move on to
+simpler topics without discussing exactly how a firm
+can position itself in such an environment. Those few
+that do consider how to deal with VUCA typically offer
+one highly general solution for all four of its components, such as ‘‘innovate,’’ ‘‘be creative,’’ ‘‘be flexible,’’ or ‘‘listen more.’’ History does not offer many
+examples of such pabulum producing great leaders,
+effective change, or robust organizations.
+Finally–—and likely because there is a dearth of
+actionable advice out there–—too many leaders are
+confronting this VUCA world by simply throwing up
+their hands. As one executive told us, strategic
+planning is idle at his company because, after all,
+‘‘How can you plan anything in such a VUCA world?’’
+Indeed, a growing thought leadership movement
+asserts that due to the complete chaos and uncontrollability of the VUCA world, ‘obsolete’ ideas such
+
+as strategy and marketing are now ‘dead’ (Draycott,
+2012).
+Consider these three problems and it is evident
+that the second and third are not unavoidable consequences of the modern business world, but rather
+entirely avoidable outcomes of the first. That is, we
+have little actionable advice to deal with VUCA and
+are tempted to say there’s nothing we can do about
+it specifically because we don’t break out the components of VUCA and fully understand the exact
+natures of the problems we face. Until leaders
+become able to identify the unique challenges presented by volatility, uncertainty, complexity, and
+ambiguity, they will not be positioned to seize the
+opportunities promised by the aforementioned optimists. This is because volatility, uncertainty, complexity, and ambiguity all require their own separate
+and unique responses. Each of the four is a distinct
+phenomenon with equally distinct appropriate responses that require different–—and possibly difficult to reallocate–—investments. Leaders face a pair
+of problems: If VUCA is seen as general, unavoidable, and unsolvable, leaders will take no action and
+fail to solve an actual problem. Alternatively, if
+leaders misread the environment and prepare for
+the wrong challenge, they will misdirect resources
+and fail to address the actual problem.
+In the paragraphs that follow, we begin by pointing out the differences between the terms volatility,
+uncertainty, complexity, and ambiguity. There are
+non-trivial, albeit nuanced, differences in the
+meanings of these words–—such as the military has
+taken to teaching at the Army War College. Then,
+we discuss how to identify VUCA situations in the
+organizational environment and distinguish exactly
+which type of unpredictability is being experienced.
+Finally, we discuss the ways leaders need to position
+their companies to address these singularly: each
+requires something different from the company and
+its leadership. As we will explain, you cannot recognize the hidden opportunity (e.g., in complexity)
+by misdirecting resources (e.g., addressing the
+threat from ambiguity). Failure to use the right
+label will lead to a misallocation of what could be
+considerable corporate resources. Table 1 summarizes our key thoughts regarding volatility, uncertainty, complexity, and ambiguity.
+
+86
+
+2. What do these terms mean. . .and
+what do they mean for your company?
+
+133
+
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+
+134
+
+2.1. Volatility
+135
+
+Reid Spencer is a division manager for a technology
+company in Cambridge, Massachusetts. The industry
+
+136
+137
+
+BUSHOR 1126 1–7
+
+ORGANIZATIONAL PERFORMANCE
+Table 1.
+
+3
+
+Distinctions within the VUCA framework
+What it is
+
+An example
+
+How to effectively address it
+
+Volatility
+
+Relatively unstable change;
+information is available and
+the situation is
+understandable, but change
+is frequent and sometimes
+unpredictable.
+
+Commodity pricing is often
+quite volatile; jet fuel costs,
+for instance, have been quite
+volatile in the 21st century.
+
+Agility is key to coping with
+volatility. Resources should be
+aggressively directed toward
+building slack and creating the
+potential for future flexibility.
+
+Uncertainty
+
+A lack of knowledge as to
+whether an event will have
+meaningful ramifications;
+cause and effect are
+understood, but it is
+unknown if an event will
+create significant change.
+
+Anti-terrorism initiatives are
+generally plagued with
+uncertainty; we understand
+many causes of terrorism,
+but not exactly when and
+how they could spur attacks.
+
+Information is critical to reducing
+uncertainty. Firms should move
+beyond existing information
+sources to both gather new data
+and consider it from new
+perspectives.
+
+Complexity
+
+Many interconnected parts
+forming an elaborate
+network of information and
+procedures; often multiform
+and convoluted, but not
+necessarily involving change.
+
+Moving into foreign markets
+is frequently complex; doing
+business in new countries
+often involves navigating a
+complex web of tariffs, laws,
+regulations, and logistics
+issues.
+
+Restructuring internal company
+operations to match the external
+complexity is the most effective
+and efficient way to address it.
+Firms should attempt to ‘match’
+their own operations and
+processes to mirror environmental
+complexities.
+
+Ambiguity
+
+A lack of knowledge as to
+‘the basic rules of the game’;
+cause and effect are not
+understood and there is no
+precedent for making
+predictions as to what to
+expect.
+
+The transition from print to
+digital media has been very
+ambiguous; companies are
+still learning how customers
+will access and experience
+data and entertainment
+given new technologies.
+
+Experimentation is necessary for
+reducing ambiguity. Only through
+intelligent experimentation can
+firm leaders determine what
+strategies are and are not
+beneficial in situations where the
+former rules of business no longer
+apply.
+
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+
+161
+
+is highly competitive and speed is a key competency
+for both leaders and their organizations. Like others
+in similar positions, Reid has a lot on his plate and
+only so much bandwidth. Among today’s concerns is
+the impact a fire at a large computer chip production
+facility will have on the prices charged by one of his
+key suppliers. Margins are thin, and upon approaching his boss for advice, Reid is told merely: ‘‘In a VUCA
+world, we have to innovate!’’
+A volatile situation can be defined as one that is
+unstable or unpredictable; it does not necessarily
+involve complex structure, a critical lack of knowledge, or doubt about what outcomes may result
+from key events. Rather, volatility most closely
+represents the general definition of VUCA commonly used in the business press: relatively unstable change. A manager facing a volatile situation
+like Reid’s seeks to address certain questions:
+Will the situation create a spike in prices? If so,
+how high? And how long will the elevated prices
+last? The production facility fire introduces cost
+volatility, but Reid still maintains several useful–—
+perhaps critical–—assets as he attempts to manage
+the situation: he understands both the situation
+
+itself and the likely associated causes and effects.
+Reid knows that the fire could cause price increases, he knows the history of price fluctuations
+for the computer chip, and he likely has a good idea
+of what has caused these trends. He has information on other suppliers for the chip and how many
+other production facilities for the part exist within
+the key supplier. The secret to dealing with volatility, as with any component of VUCA, is understanding the opportunities and threats inherent in
+the situation.
+Not long ago, pundits widely credited Southwest
+Airlines’ decision to hedge on jet fuel as a key
+toward supporting the company’s low-cost operating strategy (Brooks, 2010). Fuel prices can be
+quite volatile, but not really VUCA. Southwest
+was not faced with significant deficits of knowledge or overwhelming complexity; rather, it recognized that environmental factors beyond its
+control were lining up to cause a highly volatile
+fuel market. Southwest knew change was coming,
+and what was causing that change. It required a
+strategy to deal with that change, for which eventual existence was expected but magnitude was
+
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+
+BUSHOR 1126 1–7
+
+4
+
+ORGANIZATIONAL PERFORMANCE
+
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+
+239
+
+unknown. The company prospered during this period of change by leveraging its agility, the key to
+handling volatility.
+When volatile change is expected, the best way
+to prepare is to devote resources toward developing
+agility. This is typically expensive and consists, for
+example, of stockpiling resources. Hedging on fuel,
+overbuying talent, and amassing raw materials allows the slack to be agile–—should volatile times
+suddenly suggest that is the right move. As previously mentioned, Southwest Airlines embarked on a
+massive fuel-hedging plan that baffled its competitors, predicting the fuel market volatility and leveraging its assets to create future agility. As most of
+Southwest’s competitors hedged only 20%—30% of
+their fuel purchases, limiting their eventual agility,
+Southwest hedged a massive 70% of its total need.
+The end result was that Southwest ended up paying
+as much as 50% less for fuel than its competitors, and
+has arguably been the only consistently profitable
+airline for most of the 21st century.
+Southwest correctly forecast the volatility in fuel
+prices while prices were still low, and acted aggressively to maintain its agility. We propose that this
+agility is the key to dealing with environmental
+volatility. When change is coming but its magnitude,
+direction, and length are unknown, effective organizational leaders build their slack resource availability, preparing for a potentially ‘long winter.’ In
+the short term, this is often expensive and seemingly unneeded. However, if a market truly is volatile, it’s the definitive prescription for success in the
+long term.
+
+2.2. Uncertainty
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+
+In a separate market, Reid is anxious to learn more
+about the precise capabilities of a product about to
+be launched by a worthy Asia-based competitor. It
+could be that the new product changes the game–—
+and it could have strong implications for how he
+manages his research and development dollars. A
+senior manager in this division of Reid’s company,
+speaking to a trade publication about the impending challenge this product may bring, was quoted as
+saying: ‘‘It’s a VUCA world. We’re going to have to
+be flexible.’’
+Uncertainty is a term used to describe a situation
+characterized by a lack of knowledge, not as to
+cause and effect but rather pertaining to whether
+a certain event is significant enough to constitute a
+meaningful cause. Uncertainty is not volatility. A
+volatile situation is one in which change is likely, but
+that change may come quickly and at varying magnitudes; an uncertain situation, on the other hand,
+is not so volatile–—in fact, there may be no change
+
+inherent in it at all. For instance, Reid is uncertain
+about the pending product to be offered by his Asian
+competitor. There is nothing volatile here; he simply
+does not know enough to plan a best response. The
+solution to volatility is agility and building slack
+resources, but there is not enough information in
+an uncertain situation to indicate that this would be
+an appropriate response. If there is not enough
+information to indicate that volatile change is approaching, stockpiling resources could be a costly
+waste of time.
+Because uncertainty exists in the lack of adequate information, addressing it simply involves
+obtaining information. Investment here entails
+methods of collecting, interpreting, and sharing
+information. Uncertainty can be solved structurally
+by devoting more resources to boundary-spanning
+activities: moving beyond existing networks, data
+sources, and analysis processes to gather information from new partners and look at it differently.
+Information networks are created from many different sources, both inside and outside the firm.
+This principle is well illustrated by the aftermath
+of the 2001 U.S. terror attacks. Since those events,
+the world has lived with a greater sense of uncertainty regarding if, when, and where a next attack
+could occur. To again reinforce distinctions between
+the different components of VUCA, we note that the
+post-9/11 situation was not necessarily volatile: the
+core issue facing the world’s governments was not a
+lack of stability or predictability. Rather, government leaders realized that the success of the attacks
+on the World Trade Center might encourage other
+terrorists to create similar plots. How many more
+attacks might we face? When and where might these
+attacks occur? Who might be behind them? This was
+the core of the West’s uncertainty–—but not necessarily a volatile situation, nor a totally ambiguous
+one, nor an overly complex one. Addressing the
+uncertainty regarding the strategies of potential
+terrorists has led governments around the world
+to collect and cull through unimaginable amounts
+of information. New partnerships were formed and
+information networks established, resulting in a
+relatively successful anti-terror campaign. The
+key to the West’s success in rebuffing more attacks
+in the style of 9/11 has been uncertainty reduction
+through relentless information gathering.
+Although Reid has likely heard the general advice
+to ‘‘be flexible’’ countless times regarding VUCA
+issues, his best course of action may be to actively
+grow his information collection and data processing
+resources. He lacks precise information about the
+capabilities of the new product, and needs to gather
+that data. Further, he needs to reach out to partners, customers, researchers, trade groups, and
+
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+
+BUSHOR 1126 1–7
+
+ORGANIZATIONAL PERFORMANCE
+
+5
+
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+
+349
+
+perhaps even competitors to better understand how
+this new innovation might or might not change the
+marketplace. Will the product’s launch be more
+comparable to that of the iPod (a game changer)
+or that of the Segway personal transporter (market
+impact did not match pre-reveal hyperbole)? What
+are the specifications of the new product, how do
+they compare to the current market, and what
+impact should it have on the firm’s own research
+and development direction and budget? These are
+all questions that can be answered by information
+gathering, making an uncertain situation more
+certain–—and certainly more manageable.
+
+2.3. Complexity
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+349
+
+Meanwhile, efforts to grow markets abroad have
+been frustrating because of a variety of considerations such as export control, tariffs, and the intransigence of officials in each market. Reid often
+feels overwhelmed by the sheer number of moving
+parts involved in each market, and his staff struggles to keep up with all of the associated regulations and other idiosyncrasies. Reid looks to trade
+journals for guidance, and is struck by a columnist
+who writes: ‘‘It’s a VUCA world, and dealing with
+multiple markets is just part of that. You can
+succeed in this VUCA environment by being creative.’’
+A complex situation is characterized by many
+interconnected parts. Again, this is distinct from a
+volatile or an uncertain situation. The situation Reid
+faces in regard to the regulatory environments and
+political climates in the many nations where his
+company does business is indeed complex, but not
+necessarily volatile or uncertain. There is no unpredictable or unstable change implied in this situation, and Reid is not faced with a lack of key
+information. Indeed, he has a great deal of hard
+information on regulations, tariffs, and the like, but
+is overwhelmed by the need to process it all. In
+complex situations, a great deal of effort is required
+to collect, digest, and understand the relevant information in its entirety.
+A complex situation calls for a uniquely distinct
+response that is utterly separate from those necessitated by the other components of VUCA. This
+highlights the danger of not properly understanding
+and defining firm challenges. Although effective in
+volatile situations, stockpiling resources is useless if
+a firm does not understand where best to allocate
+them in a complex environment. Similarly, establishing new information networks, as a firm should
+do in times of uncertainty, risks an even greater
+degree of information overload, which can cause
+firms to ‘freeze’ and not make any decisions at all.
+
+Instead, the most straightforward way for an organization to address complexity is to simplify the
+situation by adopting a structure that mirrors that
+of the environment. Research has consistently
+shown organizations that adapt themselves to
+‘match’ environmental change perform at substantively higher levels, whereas firms that maintain
+past structures and processes in the face of a
+changing business environment are less effective
+(Heugens & Lander, 2009). Organizations should
+be structured to align with and take advantage of
+environmental complexity rather than struggle
+against it.
+In the most obvious example, as a small, informal
+organization grows, it is expected that formal departments will appear to address what has become
+too much for a single person to handle. A smaller
+operation dealing with a smaller group of suppliers,
+a smaller customer base, and fewer regulations
+works best within a relatively simple organizational
+structure, but that structure becomes obsolete as
+the organization grows and–—consequently–—the organization’s operating environment becomes more
+complex. Finance, operations, marketing, and human resources functions are established so that
+each part of the organization addresses something
+in which it has expertise. As the organization grows
+larger, complexity will increase and departments
+may divide further: the human resources department may hire specialists in benefits, compensation
+administration, and EEO compliance. Causes of this
+internal restructuration should not be limited to
+changes within the organization; changes in increasingly complex business environments (i.e., changes
+outside the organization) also indicate a need for
+internal change. For instance, many organizations in
+the U.S. are restructuring their operations in terms
+of employee benefits due to the onset of healthcare
+reform. The new healthcare law is tremendously
+complex, and many leaders are finding that the most
+efficient solution to cope with it is to restructure the
+relevant parts of their firms to better align with its
+requirements.
+In Reid’s situation, his firm’s growth into so many
+new markets creates a complexity that might best
+be resolved by moving to a more geographically
+based organizational structure, such that different
+branches of the company are able to specialize in
+understanding and exploiting market regulations
+and idiosyncrasies. It seems his company’s involvement in multiple markets has created an untenable
+complexity for the current organizational structure.
+To reiterate, the preferred solutions for volatile and
+uncertain situations are not relevant here: instead
+of stockpiling unneeded resources or gathering redundant information, the firm’s most efficient
+
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+
+BUSHOR 1126 1–7
+
+6
+
+ORGANIZATIONAL PERFORMANCE
+
+405
+406
+407
+
+459
+
+course of action is to restructure itself to align with
+the new environmental complexity.
+
+2.4. Ambiguity
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+
+Finally, Reid tries to carve out time each day to
+ponder whether or not an innovative product currently under development is likely to catch on.
+Although it is unlike anything on the market today,
+it isn’t clear that customers will see the value
+proposition the product provides. He can’t afford
+to escalate commitment to the product if it isn’t
+going to be a hit. He reads a marketing blog for
+advice and learns that ‘‘The VUCA world is pure
+chaos. Successful firms avoid over-planning and
+make things up as they go.’’
+Ambiguity characterizes situations where there is
+doubt about the nature of cause-and-effect relationships. Looking at Reid’s situation, it is easy to
+see how this is distinct from the other components
+of VUCA. It’s not volatile: there is no reason for Reid
+to expect quick, unpredictable, unstable change.
+It’s not complex: there aren’t an overwhelming
+number of moving parts here, just a lack of understanding as to what will happen next. And that lack
+of understanding is distinct from uncertainty: in a
+merely uncertain situation, you have a good idea of
+what causes what. An ambiguous situation, on the
+other hand, typically revolves around a wholly new
+product, market, innovation, or opportunity. In an
+uncertain situation, you can predict what may happen if you gather adequate information. An ambiguous situation is more challenging because of the
+newness: there is little historical precedent for
+determining the outcomes of certain causes or
+courses of action.
+Stockpiling resources, while appropriate for volatile situations, could be a huge waste of time and
+energy in an ambiguous situation. Gathering information is similarly unhelpful when a situation is
+ambiguous, as you likely don’t know what information would be most useful to gather. Likewise, a
+company restructuring could be enormously inefficient if the firm doesn’t really understand what that
+restructuring might lead to. The fourth component
+of VUCA continues the overall trend: the solution
+that works for one part of VUCA likely won’t work
+for the other three. Each dimension of VUCA is
+distinct and unique, and requires a different optimal course of action. In the case of ambiguity, we
+believe the key to success is experimentation–—not
+slack resources, information gathering, or restructuration.
+Recall that ambiguous situations are those in
+which the relationship between cause-and-effect
+is uncertain. Such could be said of the challenge
+
+the digital revolution is presenting traditional print
+publishers: how news junkies will want to stay informed, how students will want to get their learning
+materials, and how lovers of fiction will want to
+discover new authors are factors that will require
+the industry to adopt a mindset of experimentation.
+Further, technology allows content providers to
+entirely circumvent traditional publishers. It is
+unclear what the revenue model that maximizes
+return will be. Successful publishers, small and
+large, have thus far responded to this ambiguity
+with experimentation and a willingness to take
+risks. In an industry not typically recognized for
+groundbreaking innovation, publishers have created
+bundled contracts for authors with both traditional
+publishing and e-books, offered bonus content to
+customers who purchase e-books through their own
+digital marketplaces, embedded exclusive videos
+within their e-books, and even offered book chapters or whole books for free (for a limited time) in
+order to entice new readers. What will work as a
+business model 10 years from now? The only way
+these publishers can find out is to experiment with
+the unprecedented.
+The potential impact of his company’s new product is very ambiguous to Reid. Being such a departure from what the company is known for,
+predicting customer reaction to the product is difficult; accurately forecasting associated supply
+processes and needs may also prove problematic.
+Reid’s best option may be experimentation. For
+example, his company can introduce individual
+features from the new product into existing products, experimenting with customer receptivity.
+Furthermore, his firm may contract out–—to a variety of suppliers–—input processes required by these
+new features, experimenting with different supply
+flows and partners. The key here is options. Reid
+isn’t locked into any one plan without knowledge of
+cause and effect; that would be risky for the firm.
+Instead, he spreads out his resources, trying many
+different new strategies and analyzing each carefully until he can determine with some confidence
+exactly which will be best suited to the market
+environment.
+
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+
+3. Final thoughts
+505
+
+It isn’t just Reid Spencer who suffers from a daunting
+agenda. There is broad consensus that these are
+challenging times for leaders. Globalization has
+created opportunities with one hand as it has introduced threats with the other. The stubborn global recession has blunted repeated bursts of optimism
+for the return to a path of prosperity. Layer on the
+
+506
+507
+508
+509
+510
+511
+512
+
+BUSHOR 1126 1–7
+
+ORGANIZATIONAL PERFORMANCE
+
+7
+544
+
+513
+512
+514
+515
+516
+517
+518
+519
+520
+521
+522
+523
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+
+challenge of digesting technological advancements
+that impact industry, as well as the consequences of
+demographic shifts in the workforce, and there can
+be little doubt that leaders have their hands full.
+Recognizing and then addressing the myriad factors
+that can threaten organizational performance is not
+getting any easier. It’s a VUCA world, after all.
+So what are leaders to do to preserve and enhance their companies’ performance? Consolation
+can be found in that we are all enduring this VUCA
+world together; after all, misery loves company. Or
+we can choose to celebrate our capacity for language and the power words have, when carefully
+applied, to point us toward purposeful action. Of
+course, the components of VUCA are often present
+in some combination; for instance, a new product
+market might be both volatile and ambiguous, or
+expansion into a new territory in the midst of
+sweeping governmental change might be both complex and uncertain. Although combinations of VUCA
+elements are–—well, complex–—we believe that the
+solutions we propose to the components of VUCA are
+worthwhile, both on their own and in combination.
+Left untangled, the mess implied by the phrase
+VUCA presents an unsolvable frustration. Developing the discipline to carefully diagnose and label a
+situation for what it is, however, offers a salve.
+Leaders need to work to develop this discipline;
+organizational performance cannot be preserved,
+let alone enhanced, if its finite resources are misappropriated to address a phantom threat.
+
+References
+Amerasia Consulting Group. (2013, June 3). Ambiguity equals
+opportunity: The story of the new HBS application. Retrieved
+from http://www.amerasiaconsulting.com/blog/2013/6/3/
+ambiguity-equals-opportunity-the-story-of-the-new-hbsapplication
+Boston Consulting Group. (2013, March 21). Simplifying IT complexity a major opportunity for many companies [Press
+Release]. Retrieved from http://www.bcg.com/media/Press
+ReleaseDetails.aspx?id=tcm:12-130333
+Brooks, R. (2010). A life cycle view of enterprise risk management: The case of Southwest Airlines jet fuel hedging. Journal
+of Financial Education, 38(3/4), 33—45.
+Doheny, M., Nagali, V., & Weig, F. (2012, May). Agile operations for
+volatile times. McKinsey Quarterly. Retrieved from http://
+www.mckinsey.com/insights/operations/agile_operations_
+for_volatile_times
+Draycott, R. (2012, April 25). ‘‘Marketing is dead’’ says Saatchi
+& Saatchi CEO. The Drum. Retrieved from http://www.
+thedrum.com/news/2012/04/25/marketing-dead-says-saatchisaatchi-ceo
+Hemingway, A., & Marquart, J. (2013, June 27). Uncertainty is
+opportunity: Engage with purpose. Edelman. Retrieved from
+http://www.edelman.com/post/uncertainty-is-opportunityengage-with-purpose/
+Heugens, P. P. M. A. R., & Lander, M. W. (2009). Structure! Agency!
+(and other quarrels): A meta-analysis of institutional theories of
+organization. Academy of Management Journal, 52(1), 61—85.
+Warwick-Ching, L. (2013, March 25). Currency wars: Volatility
+provides profit opportunity. The Financial Times. Retrieved
+from http://www.ft.com/intl/cms/s/0/e17e1ab0-8714-11e29dd7-00144feabdc0.html#axzz2r3QHfbxW
+Whiteman, W. E. (1998). Training and educating army officers
+for the 21st century: Implications for the United States
+Military Academy. Fort Belvoir, VA: Defense Technical Information Center.
+
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+581
+582
+583
+
+

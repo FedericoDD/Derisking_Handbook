@@ -1,0 +1,81 @@
+% =============================================================================
+%  FIG-12-01 -- Uso della checklist prima della Fase A (processo del manuale)
+%  Proprietario: orchestratore (unita' orc, lancio B). Label: fig:check-uso.
+%  Fonte: cap. 12, sec:check-uso, e le fonti che il paragrafo cita (nasa-seh-2016
+%  §3.3 p. 21 e Preface p. viii; ecss-m-st-10c §4.4.1 p. 19; boehm-2014-icsm,
+%  risguardo «Feasibility Evidence Description Content»); nome della Fase A NASA da
+%  nasa-seh-2016 §3.4 p. 23. Log nodo per nodo: notes/orc-diagrammi.md. Ipotesi: 0.
+%  Corsie NASA ed ECSS: corrispondenza indicativa, fonte per corsia, nessuna freccia fra
+%  corsie.
+% =============================================================================
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=5mm and 8mm]
+    % --- corsia NASA ------------------------------------------------------------
+    \node[pm attivita,text width=34mm] (n1) at (3.4,0) {Pre-Phase~A:\\Concept Studies};
+    \node[pm attivita,text width=44mm] (n2) at (11.2,0)
+      {Phase~A: Concept and\\Technology Development};
+    \draw[pm freccia] (n1) -- node[pm etichetta,above,align=center] (n12)
+      {fine della Pre-Phase~A:\\checklist} (n2);
+    % --- corsia ECSS ------------------------------------------------------------
+    \node[pm attivita,text width=34mm] (e1) at (3.4,-2.3)
+      {Fase~0: Mission\\analysis/needs\\identification};
+    \node[pm attivita,text width=44mm] (e2) at (11.2,-2.3) {Fase~A: Feasibility};
+    \draw[pm freccia] (e1) -- node[pm etichetta,above,align=center] (e12)
+      {fine della Fase~0:\\checklist} (e2);
+    % --- corsia del manuale (cap. 12) -------------------------------------------
+    \node[pm inizio] (m1) at (4.2,-4.45) {Prima di entrare nella Fase~A};
+    \node[pm prodotto,text width=60mm,below=4mm of m1] (m2)
+      {Voce C-nn (C-01--C-38): domanda;\\tipo di enunciato (N, L, P, A, Au);\\fonte con
+       paragrafo e pagina;\\rimando al paragrafo};
+    \node[pm attivita,text width=60mm,below=5mm of m2] (m3)
+      {Rispondere alla domanda. Il tipo di enunciato conta: N vale se il contratto
+       applica la norma; una linea guida NASA non è una direttiva; P descrive i
+       programmi esaminati};
+    \node[pm decisione,text width=15mm,below=5mm of m3] (m4) {Risposta?};
+    \node[pm attivita,text width=36mm] (m5) at (9.6,0 |- m4)
+      {Scrivere la voce nel registro dei rischi, con un responsabile e una data
+       (analisi degli autori)};
+    \node[pm prodotto,text width=21mm] (m6) at (13.15,0 |- m4)
+      {Registro dei rischi del progetto};
+    \node[pm decisione,text width=34mm,aspect=3.2,below=6mm of m4] (m7)
+      {Altre voci\\senza risposta?};
+    \node[pm fine,below=5mm of m7] (m8) {Tutte le voci hanno una risposta};
+    \draw[pm freccia] (m1) -- (m2);
+    \draw[pm freccia] (m2) -- (m3);
+    \draw[pm freccia] (m3) -- (m4);
+    \draw[pm freccia] (m4) -- node[pm etichetta,above] {no, non so} (m5);
+    \draw[pm freccia] (m5) -- (m6);
+    \draw[pm freccia] (m4) -- node[pm etichetta,right] {sì} (m7);
+    \draw[pm freccia] (m5.south) |- (m7.east);
+    \draw[pm freccia] (m7) -- node[pm etichetta,right] {no} (m8);
+    \draw[pm freccia ritorno] (m7.west) -- (0.35,0 |- m7.west) |- (m2.west);
+    \node[pm etichetta,rotate=90,anchor=north] at (0.4,0 |- m3.south)
+      {sì: voce successiva};
+    % --- corsia ICSM ------------------------------------------------------------
+    \node[pm prodotto,text width=74mm,anchor=north east] (i1)
+      at ($(14.4,0 |- m8.south)+(0,-0.75)$)
+      {\emph{Feasibility Evidence Description}: risolvere i rischi principali
+       trattando le carenze di evidenza come rischi, coperte da piani di gestione del
+       rischio};
+    % --- corsie -------------------------------------------------------------------
+    \coordinate (sx) at (-0.2,0);
+    \coordinate (dx) at (14.4,0);
+    \begin{scope}[on background layer]
+      \node[pm corsia=NASA,fit=(n1)(n2)(n12)(sx |- n1)(dx |- n1)] {};
+      \node[pm corsia=ECSS,fit=(e1)(e2)(e12)(sx |- e1)(dx |- e1)] {};
+      \node[pm corsia=Questo manuale (cap.~12),
+            fit=(m1)(m2)(m3)(m4)(m5)(m6)(m7)(m8)(sx |- m1)(dx |- m1)] {};
+      \node[pm corsia=ICSM,fit=(i1)(sx |- i1)(dx |- i1)] {};
+    \end{scope}
+  \end{tikzpicture}
+  \caption[Uso della checklist prima della Fase~A]{Uso della checklist prima della
+    Fase~A. Ogni \enquote{no} e ogni \enquote{non so} va nel registro dei rischi (analisi
+    degli autori, ricavata dal contenuto della \emph{Feasibility Evidence Description}
+    nella corsia ICSM). Le corsie NASA ed ECSS sono una corrispondenza indicativa del
+    momento d'uso, con fonte per corsia: le due fasi non coincidono. Elaborazione degli
+    autori da \cite[§3.3, p.~21; §3.4, p.~23; Preface, p.~viii]{nasa-seh-2016},
+    \cite[§4.4.1, p.~19]{ecss-m-st-10c} e \cite[risguardo \enquote{Feasibility Evidence
+    Description Content}]{boehm-2014-icsm}.}
+  \label{fig:check-uso}
+\end{figure}

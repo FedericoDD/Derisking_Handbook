@@ -1,0 +1,267 @@
+% =============================================================================
+%  Acronimi (glossaries-extra, stile long-short)
+%  Uso nel testo: \gls{trl} -> prima volta "Technology Readiness Level (TRL)", poi "TRL"
+%  Proprietario: orchestratore. Ogni forma estesa e' presa dalla fonte indicata
+%  nel commento (notes/sources/<chiave>.txt). Le sigle con significato diverso
+%  fra istituzioni hanno una voce per istituzione (regola 3: non fondere).
+% =============================================================================
+
+% --- Istituzioni --------------------------------------------------------------
+% nasa-seh-2016, copertina
+\newabbreviation{nasa}{NASA}{National Aeronautics and Space Administration}
+% ecss-m-st-10c, Foreword, p. 2 ("European Space Agency")
+\newabbreviation{esa}{ESA}{European Space Agency}
+% ecss-e-hb-10-02a, §3.3, p. 10
+\newabbreviation{ecss}{ECSS}{European Cooperation for Space Standardization}
+% gao-23-105868, copertina; gao-nsiad-99-162 (1999) usa "General Accounting Office"
+\newabbreviation[description={Government Accountability Office; il rapporto
+  GAO/NSIAD-99-162 (1999) riporta il nome General Accounting Office}]{gao}{GAO}{Government Accountability Office}
+% crs-r46925, copertina
+\newabbreviation{crs}{CRS}{Congressional Research Service}
+
+% --- Fasi, decisioni e revisioni: NASA ------------------------------------------
+% nasa-seh-2016, App. A, pp. 173-175; Fig. 3.0-1, p. 18
+\newabbreviation[description={Key Decision Point (NASA)}]{kdp}{KDP}{Key Decision Point}
+\newabbreviation[description={Mission Concept Review (NASA). Da non confondere con
+  la MCR ECSS}]{mcr}{MCR}{Mission Concept Review}
+\newabbreviation[description={Mission Definition Review (NASA)}]{mdr}{MDR}{Mission Definition Review}
+\newabbreviation[description={System Definition Review (NASA; in App.~A anche
+  \enquote{Program/System Definition Review})}]{sdr}{SDR}{System Definition Review}
+\newabbreviation[description={Production Readiness Review (NASA). Da non confondere
+  con la PRR ECSS}]{prr-nasa}{PRR}{Production Readiness Review}
+
+% --- Fasi e revisioni: ECSS (ecss-m-st-10c, §3.3, p. 11; §4.4.3, pp. 21-28) ---
+\newabbreviation[description={mission close-out review (ECSS, fine della Fase~F).
+  Da non confondere con la MCR NASA}]{mcr-ecss}{MCR}{mission close-out review}
+\newabbreviation[description={mission definition review (ECSS, fine della Fase~0)}]{mdr-ecss}{MDR}{mission definition review}
+\newabbreviation[description={preliminary requirements review (ECSS, fine della
+  Fase~A). Da non confondere con la PRR NASA}]{prr}{PRR}{preliminary requirements review}
+\newabbreviation[description={qualification review (ECSS, Fase~D)}]{qr}{QR}{qualification review}
+\newabbreviation[description={acceptance review (ECSS, fine della Fase~D)}]{ar}{AR}{acceptance review}
+
+% --- Revisioni comuni a NASA ed ECSS (stessa sigla, fasi diverse: cap. 3) -----
+\newabbreviation[description={System Requirements Review (NASA SEH, p.~13);
+  system requirements review (ECSS-M-ST-10C, p.~11)}]{srr}{SRR}{System Requirements Review}
+\newabbreviation[description={Preliminary Design Review (NASA SEH, p.~174);
+  preliminary design review (ECSS-M-ST-10C, p.~11)}]{pdr}{PDR}{Preliminary Design Review}
+\newabbreviation[description={Critical Design Review (NASA SEH, p.~173);
+  critical design review (ECSS-M-ST-10C, p.~11)}]{cdr}{CDR}{Critical Design Review}
+
+% --- Maturita' e misure ---------------------------------------------------------
+% nasa-seh-2016, App. A, p. 175
+\newabbreviation{trl}{TRL}{Technology Readiness Level}
+\newabbreviation{tpm}{TPM}{Technical Performance Measure}
+
+% --- Modelli (ecss-e-hb-10-02a, §3.3, pp. 10-11; §5.2.5.2, pp. 28-30) ----------
+\newabbreviation[description={development model (ECSS). In NASA SEH, p.~151,
+  DM sta per Data Management}]{dm}{DM}{development model}
+\newabbreviation[description={engineering model (ECSS)}]{em}{EM}{engineering model}
+\newabbreviation[description={protoflight model (ECSS)}]{pfm}{PFM}{protoflight model}
+
+% --- Metodi e pratiche ----------------------------------------------------------
+% leach-1999-ccpm, Abstract, p. 1 (pagina stampata; PDF 2)
+\newabbreviation{ccpm}{CCPM}{Critical Chain Project Management}
+% sobek-1999-sbce
+\newabbreviation{sbce}{SBCE}{set-based concurrent engineering}
+% boehm-2014-icsm, Preface, p. xv ("The Incremental Commitment Spiral Model (ICSM)");
+% infoq-2014-icsm (fonte secondaria)
+\newabbreviation{icsm}{ICSM}{Incremental Commitment Spiral Model}
+% ultralytics-okrs
+\newabbreviation{okr}{OKR}{Objectives and Key Results}
+% gao-26-108457, Highlights ("minimum viable product (MVP)"); ultralytics-product-dev
+% ("Minimum Viable Product"). Due accezioni diverse: notes/gaps.md G-20
+\newabbreviation{mvp}{MVP}{minimum viable product}
+% nasa-seh-2016, App. A, p. 173; crs-r41526
+\newabbreviation{cots}{COTS}{commercial off-the-shelf}
+% leach-1999-ccpm, Abstract, p. 1 (pagina stampata); pmbok-7, titolo
+\newabbreviation{pmbok}{PMBOK}{Project Management Body of Knowledge}
+% leach-1999-ccpm, p. 2 stampata (PDF 3): "the Theory of Constraints, or TOC" (fonte secondaria su Goldratt)
+\newabbreviation[description={Theory of Constraints (teoria di Goldratt, riportata da
+  Leach, p.~2)}]{toc}{TOC}{Theory of Constraints}
+% bennett-lemoine-2014, p. 1 (bozza non corretta): forma estesa nel testo; nota 1
+% "The acronym VUCA originated in the U.S. military (Whiteman, 1998)." Whiteman 1998 non e'
+% nella cartella (notes/gaps.md, G-01). Il PMBOK 7 non usa la sigla.
+\newabbreviation[description={volatilità, incertezza, complessità, ambiguità; secondo
+  Bennett e Lemoine (2014, bozza non corretta, p.~1) la sigla nasce in ambito militare
+  statunitense (\cref{sec:compl-vuca})}]{vuca}{VUCA}{volatility, uncertainty, complexity, and ambiguity}
+
+% --- Fasi e revisioni NASA (aggiunte g1) ---------------------------------------
+% nasa-seh-2016, Fig. 3.0-1, p. 18 (elenco delle sigle della figura); App. A, p. 175 (SIR, TRR)
+\newabbreviation[description={System Integration Review (NASA, fine della Fase~C)}]{sir}{SIR}{System Integration Review}
+\newabbreviation[description={Test Readiness Review (NASA, Fase~D)}]{trr}{TRR}{Test Readiness Review}
+\newabbreviation[description={System Acceptance Review (NASA, Fase~D)}]{sar}{SAR}{System Acceptance Review}
+\newabbreviation[description={Post-Launch Assessment Review (NASA, Fase~E)}]{plar}{PLAR}{Post-Launch Assessment Review}
+% nasa-seh-2016, Fig. 3.0-1, p. 18; riquadro della Fase E, p. 32 ("human space flight only")
+\newabbreviation[description={Post-Flight Assessment Review (NASA, Fase~E, solo per i voli
+  spaziali umani: NASA SEH, p.~32)}]{pfar}{PFAR}{Post-Flight Assessment Review}
+\newabbreviation[description={Critical Events Readiness Review (NASA, Fase~E; nella
+  Tab.~6.7-1 \enquote{Critical Event Readiness Review})}]{cerr}{CERR}{Critical Events Readiness Review}
+\newabbreviation[description={Decommissioning Review (NASA)}]{dr-nasa}{DR}{Decommissioning Review}
+\newabbreviation[description={Disposal Readiness Review (NASA, Fase~F)}]{drr}{DRR}{Disposal Readiness Review}
+% nasa-seh-2016, Fig. 3.0-1, p. 18 (ORR, FRR); ecss-m-st-10c, §3.3, p. 11; §4.4.3.6.2, p. 25;
+% §4.4.3.7.2, p. 27. Stessa sigla, collocazione diversa (regola 3)
+\newabbreviation[description={Operational Readiness Review (NASA, riquadro della Fase~D);
+  operational readiness review (ECSS-M-ST-10C, fine della Fase~D)}]{orr}{ORR}{Operational Readiness Review}
+\newabbreviation[description={Flight Readiness Review (NASA, Fase~D);
+  flight readiness review (ECSS-M-ST-10C, Fase~E, prima del lancio)}]{frr}{FRR}{Flight Readiness Review}
+% nasa-seh-2016, App. A, p. 175 (SEMP); §3.5, p. 25 (ABC); App. A, p. 174 (LCC, NPR); Fig. 3.0-1, p. 18 (FA)
+\newabbreviation[description={Systems Engineering Management Plan (NASA)}]{semp}{SEMP}{Systems Engineering Management Plan}
+\newabbreviation[description={Agency Baseline Commitment (NASA, al KDP~C)}]{abc}{ABC}{Agency Baseline Commitment}
+\newabbreviation{lcc}{LCC}{Life Cycle Cost}
+\newabbreviation[description={Formulation Agreement (NASA)}]{fa}{FA}{Formulation Agreement}
+\newabbreviation{npr}{NPR}{NASA Procedural Requirements}
+% nasa-seh-2016, copertina ("NASA SYSTEMS ENGINEERING HANDBOOK")
+\newabbreviation[description={Systems Engineering Handbook (NASA SP-2016-6105 Rev2)}]{seh}{SEH}{Systems Engineering Handbook}
+
+% --- Fasi e revisioni ECSS (aggiunte g1) ---------------------------------------
+% ecss-m-st-10c, §3.3, p. 11; §4.4.3.7.2, p. 27
+\newabbreviation[description={launch readiness review (ECSS, Fase~E)}]{lrr}{LRR}{launch readiness review}
+\newabbreviation[description={commissioning result review (ECSS, Fase~E)}]{crr}{CRR}{commissioning result review}
+\newabbreviation[description={end-of-life review (ECSS, Fase~E)}]{elr}{ELR}{end-of-life review}
+
+% --- Maturita' tecnologica (aggiunte g2) ---------------------------------------
+% nasa-seh-2016, App. G §G.1, p. 207 (TMA, AD2; TRA in Tab. G.1-1); App. B, p. 176 (AD2);
+% App. B, p. 194 (TRAR; PBS nella voce Technology Assessment)
+\newabbreviation[description={Technology Maturity Assessment (NASA SEH, App.~G, p.~207)}]{tma}{TMA}{Technology Maturity Assessment}
+\newabbreviation[description={Advancement Degree of Difficulty Assessment (NASA SEH,
+  App.~B, p.~176; App.~G, p.~207)}]{ad2}{AD2}{Advancement Degree of Difficulty Assessment}
+\newabbreviation[description={Technology Readiness Assessment (NASA SEH, Tab.~G.1-1, p.~207)}]{tra}{TRA}{Technology Readiness Assessment}
+\newabbreviation[description={Technology Readiness Assessment Report (NASA SEH, App.~B, p.~194)}]{trar}{TRAR}{Technology Readiness Assessment Report}
+\newabbreviation{pbs}{PBS}{Product Breakdown Structure}
+
+% --- Difesa USA: enti e percorsi di acquisizione --------------------------------
+% gao-nsiad-99-162, p. 1; gao-23-105868, Highlights; gao-26-108457, Highlights;
+% crs-r46925, Summary: tutte "Department of Defense (DOD)"
+\newabbreviation[description={Department of Defense (Stati Uniti)}]{dod}{DOD}{Department of Defense}
+% gao-nsiad-99-162, p. 2
+\newabbreviation{afrl}{AFRL}{Air Force Research Laboratory}
+% gao-nsiad-99-162, p. 16 ("science and technology (S&T)"); Tab. 3.1, p. 36
+\newabbreviation{st}{S\&T}{science and technology}
+% gao-26-108457, Highlights ("middle tier of acquisition (MTA)"); p. 23, Fig. 8
+\newabbreviation[description={middle tier of acquisition: percorsi di prototipazione e
+  messa in servizio rapide del DOD (GAO-26-108457, Highlights)}]{mta}{MTA}{middle tier of acquisition}
+% gao-26-108457, Highlights ("major defense acquisition programs (MDAP)")
+\newabbreviation{mdap}{MDAP}{major defense acquisition program}
+% crs-r46925, p. 9 ("Army Rapid Capabilities and Critical Technologies Office (RCCTO)")
+\newabbreviation[description={Rapid Capabilities and Critical Technologies Office
+  (U.S. Army)}]{rccto}{RCCTO}{Rapid Capabilities and Critical Technologies Office}
+% crs-r46925, p. 9
+\newabbreviation{de-m-shorad}{DE M-SHORAD}{Directed Energy Maneuver-Short Range Air Defense}
+% crs-r41526, sez. "Recent Developments"
+\newabbreviation{onr}{ONR}{Office of Naval Research}
+% crs-r41526, sez. "Footnotes", nota 1 ("A program of record, or POR")
+\newabbreviation{por}{POR}{program of record}
+% crs-r46925, Summary e p. 1 ("counter-unmanned aircraft systems (C-UAS)");
+% gao-23-105868, p. 15 ("uncrewed aerial systems (UAS)", nota 20): forme diverse (regola 3)
+\newabbreviation[description={unmanned aircraft systems (CRS R46925, Summary, nella sigla
+  C-UAS). Il GAO (GAO-23-105868, p.~15) scrive \enquote{uncrewed aerial systems
+  (UAS)}}]{uas}{UAS}{unmanned aircraft systems}
+
+% --- Initial operational capability: tre fonti, tre voci (regola 3) -------------
+% boehm-2000-spiral, p. 5; §2.5, p. 14
+\newabbreviation[description={Initial Operational Capability: terzo traguardo di
+  ancoraggio del modello a spirale (Boehm, CMU/SEI-2000-SR-008, pp.~5, 14). Da non
+  confondere con la IOC nel senso dell'acquisizione della difesa}]{ioc-boehm}{IOC}{Initial Operational Capability}
+% gao-26-108457, p. 17, nota 40 ("IOC usually means that a capability is available in its
+% minimum, usefully deployable form.")
+\newabbreviation[description={initial operational capability (GAO): capacità disponibile
+  nella sua forma minima utilmente schierabile (GAO-26-108457, p.~17, nota~40). Da non
+  confondere con il traguardo IOC di Boehm}]{ioc-gao}{IOC}{initial operational capability}
+% crs-r41526, sez. "Summary" e "Introduction" ("initial operational capability (IOC)")
+\newabbreviation[description={initial operational capability (CRS R41526, sez.\
+  \enquote{Summary}); il rapporto non ne dà una definizione}]{ioc-crs}{IOC}{initial operational capability}
+
+% --- Sviluppo guidato dal rischio (aggiunte g3) --------------------------------
+% boehm-2000-spiral, p. 5; §2.5, p. 14
+\newabbreviation[description={Life Cycle Objectives: traguardo di ancoraggio del modello a
+  spirale (Boehm, CMU/SEI-2000-SR-008, p.~5)}]{lco}{LCO}{Life Cycle Objectives}
+\newabbreviation[description={Life Cycle Architecture: traguardo di ancoraggio del modello a
+  spirale (Boehm, CMU/SEI-2000-SR-008, p.~5)}]{lca}{LCA}{Life Cycle Architecture}
+% nasa-seh-2016, §6.4, p. 142
+\newabbreviation[description={Risk-Informed Decision Making (NASA SEH, p.~142)}]{ridm}{RIDM}{Risk-Informed Decision Making}
+\newabbreviation[description={Continuous Risk Management (NASA SEH, p.~142)}]{crm}{CRM}{Continuous Risk Management}
+
+% --- Modelli ECSS (aggiunte g3) -------------------------------------------------
+% ecss-e-hb-10-02a, §3.3, pp. 10-11 (elenco delle sigle); EFM: §5.2.5.2.8, p. 29
+\newabbreviation[description={Breadboard (ECSS-E-HB-10-02A, p.~10); sinonimo di DM
+  secondo §5.2.5.2.3, p.~28}]{bb}{BB}{Breadboard}
+\newabbreviation[description={engineering qualification model (ECSS)}]{eqm}{EQM}{engineering qualification model}
+\newabbreviation[description={qualification model (ECSS)}]{qm}{QM}{qualification model}
+\newabbreviation[description={flight model (ECSS)}]{fm}{FM}{flight model}
+\newabbreviation[description={flight spare (ECSS)}]{fs}{FS}{flight spare}
+\newabbreviation[description={Life Test Model (ECSS)}]{ltm}{LTM}{Life Test Model}
+\newabbreviation[description={mock-up (ECSS)}]{mu}{MU}{mock-up}
+\newabbreviation[description={structural model (ECSS)}]{sm}{SM}{structural model}
+\newabbreviation[description={thermal model (ECSS)}]{thm}{ThM}{thermal model}
+\newabbreviation[description={structural-thermal model (ECSS)}]{stm}{STM}{structural-thermal model}
+\newabbreviation[description={Electrical and Functional Model (ECSS-E-HB-10-02A,
+  §5.2.5.2.8, p.~29)}]{efm}{EFM}{Electrical and Functional Model}
+
+% --- Pianificazione e strutture di scomposizione (aggiunte g3, g4) ---------------
+% ecss-m-st-10c, §3.3, p. 11 (WBS, WP, OBS, PMP); Annex A, p. 35; nasa-seh-2016, App. A, p. 175 (WBS)
+\newabbreviation[description={work breakdown structure (ECSS-M-ST-10C, §4.3.5; anche NASA SEH,
+  App.~A, con definizione propria nel glossario, p.~196)}]{wbs}{WBS}{work breakdown structure}
+\newabbreviation[description={work package (ECSS-M-ST-10C, §4.3.6)}]{wp}{WP}{work package}
+\newabbreviation[description={organizational breakdown structure (ECSS-M-ST-10C, §4.3.7)}]{obs}{OBS}{organizational breakdown structure}
+\newabbreviation[description={project management plan (ECSS-M-ST-10C, §4.1.11; requisito
+  §5.1.3 e Annex~A, p.~35)}]{pmp}{PMP}{project management plan}
+
+% --- Misure tecniche NASA (aggiunte g4) -----------------------------------------
+% nasa-seh-2016, App. A, pp. 173-175; HWIL: p. 120 ("Hardware-In-the-Loop (HWIL)"), in App. A
+% con la grafia "HardWare-In-the-Loop"
+\newabbreviation[description={Measure of Effectiveness (NASA)}]{moe}{MOE}{Measure of Effectiveness}
+\newabbreviation[description={Measure of Performance (NASA). Il PMBOK~7 usa
+  \enquote{measures of performance} con una definizione propria (§2.7.2.1, p.~168)}]{mop}{MOP}{Measure of Performance}
+\newabbreviation[description={Key Performance Parameter (NASA)}]{kpp}{KPP}{Key Performance Parameter}
+\newabbreviation[description={hardware-in-the-loop (NASA SEH, p.~120; nell'elenco delle
+  sigle, App.~A, con la grafia \enquote{HardWare-In-the-Loop})}]{hwil}{HWIL}{hardware-in-the-loop}
+\newabbreviation[description={Human-In-The-Loop (NASA)}]{hitl}{HITL}{human-in-the-loop}
+\newabbreviation[description={Earned Value Management (NASA SEH, App.~A, p.~173; glossario
+  pp.~180--181)}]{evm}{EVM}{Earned Value Management}
+
+% --- Measurement performance domain, PMBOK 7 (aggiunte g4) ----------------------
+% pmbok-7, §2.7.1.1, p. 166 (KPI); §2.7.2.3, p. 170 (SV, SPI, CV, CPI); §2.7.2.7, p. 174 (EAC, ETC)
+\newabbreviation[description={key performance indicator (PMBOK~7, §2.7.1.1, p.~166)}]{kpi}{KPI}{key performance indicator}
+\newabbreviation[description={schedule variance (PMBOK~7, p.~170)}]{sv}{SV}{schedule variance}
+\newabbreviation[description={schedule performance index (PMBOK~7, p.~170)}]{spi}{SPI}{schedule performance index}
+\newabbreviation[description={cost variance (PMBOK~7, p.~170)}]{cv}{CV}{cost variance}
+\newabbreviation[description={cost performance index (PMBOK~7, p.~170)}]{cpi}{CPI}{cost performance index}
+% EAC ed ETC: una voce per fonte (regola 3). ecss-m-st-10c, §3.3, p. 11; pmbok-7, §2.7.2.7, p. 174
+\newabbreviation[description={estimate at completion (ECSS-M-ST-10C, §3.3, p.~11, solo
+  nell'elenco delle abbreviazioni)}]{eac-ecss}{EAC}{estimate at completion}
+\newabbreviation[description={estimate at completion (PMBOK~7, §2.7.2.7, p.~174: misura
+  di earned value)}]{eac-pmbok}{EAC}{estimate at completion}
+\newabbreviation[description={estimate to completion (ECSS-M-ST-10C, §3.3, p.~11). Il
+  PMBOK~7 usa \enquote{estimate to complete}}]{etc-ecss}{ETC}{estimate to completion}
+\newabbreviation[description={estimate to complete (PMBOK~7, §2.7.2.7, p.~174).
+  ECSS-M-ST-10C usa \enquote{estimate to completion}}]{etc-pmbok}{ETC}{estimate to complete}
+
+% --- Casi di studio (aggiunte g5) -----------------------------------------------
+% crs-r41526
+\newabbreviation{laws}{LaWS}{Laser Weapon System}
+% crs-r46925, Summary ("Directed energy (DE) weapons"); crs-r41526 usa "directed energy
+% weapon (DEW)" (sez. "Scope, Sources, and Terminology")
+\newabbreviation{de}{DE}{directed energy}
+\newabbreviation[description={directed energy weapon (CRS R41526, sez.\ \enquote{Scope,
+  Sources, and Terminology}). Nel testo dell'handbook: arma a energia
+  diretta}]{dew}{DEW}{directed energy weapon}
+% gao-23-105868, elenco delle tabelle ("High Energy Laser (HEL)"); crs-r46925, Summary
+% ("high-energy lasers (HELs)")
+\newabbreviation{hel}{HEL}{high energy laser}
+% govuk-2022-dragonfire
+\newabbreviation{ldew}{LDEW}{laser directed energy weapon}
+\newabbreviation[description={Defence Science and Technology Laboratory (Regno Unito)}]{dstl}{Dstl}{Defence Science and Technology Laboratory}
+\newabbreviation[description={Ministry of Defence (Regno Unito)}]{mod}{MOD}{Ministry of Defence}
+% rheinmetall-2022; navalnews-2021 scrive "Federal Office for ..." (stessa sigla)
+\newabbreviation[description={Federal Office of Bundeswehr Equipment, Information
+  Technology and In-Service Support (Germania). Naval News 2021 scrive \enquote{Federal
+  Office for}}]{baainbw}{BAAINBw}{Federal Office of Bundeswehr Equipment, Information Technology and In-Service Support}
+% crs-r41526, sez. "Types of Lasers..." ("fiber solid state lasers (SSLs)")
+\newabbreviation{ssl}{SSL}{solid state laser}
+% crs-r41526, sez. "Potential Advantages..." ("Phalanx Close-In Weapon System (CIWS)")
+\newabbreviation{ciws}{CIWS}{Close-In Weapon System}
+% rheinmetall-2023 ("laser weapon demonstrator (LWD)")
+\newabbreviation{lwd}{LWD}{laser weapon demonstrator}
+% crs-r46925, p. 17; gao-23-105868, p. 19, scrive "space, weight, and power" senza sigla
+\newabbreviation[description={size, weight, and power (CRS R46925, p.~17). Il GAO
+  (GAO-23-105868, p.~19) scrive \enquote{space, weight, and power}}]{swap}{SWaP}{size, weight, and power}

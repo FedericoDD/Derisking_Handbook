@@ -1,0 +1,1043 @@
+% =============================================================================
+%  Pianificazione e buffer
+%  Proprietario: gruppo [08+09+10]. Vedi notes/registro.md per concetti, fonti e label.
+%  Verifica delle affermazioni: notes/g4-verifica.md
+% =============================================================================
+\chapter{Pianificazione e buffer}
+\label{cap:pianificazione-buffer}
+
+\chapterintro{Un piano serve a sapere che cosa fare, in che ordine e con quali risorse. In
+un progetto critico dell'aerospazio o della difesa, con alta incertezza, serve anche a
+sapere \emph{quanto} il piano può sbagliare prima che la data finale sia a rischio. Questo
+capitolo parte dagli elementi della pianificazione e dalle strutture di scomposizione dello
+standard ECSS-M-ST-10C. Passa poi al cammino critico, al \emph{float} e alla contingenza
+secondo il NASA Systems Engineering Handbook. Tratta gli ordini a lungo termine e la
+Critical Chain Project Management, letta nel libro di Goldratt e nell'articolo di Leach.
+Chiude con il Planning performance domain del PMBOK~7 e con ciò che la guida dice del
+\emph{rolling wave planning} e della \emph{progressive elaboration}.}
+
+\richiamo{sec:compl-vuca}{Il contesto VUCA e i tipi di incertezza sono trattati nel
+\cref{cap:complessita-incertezza}.}
+
+% -----------------------------------------------------------------------------
+\section{La pianificazione secondo ECSS}
+\label{sec:pianif-ecss}
+
+\begin{perchinizia}[piano, scomposizione, buffer]
+  Pianificare un progetto significa rispondere a tre domande. \emph{Che cosa} va fatto:
+  la risposta è una scomposizione del lavoro in pezzi gestibili. \emph{In che ordine}: la
+  risposta è una rete di attività con le loro dipendenze. \emph{Con quale protezione}
+  contro l'incertezza: la risposta è una riserva di tempo, che le fonti chiamano in modi
+  diversi (\emph{float}, \emph{slack}, \emph{contingency}, \emph{buffer}). In questo
+  capitolo ogni termine resta legato alla fonte che lo usa: i quattro termini
+  \emph{non} sono sinonimi.
+\end{perchinizia}
+
+\subsection{Che cosa intende ECSS per pianificazione}
+
+Lo standard ECSS-M-ST-10C Rev.~1 tratta insieme pianificazione e attuazione del progetto.
+La clausola~4 ne descrive i principi:
+
+\begin{quote}
+  \foreignquote{english}{Project planning and implementation encompasses all of the
+  processes carried out in order to plan and execute a space project from initiation to
+  completion at all levels in the customer-supplier chain in a coordinated, efficient and
+  structured manner.}~\cite[§4.1.1, p.~12]{ecss-m-st-10c}
+\end{quote}
+
+\noindent La pianificazione e l'attuazione comprendono quindi tutti i processi che
+servono a pianificare ed eseguire un progetto spaziale, dall'avvio alla conclusione, a
+ogni livello della catena cliente--fornitore \eng{customer-supplier chain}. Lo standard
+aggiunge che è un'attività di tutto il progetto, che riceve contributi da tutte le
+discipline~\cite[§4.1.1, p.~12]{ecss-m-st-10c}.
+
+\begin{attenzione}[tipo di enunciato]
+  La clausola~4 di ECSS-M-ST-10C è \emph{descrittiva}: spiega i principi e non contiene
+  requisiti con \foreignquote{english}{shall}. I requisiti normativi sono nella
+  clausola~5 e negli allegati normativi (Annex~A--E). In questo capitolo ogni
+  affermazione ECSS dice da quale delle due parti proviene.
+\end{attenzione}
+
+\subsection{Gli elementi da valutare prima di pianificare}
+
+Lo standard elenca gli elementi \foreignquote{english}{to be addressed, assessed, and
+balanced when planning a project}~\cite[§4.1.1, p.~12]{ecss-m-st-10c}. La
+\cref{tab:pianif-elementi-ecss} li riassume.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Elementi della pianificazione secondo ECSS-M-ST-10C, clausola~4 (descrittiva).}
+  \label{tab:pianif-elementi-ecss}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l L{4.2cm} Y l@{}}
+    \toprule
+    \theadrow\thd{§} & \thd{Elemento} & \thd{Che cosa dice lo standard} & \thd{Pag.}\\
+    \midrule
+    4.1.2 & Scopo e obiettivi & definiti dal promotore nella \emph{mission statement}, con
+      parametri chiave di prestazione e vincoli tecnici e programmatici & 12\\
+    4.1.3 & Nuove tecnologie & valutazione congiunta cliente--fornitore; il risultato
+      \foreignquote{english}{can be a significant cost and schedule driver} & 13\\
+    4.1.4 & Riuso di prodotti esistenti & valutazione di fattibilità del riuso, con
+      influenza su costi e tempi & 13\\
+    4.1.5 & Persone, competenze, impianti & mostra se risorse, competenze e impianti
+      sono adeguati o se ne servono altri & 13\\
+    4.1.6 & Valutazione del rischio & iniziale a cura del cliente, poi ampliata; completa a
+      ogni revisione principale & 13\\
+    4.1.7 & Approccio di sviluppo & definito insieme da cliente e fornitore, bilanciando
+      gli esiti di 4.1.3--4.1.6 & 13\\
+    4.1.8 & Prodotti da consegnare & responsabilità del cliente & 13\\
+    4.1.9--4.1.10 & Requisiti e vincoli; PRD & requisiti tecnici e programmatici del
+      cliente, raccolti nei documenti di requisiti di progetto & 14\\
+    4.1.11 & Piano di gestione del progetto & il piano di livello più alto del progetto
+      (\emph{project management plan}, PMP) & 14\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Tre elementi interessano in modo diretto chi pianifica con alta incertezza.
+\begin{itemize}
+  \item \textbf{Le nuove tecnologie.} La loro valutazione è un dato d'ingresso
+    \foreignquote{english}{to the assessment of required resources and facilities and to
+    the subsequent technical and programmatic risk assessment}~\cite[§4.1.3,
+    p.~13]{ecss-m-st-10c}. La maturità tecnologica è trattata nel
+    \cref{cap:maturita-tecnologica}.
+  \item \textbf{Le competenze e gli impianti.} La valutazione dice se servono competenze,
+    risorse o impianti in più~\cite[§4.1.5, p.~13]{ecss-m-st-10c}. Il PMBOK~7 colloca
+    nella pianificazione una scelta vicina, l'analisi \emph{make-or-buy}: decidere che cosa
+    sviluppare in casa e che cosa acquistare all'esterno~\cite[§2.4.6, p.~141]{pmbok-7}.
+  \item \textbf{Il rischio.} Lo standard scrive che \foreignquote{english}{Comprehensive
+    risk assessments are conducted at each major project review}~\cite[§4.1.6,
+    p.~13]{ecss-m-st-10c}.
+\end{itemize}
+
+\richiamo{sec:rischio-nasa}{La gestione del rischio, secondo NASA e secondo ECSS, è
+trattata nel \cref{cap:sviluppo-guidato-rischio}.}
+
+\subsection{Il piano di gestione del progetto}
+
+Lo standard descrive il PMP come
+\foreignquote{english}{the top level project plan}: definisce l'approccio e il metodo di
+gestione per tutto il ciclo di vita e dà una visione d'insieme delle discipline di
+gestione~\cite[§4.1.11, p.~14]{ecss-m-st-10c}.
+
+Il PMP è anche oggetto di requisiti normativi.
+\begin{itemize}
+  \item \foreignquote{english}{Each supplier in the customer-supplier chain shall prepare
+    a project management plan (PMP) in conformance with Annex A.}~\cite[§5.1.3 a,
+    p.~30]{ecss-m-st-10c}
+  \item Il fornitore lo sottopone al cliente per approvazione~\cite[§5.1.3 b,
+    p.~30]{ecss-m-st-10c}; il cliente approva i piani e il personale chiave del
+    fornitore~\cite[§5.1.2 e, p.~29]{ecss-m-st-10c}.
+  \item Il cliente specifica \foreignquote{english}{by tailoring the minimum requirements
+    within the applicable standards}~\cite[§5.1.2 d, p.~29]{ecss-m-st-10c}.
+\end{itemize}
+
+L'Annex~A (normativo) elenca il contenuto del PMP: introduzione, documenti applicabili,
+obiettivi e vincoli, organizzazione, strutture di scomposizione, gestione della
+configurazione, gestione di costi e tempi, supporto logistico integrato, gestione del
+rischio, garanzia del prodotto e gestione dell'ingegneria~\cite[Annex~A, pp.~35--37]{ecss-m-st-10c}.
+
+\begin{attenzione}[margini di schedula: ECSS-M-ST-10C non ne parla]
+  Per la gestione di costi e tempi, l'Annex~A rimanda a un altro standard:
+  \foreignquote{english}{The PMP shall describe the cost and schedule management
+  approach, as defined in ECSS-M-ST-60.}~\cite[Annex~A \texttt{<7>},
+  p.~36]{ecss-m-st-10c} ECSS-M-ST-60 non è nella cartella delle fonti. ECSS-M-ST-10C non
+  tratta margini o riserve di schedula. Quindi questo documento non attribuisce a ECSS
+  alcuna regola sui buffer (\cref{app:C}, lacuna G-04).
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Le strutture di scomposizione}
+\label{sec:pianif-strutture}
+
+\subsection{Sei strutture, un linguaggio comune}
+
+Le strutture di scomposizione \eng{project breakdown structures}
+\foreignquote{english}{provide the basis for creating a common understanding between all
+actors}~\cite[§4.3.1, p.~16]{ecss-m-st-10c}. ECSS ne descrive sei. La
+\cref{tab:pianif-strutture} le riassume.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Strutture di scomposizione secondo ECSS-M-ST-10C, §4.3 (descrittivo).}
+  \label{tab:pianif-strutture}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{3.6cm} Y l@{}}
+    \toprule
+    \theadrow\thd{Struttura} & \thd{Che cosa scompone} & \thd{§, pag.}\\
+    \midrule
+    Albero delle funzioni \eng{function tree} & le prestazioni del sistema in funzioni e
+      sotto-funzioni, indipendenti dal tipo di prodotto & 4.3.2, 16\\
+    Albero delle specifiche \eng{specification tree} & la relazione gerarchica fra le
+      specifiche tecniche & 4.3.3, 16\\
+    Albero di prodotto \eng{product tree} & il progetto in livelli successivi di prodotti
+      hardware e software & 4.3.4, 16\\
+    WBS & il lavoro totale in pacchetti gestibili & 4.3.5, 17\\
+    Pacchetto di lavoro (WP) & un elemento della WBS misurabile e gestibile & 4.3.6, 18\\
+    OBS & l'organizzazione del progetto, con i responsabili di ogni WP & 4.3.7, 18\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Due dettagli dell'albero di prodotto contano per il \emph{derisking}.
+\begin{itemize}
+  \item L'albero di prodotto comprende anche i modelli di sviluppo:
+    \foreignquote{english}{The product tree includes the development models, the GSE, the
+    integration tools and test equipment, and external items necessary to validate the
+    end product and ILS items.}~\cite[§4.3.4, p.~16]{ecss-m-st-10c} I modelli scelti
+    nella filosofia dei modelli entrano quindi nel piano come prodotti veri e propri.
+  \item \foreignquote{english}{The product tree forms the basis for the elaboration of the
+    project work breakdown structure.}~\cite[§4.3.4, p.~16]{ecss-m-st-10c}
+\end{itemize}
+
+\richiamo{sec:modelli-filosofia}{La filosofia dei modelli (DM, EM, PFM) è trattata nel
+\cref{cap:filosofia-modelli}.}
+
+\subsection{La WBS e il pacchetto di lavoro}
+
+\begin{definizione}{Struttura di scomposizione del lavoro (ingl.\ \emph{work breakdown
+  structure}, WBS), secondo ECSS}{ECSS-M-ST-10C Rev.~1, §4.3.5,
+  p.~17~\cite{ecss-m-st-10c}}
+  \label{def:pianif-wbs}\index{WBS (ECSS)}%
+  \testooriginale{The WBS is the principal structure used in managing a project and
+  provides a framework for managing cost, schedule and technical content. It divides the
+  project into manageable work packages, organized according to the nature of the work by
+  breaking down the total work to be performed into increasing levels of detail.}
+  \traduzione La WBS è la struttura principale usata per gestire un progetto e fornisce un
+  quadro per gestire costi, tempi e contenuto tecnico. Divide il progetto in pacchetti di
+  lavoro gestibili, organizzati secondo la natura del lavoro, scomponendo il lavoro totale
+  da svolgere in livelli di dettaglio crescenti.
+\end{definizione}
+
+ECSS precisa che la WBS deriva dall'albero di prodotto. Alcuni suoi elementi sono estesi
+alle funzioni di supporto (gestione, ingegneria, garanzia del prodotto) e ai servizi
+associati, come gli impianti di prova~\cite[§4.3.5, p.~17]{ecss-m-st-10c}.
+
+Il NASA Systems Engineering Handbook dà una propria definizione, che va letta separata da
+quella ECSS.
+
+\begin{definizione}{Work Breakdown Structure (WBS), secondo NASA}{NASA SEH, App.~B
+  (glossario), p.~196~\cite{nasa-seh-2016}}
+  \label{def:pianif-wbs-nasa}\index{WBS (NASA)}%
+  \testooriginale{A product-oriented hierarchical division of the hardware, software,
+  services, and data required to produce the program/project's end product(s) structured
+  according to the way the work will be performed, reflecting the way in which
+  program/project costs, schedule, technical, and risk data are to be accumulated,
+  summarized, and reported.}
+  \traduzione Una divisione gerarchica, orientata al prodotto, dell'hardware, del
+  software, dei servizi e dei dati necessari a produrre il prodotto finale del programma o
+  progetto, strutturata secondo il modo in cui il lavoro sarà svolto e che riflette il modo
+  in cui i dati di costo, di tempo, tecnici e di rischio saranno raccolti, riassunti e
+  riportati.
+\end{definizione}
+
+\begin{definizione}{Pacchetto di lavoro (ingl.\ \emph{work package}, WP), secondo
+  ECSS}{ECSS-M-ST-10C Rev.~1, §4.3.6, p.~18~\cite{ecss-m-st-10c}}
+  \label{def:pianif-wp}\index{Pacchetto di lavoro (ECSS)}%
+  \testooriginale{A WP can be any element of the WBS down to the lowest level that can be
+  measured and managed for planning, monitoring, and control.}
+  \traduzione Un WP può essere qualsiasi elemento della WBS, fino al livello più basso,
+  che si possa misurare e gestire per la pianificazione, il monitoraggio e il controllo.
+\end{definizione}
+
+I pacchetti di lavoro di controllo \eng{control work packages} sono quelli in cui il
+cliente vuole visibilità e controllo e per i quali si fa il reporting; rappresentano
+tutto il lavoro e sono concordati con il cliente~\cite[§4.3.6, p.~18]{ecss-m-st-10c}.
+
+\subsection{I requisiti normativi sulle strutture}
+
+La clausola~5.3 trasforma le strutture in obblighi del fornitore. Fra questi requisiti,
+alcuni toccano in modo diretto la riduzione del rischio di pianificazione (la scelta è
+degli autori).
+\begin{itemize}
+  \item \foreignquote{english}{The product tree shall be established at start of phase B
+    and finalized not later than PDR.}~\cite[§5.3 b, p.~33]{ecss-m-st-10c}
+  \item \foreignquote{english}{Work related to manufacturing, assembly, integration and
+    test of all product models shall be shown in the WBS.}~\cite[§5.3 i,
+    p.~33]{ecss-m-st-10c}
+  \item \foreignquote{english}{Each WP shall have a single responsible WP
+    manager.}~\cite[§5.3 o, p.~33]{ecss-m-st-10c}
+  \item La WBS identifica tutti i WP di controllo e l'insieme dei WP copre tutto il lavoro:
+    \foreignquote{english}{All defined work-packages together shall cover the total work
+    scope.}~\cite[Annex~C, C.2.1 \texttt{<3>} e, p.~41]{ecss-m-st-10c}
+\end{itemize}
+
+L'Annex~D (normativo) elenca diciotto voci della descrizione di un WP. Fra queste ci sono
+gli ingressi necessari, le interfacce con altri WP, le uscite attese, l'evento di inizio e
+quello di fine con le date e i compiti esclusi~\cite[Annex~D, pp.~42--43]{ecss-m-st-10c}.
+
+\begin{esempio}[le voci dell'Annex D che proteggono il piano]
+  Tre voci dell'Annex~D aiutano a trovare le dipendenze nascoste.
+  La voce~10, \foreignquote{english}{list of the inputs necessary to achieve the tasks},
+  obbliga a dire che cosa serve per partire. La voce~11, \foreignquote{english}{interfaces
+  or links with other tasks or WP's}, collega il WP agli altri. La voce~18,
+  \foreignquote{english}{excluded tasks}, dice che cosa il WP \emph{non}
+  fa~\cite[Annex~D, D.2.1, pp.~42--43]{ecss-m-st-10c}. Un ingresso non scritto è un
+  ritardo che il piano non vede.
+\end{esempio}
+
+\subsection{Quanto dettaglio: l'Annex H}
+
+L'Annex~H è \emph{informativo}: dà indicazioni, non requisiti. Affronta una domanda
+pratica: fino a che livello scomporre la WBS? Lo standard avverte che troppi livelli
+portano a manutenzione e reporting irrealistici, quindi a un progetto inefficiente e
+troppo costoso~\cite[Annex~H, p.~48]{ecss-m-st-10c}. E aggiunge:
+
+\begin{quote}
+  \foreignquote{english}{The theory that more management data equates to better
+  management control has been proven false many times over in the last decades when
+  assessing systems performance.}~\cite[Annex~H, p.~48]{ecss-m-st-10c}
+\end{quote}
+
+\noindent D'altra parte, un elemento poco dettagliato è difficile da gestire o porta un
+rischio inaccettabile~\cite[Annex~H, p.~48]{ecss-m-st-10c}. Per decidere, l'Annex~H
+propone sei domande. Se la maggior parte delle risposte è sì, l'elemento va scomposto; se
+è no, non serve; se sono circa a metà, serve un giudizio
+aggiuntivo~\cite[Annex~H, p.~48]{ecss-m-st-10c}. Le domande chiedono se occorre:
+\begin{enumerate}
+  \item migliorare la stima dei costi o la misura dell'avanzamento dell'elemento;
+  \item gestire più di un responsabile per l'elemento;
+  \item distinguere più tipi di lavoro o più prodotti in uscita;
+  \item valutare i tempi dei processi interni all'elemento;
+  \item valutare i costi dei processi o dei prodotti interni;
+  \item gestire interazioni fra i prodotti dell'elemento e quelli di un altro elemento.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Cammino critico, float e contingenza secondo NASA}
+\label{sec:pianif-cammino-critico}
+
+\subsection{La rete delle attività}
+
+Il NASA SEH tratta la schedula nel processo di pianificazione tecnica \eng{Technical
+Planning}. Le attività che producono i prodotti della WBS hanno relazioni di precedenza.
+Con queste relazioni si costruisce una \emph{network schedule} che rende esplicite le
+dipendenze fra le attività, la disponibilità delle risorse e l'arrivo di ciò che viene
+dall'esterno~\cite[§6.1.1.2.3, p.~121]{nasa-seh-2016}. Una rete completa permette di
+calcolare la durata del progetto, le attività che la determinano e il tempo di riserva
+delle altre attività~\cite[§6.1.1.2.3, p.~121]{nasa-seh-2016}.
+
+\begin{definizione}{Cammino critico (ingl.\ \emph{critical path}), secondo NASA}{NASA SEH,
+  §6.1.1.2.3, p.~121~\cite{nasa-seh-2016}}
+  \label{def:pianif-cammino-critico}\index{Cammino critico (NASA)}%
+  \testooriginale{``Critical path'' is the sequence of dependent tasks that determines the
+  longest duration of time needed to complete the project. These tasks drive the schedule
+  and continually change, so they should be updated.}
+  \traduzione Il \enquote{cammino critico} è la sequenza di attività dipendenti che
+  determina la durata più lunga necessaria a completare il progetto. Queste attività
+  guidano la schedula e cambiano di continuo, quindi vanno aggiornate.
+\end{definizione}
+
+\begin{definizione}{Float (ingl.\ \emph{float}), secondo NASA}{NASA SEH, App.~B
+  (glossario), p.~182~\cite{nasa-seh-2016}}
+  \label{def:pianif-float}\index{Float (NASA)}%
+  \testooriginale{The amount of time that a task in a project network schedule can be
+  delayed without causing a delay to subsequent tasks or the project completion date.}
+  \traduzione La quantità di tempo di cui un'attività di una rete di schedula di progetto
+  può essere ritardata senza ritardare le attività successive o la data di completamento
+  del progetto.
+\end{definizione}
+
+Il SEH sottolinea che il cammino critico cambia durante il progetto, quando le attività
+critiche si completano o altre attività ritardano; per questo va seguito con
+attenzione~\cite[§6.1.1.2.3, p.~121]{nasa-seh-2016}. Aggiunge un'osservazione utile a chi
+deve leggere i segnali deboli:
+
+\begin{quote}
+  \foreignquote{english}{Cost and technical problems often show up first as schedule
+  problems.}~\cite[§6.1.1.2.3, p.~121]{nasa-seh-2016}
+\end{quote}
+
+\noindent Per approfondire, il SEH rimanda al \emph{NASA Schedule Management Handbook}
+(NASA/SP-2010-3403)~\cite[p.~121]{nasa-seh-2016}, che non è nella cartella delle fonti.
+
+\subsection{La contingenza nelle stime}
+
+Il SEH raccomanda di usare valori realistici di costo, tempo e manodopera. Poi scrive:
+
+\begin{quote}
+  \foreignquote{english}{Contingency should be included in any estimate and should be
+  based on the complexity and criticality of the effort.}~\cite[§6.1.1.2.2,
+  p.~120]{nasa-seh-2016}
+\end{quote}
+
+\noindent È una raccomandazione (\foreignquote{english}{should}) di un handbook. Il SEH
+dà tre esempi di pianificazione della contingenza~\cite[§6.1.1.2.2,
+pp.~120--121]{nasa-seh-2016}:
+\begin{itemize}
+  \item personale software in più durante lo sviluppo e le prove dell'hardware, perché
+    spesso serve per individuare l'origine degli errori;
+  \item tempo per le prove \emph{hardware-in-the-loop} (HWIL), che di solito sono un
+    esercizio di \emph{debugging} in cui hardware e software si incontrano per la prima
+    volta in un ambiente costoso;
+  \item valutazioni \emph{human-in-the-loop} (HITL) presto nel progetto, perché i problemi
+    operativi scoperti tardi costano molto.
+\end{itemize}
+
+\subsection{Lo slack per i prodotti abilitanti}
+
+Per il SEH i prodotti abilitanti \eng{enabling products} sono i prodotti e i servizi di
+supporto al ciclo di vita (per esempio produzione, prova, rilascio, addestramento,
+manutenzione e smaltimento) che permettono di far avanzare e di usare il prodotto finale.
+Prodotto finale e prodotti abilitanti sono interdipendenti: il SEH li considera insieme
+come un sistema~\cite[§4.4.1.2.9, p.~73]{nasa-seh-2016}. Il SEH cita una camera di prova ambientale e le
+attrezzature speciali di prova o di movimentazione~\cite[§4.4.1.2.9, p.~74]{nasa-seh-2016}.
+Per questi prodotti raccomanda:
+
+\begin{quote}
+  \foreignquote{english}{Need dates for the enabling products should be realistically
+  identified on the project schedules, incorporating appropriate schedule slack.}%
+  ~\cite[p.~74]{nasa-seh-2016}
+\end{quote}
+
+\noindent E motiva: \foreignquote{english}{Because of long development times as well as
+oversubscribed facilities, it is important to identify enabling products and secure the
+commitments for them as early in the design phase as possible.}~\cite[p.~74]{nasa-seh-2016}
+
+\begin{attenzione}[float, slack, contingenza e buffer non sono sinonimi]
+  Nel SEH il \emph{float} è una proprietà della rete: il ritardo che un'attività può
+  subire senza effetti (glossario, p.~182). Lo \emph{schedule slack} è un margine da
+  inserire nelle date di necessità dei prodotti abilitanti (p.~74). La \emph{contingency}
+  è una quota da includere nelle stime (p.~120). Il \emph{buffer} della CCPM
+  (\cref{sec:pianif-ccpm}) è un'attività senza lavoro, posta alla fine di una catena.
+  Le riserve del PMBOK~7 (\emph{contingency reserve}, \emph{management reserve},
+  \cref{sec:pianif-pmbok}) sono quote di tempo o di budget legate ai rischi. Le fonti non
+  mettono in relazione questi termini: non vanno fusi.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Gli ordini a lungo termine}
+\label{sec:pianif-long-lead}
+
+ECSS e NASA usano l'espressione articolo a lungo termine \eng{long-lead item} ma, nelle
+fonti di questo handbook, non la definiscono. In questo documento la intendiamo come un
+acquisto che richiede molto tempo fra l'ordine e la consegna: è una lettura degli autori,
+non una definizione di fonte. Le due istituzioni ne parlano in modi diversi.
+
+\paragraph{ECSS.} Fra i compiti principali della Fase~B (\emph{Preliminary definition}),
+ECSS-M-ST-10C elenca:
+
+\begin{quote}
+  \foreignquote{english}{Initiate any long-lead item procurement required to meet project
+  schedule needs.}~\cite[§4.4.3.4.1, p.~23]{ecss-m-st-10c}
+\end{quote}
+
+\noindent Nella stessa lista compaiono altri due compiti legati al tempo:
+\foreignquote{english}{Establish the baseline master schedule} e
+\foreignquote{english}{Initiate pre-development work on critical technologies or system
+design areas when it is necessary to reduce the development risks}~\cite[§4.4.3.4.1,
+p.~23]{ecss-m-st-10c}. Il testo è nella clausola~4: è una descrizione dei compiti tipici
+della fase, non un requisito.
+
+\paragraph{NASA.} Il SEH mette gli articoli a lungo termine fra i vincoli della
+pianificazione tecnica. Fra i principi chiave della gestione tecnica trasversale
+raccomanda di comprendere e pianificare l'ambito del lavoro tecnico
+\foreignquote{english}{by investing time upfront to develop the technical product
+breakdown structure, the technical schedule and workflow diagrams, and the technical
+resource requirements and constraints (funding, budget, facilities, and long-lead
+items)}~\cite[riquadro \enquote{Crosscutting Technical Management Keys},
+p.~114]{nasa-seh-2016}.
+
+\paragraph{PMBOK~7.} La guida non usa l'espressione \emph{long-lead item}. Nel Planning
+performance domain chiede però di considerare il tempo di consegna \eng{lead time} dei
+materiali, oltre a movimentazione e immagazzinamento~\cite[§2.4.5, p.~140]{pmbok-7}. Per
+gli acquisti osserva che \foreignquote{english}{Procurements can happen at any time during
+a project}, ma che pianificarli in anticipo aiuta; chi gestisce i contratti ha bisogno di
+sapere presto che cosa serve, quando e con quali specifiche~\cite[§2.4.6,
+p.~141]{pmbok-7}. È una linea guida, non un requisito.
+
+\richiamo{sec:ciclo-fasi-ecss}{Le fasi ECSS e le revisioni che le chiudono sono descritte
+nel \cref{cap:ciclo-di-vita-fasi}. Per ECSS l'avvio degli ordini a lungo termine è un
+compito della Fase~B, dopo la PRR.}
+
+\begin{attenzione}[analisi degli autori: quando ordinare]
+  Le fonti collocano l'avvio degli ordini a lungo termine in Fase~B (ECSS) o li indicano
+  come vincolo da conoscere presto (NASA). Nessuna fonte della cartella dice se e come
+  anticiparli in Fase~A. Ordinare prima di aver congelato il concetto riduce il rischio di
+  schedula ma aumenta il rischio di acquistare l'articolo sbagliato. È una decisione da
+  motivare nel piano, non una regola delle fonti.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Critical Chain Project Management}
+\label{sec:pianif-ccpm}
+
+\subsection{Natura delle fonti}
+
+La \gls{ccpm} è nota in questa cartella tramite due fonti di natura molto diversa.
+\begin{itemize}
+  \item \textbf{Fonte primaria: un romanzo.} Il libro \emph{Critical Chain} di Eliyahu
+    M.~Goldratt (1997) espone le idee in forma di racconto~\cite{goldratt-1997-cc}. Il
+    narratore, Rick, è un docente incaricato di un corso nel programma Executive
+    MBA~\cite[p.~4]{goldratt-1997-cc}; i concetti nascono dai dialoghi con gli studenti e,
+    nel racconto, vengono applicati al progetto dell'azienda di uno di
+    loro~\cite[pp.~64--65]{goldratt-1997-cc}.
+    Ogni passaggio citato qui è quindi la battuta di un
+    personaggio o la voce del narratore, dentro una storia: non è una definizione formale
+    né il resoconto di un progetto reale.
+  \item \textbf{Fonte secondaria: un articolo.} Larry~P.~Leach riassume il metodo in un
+    articolo. Il file è un preprint: riporta le date \textcopyright~1997 e
+    \textcopyright~2000 dell'Advanced Projects Institute, ma non rivista e anno di
+    pubblicazione (\cref{app:C}, lacuna G-09)~\cite[frontespizio e piè di pagina]{leach-1999-ccpm}. Leach scrive
+    che \foreignquote{english}{CCPM derives from applying the Theory of Constraints to
+    project management}~\cite[p.~2]{leach-1999-ccpm} e che il libro di Goldratt descrive
+    questa applicazione~\cite[pp.~2--3]{leach-1999-ccpm}. Dove Leach riporta Goldratt, è
+    una fonte di seconda mano.
+\end{itemize}
+Altre due avvertenze valgono per l'articolo di Leach.
+\begin{itemize}
+  \item \textbf{Affermazioni di un consulente.} Leach dichiara di fornire formazione e
+    assistenza a un'azienda che usa il metodo: \foreignquote{english}{The author provides
+    Lucent training and implementation assistance.}~\cite[p.~15]{leach-1999-ccpm}
+  \item \textbf{Pagine.} I numeri di pagina citati sono quelli stampati in testa a
+    ciascuna pagina del preprint (Abstract a p.~1). Nel file PDF corrispondono alla
+    pagina successiva, perché il frontespizio non è numerato.
+\end{itemize}
+
+\begin{perchinizia}[l'idea in tre righe]
+  Chi stima la durata di un'attività aggiunge di solito un margine \emph{nascosto} per
+  sentirsi sicuro. Sommati attività per attività, questi margini allungano molto il piano
+  e spesso vanno sprecati. La CCPM toglie i margini dalle singole attività e li raccoglie
+  in pochi \emph{buffer} espliciti, posti alla fine delle catene di attività. Poi misura
+  quanto buffer si è consumato e decide di conseguenza.
+\end{perchinizia}
+
+\subsection{La catena critica}
+
+Secondo Leach, la teoria dei vincoli \eng{Theory of Constraints, TOC} identifica il
+vincolo di un progetto con la catena critica \eng{critical chain}. Leach riporta la
+definizione fra virgolette, attribuendola alla TOC.
+
+\begin{definizione}{Catena critica (ingl.\ \emph{critical chain}), secondo la TOC riportata
+  da Leach}{Leach, p.~3~\cite{leach-1999-ccpm} (fonte secondaria su Goldratt)}
+  \label{def:pianif-catena-critica}\index{Catena critica (CCPM)}%
+  \testooriginale{The sequence of dependent events that prevents the project from
+  completing in a shorter interval. Resource dependencies determine the critical chain as
+  much as do task dependencies.}
+  \traduzione La sequenza di eventi dipendenti che impedisce al progetto di concludersi in
+  un intervallo più breve. Le dipendenze dalle risorse determinano la catena critica
+  quanto le dipendenze fra le attività.
+\end{definizione}
+
+Leach indica due differenze rispetto al cammino critico: la catena critica include le
+dipendenze dalle risorse e non cambia mai~\cite[Abstract, p.~1]{leach-1999-ccpm}. Se un
+progetto non ha vincoli di risorse, la catena critica coincide inizialmente con il
+cammino critico~\cite[p.~4]{leach-1999-ccpm}.
+
+Nel romanzo di Goldratt il nome nasce in aula. I personaggi si accorgono che una
+dipendenza fra passi può derivare anche da una risorsa condivisa, e scelgono un nome nuovo
+per la catena di passi che fa da vincolo: \emph{critical chain}~\cite[p.~90]{goldratt-1997-cc}.
+Rifatto lo schema con la risorsa contesa, la catena critica risulta più lunga del cammino
+critico e quasi tutti i buffer di alimentazione cambiano posizione~\cite[p.~91]{goldratt-1997-cc}.
+Il narratore osserva che, con risorse contese, la catena critica \foreignquote{english}{might
+be very different than the critical path}~\cite[p.~92]{goldratt-1997-cc}. La
+\cref{tab:pianif-cammino-catena} affianca le due nozioni, ciascuna con la sua fonte.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cammino critico (NASA SEH) e catena critica (Leach). Confronto fra due
+  nozioni, con fonte per colonna; le fonti non si citano a vicenda.}
+  \label{tab:pianif-cammino-catena}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{2.6cm} Y Y@{}}
+    \toprule
+    \theadrow\thd{Aspetto} & \thd{Cammino critico -- NASA SEH, p.~121} &
+      \thd{Catena critica -- Leach, pp.~1, 3, 11}\\
+    \midrule
+    Che cosa lo determina & la sequenza di attività dipendenti più lunga & le dipendenze
+      fra attività \emph{e} dalle risorse\\
+    Variazione nel tempo & \foreignquote{english}{continually change, so they should be
+      updated} & \foreignquote{english}{remains unchanged for the entire duration of the
+      project}\\
+    Protezione dall'incertezza & contingenza nelle stime (p.~120), float della rete
+      (p.~182) & buffer aggregati alla fine delle catene\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Stime al \texorpdfstring{50\,\%}{50 \%} e contingenza}
+
+Leach dà una definizione operativa di contingenza, valida per il suo articolo.
+
+\begin{definizione}{Contingenza (ingl.\ \emph{contingency}), definizione operativa di
+  Leach}{Leach, nota a p.~6~\cite{leach-1999-ccpm}}
+  \label{def:pianif-contingenza}\index{Contingenza (Leach)}%
+  \testooriginale{Contingency: the difference between the 95\% probable estimate and the
+  50\% probable estimate. (An operational definition for this paper.)}
+  \traduzione Contingenza: la differenza fra la stima con probabilità del 95\,\% e la
+  stima con probabilità del 50\,\%. (Una definizione operativa per questo articolo.)
+\end{definizione}
+
+Secondo Leach, chi stima una durata crede che il capo progetto voglia tempi a
+\enquote{basso rischio}, cioè con probabilità dell'80--95\,\% di finire in tempo; queste
+stime valgono due o più volte la stima al 50\,\%~\cite[p.~6]{leach-1999-ccpm}. La CCPM
+usa invece la stima migliore, cioè al 50\,\%, e il capo progetto non critica chi supera la
+durata di una singola attività~\cite[p.~7]{leach-1999-ccpm}.
+
+Il guadagno viene dall'aggregazione. Leach la illustra con un esempio numerico.
+
+\begin{esempio}[l'aggregazione secondo Leach, p.~7]
+  Una catena ha quattro attività. Ognuna ha durata di un'unità al 50\,\% di probabilità e
+  di due unità al 90\,\%. Se ogni attività include la sua contingenza, la catena dura otto
+  unità. Con la legge di aggregazione si pianificano le attività alle stime al 50\,\%
+  (quattro unità) e si aggiunge un buffer di due unità alla fine: sei unità in totale,
+  con protezione della catena al 90\,\%~\cite[p.~7]{leach-1999-ccpm}.
+\end{esempio}
+
+\subsection{Buffer di progetto e buffer di alimentazione}
+
+Nel libro di Goldratt i due buffer compaiono nello stesso capitolo, in un incontro in cui
+il narratore presenta le idee alla squadra di uno dei suoi studenti, nella sua
+azienda~\cite[p.~64]{goldratt-1997-cc}. Il romanzo non dà una definizione
+formale: le frasi del riquadro seguente sono una battuta del narratore e una sua
+riflessione.
+
+\begin{definizione}{Buffer di progetto e buffer di alimentazione (ingl.\ \emph{project
+  buffer}, \emph{feeding buffer}), nel romanzo di Goldratt}{Goldratt, \emph{Critical
+  Chain}, pp.~65 e~67~\cite{goldratt-1997-cc} (dialogo e narrazione, non definizione formale)}
+  \label{def:pianif-buffer-goldratt}\index{Buffer (Goldratt)}%
+  \testooriginale{We put all the safety at the end of the critical path.}
+  \smallskip
+  \testooriginale{The 'feeding buffer' protects the critical path from delays occurring in
+  the corresponding noncritical paths.}
+  \traduzione Mettiamo tutta la sicurezza alla fine del cammino critico. Il
+  \enquote{buffer di alimentazione} protegge il cammino critico dai ritardi che avvengono
+  nei corrispondenti percorsi non critici.
+\end{definizione}
+
+Nella stessa battuta di p.~65 il narratore spiega che togliere tempo alle stime di ogni
+passo libera il tempo per creare il \enquote{project buffer}~\cite[p.~65]{goldratt-1997-cc}.
+Due pagine dopo osserva che, se un ritardo supera il buffer di alimentazione, la data finale è
+ancora protetta dal buffer di progetto~\cite[p.~67]{goldratt-1997-cc}. In questo punto del
+racconto i personaggi parlano ancora di cammino critico: il nome di catena critica arriva
+più avanti, a p.~90.
+
+\begin{attenzione}[i numeri del racconto non sono regole di dimensionamento]
+  Nel romanzo i membri della squadra negoziano le cifre per il loro progetto. Decidono di dimezzare
+  il tempo di ogni passo e di fissare il buffer di progetto alla metà del tempo
+  tolto~\cite[p.~66]{goldratt-1997-cc}; per i percorsi che alimentano usano la stessa
+  formula per i buffer di alimentazione~\cite[p.~67]{goldratt-1997-cc}. Sono scelte di
+  personaggi in una storia, raggiunte per compromesso: questo handbook non le presenta
+  come regole per dimensionare un piano.
+\end{attenzione}
+
+Leach riassume gli stessi concetti in forma di articolo.
+
+\begin{definizione}{Buffer di progetto e buffer di alimentazione (ingl.\ \emph{project
+  buffer}, \emph{feeding buffer}), secondo Leach}{Leach, Abstract, p.~1; p.~7~\cite{leach-1999-ccpm}}
+  \label{def:pianif-buffer}\index{Buffer (CCPM)}%
+  \testooriginale{The Project Buffer protects the overall project completion on the
+  critical chain path, and Feeding Buffers protect the critical chain from path merging.}
+  \smallskip
+  \testooriginale{Buffers appear as activities in the project plan, but have no work
+  assigned to them.}
+  \traduzione Il buffer di progetto protegge il completamento complessivo del progetto
+  sulla catena critica; i buffer di alimentazione proteggono la catena critica dalla
+  confluenza dei percorsi. I buffer compaiono come attività nel piano di progetto, ma non
+  hanno lavoro assegnato.
+\end{definizione}
+
+Perché servono i buffer di alimentazione? Quando più percorsi confluiscono in un'attività,
+questa non può iniziare finché non arriva l'ultimo. Leach lo riassume così:
+\foreignquote{english}{Activity path merging creates a filter that eliminates positive
+fluctuations, and passes on the longest delay.}~\cite[p.~8]{leach-1999-ccpm} La CCPM
+mette quindi un buffer di alimentazione aggregato su ogni percorso che alimenta la catena
+critica~\cite[p.~8]{leach-1999-ccpm}. Le confluenze tendono a concentrarsi verso la fine
+del progetto, dove avvengono assemblaggio e prove~\cite[pp.~7--8]{leach-1999-ccpm}.
+
+\subsection{I comportamenti che consumano il margine}
+
+Leach spiega perché i margini nascosti nelle singole attività vanno spesso persi. Le cause
+che descrive sono quattro. Le prime due sono nomi o citazioni ripresi da altri autori.
+\begin{itemize}
+  \item \textbf{Legge di Parkinson.} Leach cita Meredith e Mantel: il lavoro tende a
+    \foreignquote{english}{expand to fill the additional time}~\cite[p.~9]{leach-1999-ccpm}.
+  \item \textbf{Sindrome dello studente} \eng{student syndrome}, nome dato da Goldratt
+    secondo Leach: si lavora poco nei primi due terzi della durata e molto
+    nell'ultimo~\cite[p.~9]{leach-1999-ccpm}. Il termine si legge nel romanzo
+    (\cref{def:pianif-student-syndrome}).
+  \item \textbf{Nessun premio per l'anticipo.} In molti ambienti finire prima non è
+    premiato e consegnare in ritardo è punito; il lavoro si consegna alla data, non
+    prima~\cite[p.~9]{leach-1999-ccpm}.
+  \item \textbf{Multitasking.} Una persona con tre attività di una settimana su tre
+    progetti, se le alterna ogni giorno, consegna tutte e tre alla fine della terza
+    settimana~\cite[p.~10]{leach-1999-ccpm}.
+\end{itemize}
+
+Nel romanzo di Goldratt la sindrome dello studente è il primo di tre meccanismi che
+sprecano la sicurezza messa nelle stime. Il narratore li riassume a fine lezione.
+
+\begin{definizione}{Sindrome dello studente (ingl.\ \emph{student syndrome}), nel romanzo
+  di Goldratt}{Goldratt, \emph{Critical Chain}, p.~54~\cite{goldratt-1997-cc} (battuta del
+  narratore, non definizione formale)}
+  \label{def:pianif-student-syndrome}\index{Sindrome dello studente (Goldratt)}%
+  \testooriginale{One we called the student syndrome, there is no rush so start at the
+  last minute.}
+  \traduzione Uno l'abbiamo chiamato sindrome dello studente: non c'è fretta, quindi si
+  comincia all'ultimo minuto.
+\end{definizione}
+
+Gli altri due meccanismi sono il multitasking e le dipendenze fra passi, per cui i ritardi
+si accumulano e gli anticipi vanno persi~\cite[p.~54]{goldratt-1997-cc}; l'elenco dei tre
+torna nel riepilogo di p.~64~\cite[p.~64]{goldratt-1997-cc}. Più avanti un personaggio
+sostiene che, con tempi così ridotti che nessuno è sicuro di finire, la sindrome dello
+studente \enquote{è praticamente sparita}~\cite[p.~68]{goldratt-1997-cc}. È la battuta di
+un personaggio del racconto, non una misura.
+
+Per questo la CCPM chiede un modo di lavorare preciso. I capi progetto CCPM non criticano
+chi supera la durata stimata, purché abbia iniziato appena aveva l'ingresso, abbia
+lavorato al 100\,\% sull'attività senza multitasking e abbia passato l'uscita appena
+pronta~\cite[pp.~9--10]{leach-1999-ccpm}. Leach aggiunge:
+\foreignquote{english}{They expect 50\% of the activities to over-run.}~\cite[p.~10]{leach-1999-ccpm}
+Inoltre \foreignquote{english}{CCPM uses late start for all project
+activities}: i buffer di alimentazione proteggono il progetto dai ritardi dei percorsi che
+lo alimentano~\cite[p.~11]{leach-1999-ccpm}.
+
+\subsection{La gestione dei buffer}
+
+La misura dell'avanzamento, nella CCPM, è il consumo dei buffer. Le dimensioni dei buffer
+dipendono dalla lunghezza delle catene che proteggono e dall'incertezza della durata delle
+loro attività~\cite[p.~12]{leach-1999-ccpm}. Leach
+fissa tre livelli di decisione, misurati in giorni di buffer~\cite[p.~12]{leach-1999-ccpm}:
+\begin{enumerate}
+  \item penetrazione entro il primo terzo del buffer: nessuna azione;
+  \item penetrazione nel terzo centrale: valutare il problema e pianificare l'azione;
+  \item penetrazione nell'ultimo terzo: avviare l'azione.
+\end{enumerate}
+Le regole valgono sia per il buffer di progetto sia per quelli di alimentazione. Il
+controllo si fa \foreignquote{english}{usually weekly but at least monthly}, e comunque
+con una frequenza almeno pari a un terzo della durata totale del
+buffer~\cite[p.~12]{leach-1999-ccpm}. Per le catene lunghe Leach suggerisce di tracciare
+l'andamento come una carta di controllo: \foreignquote{english}{Four points trending
+successively in one direction require action.}~\cite[p.~13]{leach-1999-ccpm}
+
+Nel romanzo la stessa idea compare in forma narrativa: la squadra decide di seguire tutti
+i buffer, non solo quello di progetto, e un personaggio si offre di farne un rapporto
+quotidiano~\cite[p.~69]{goldratt-1997-cc}. Le soglie a un terzo e due terzi sono di
+Leach, non del passo citato del romanzo. La \cref{fig:pianif-ccpm} riassume la costruzione
+del piano e la gestione dei buffer secondo Leach.
+
+\input{figures/08-ccpm}
+
+\richiamo{sec:avanz-buffer}{L'uso del consumo dei buffer come misura dell'avanzamento è
+ripreso nel \cref{cap:misurare-avanzamento}.}
+
+\subsection{Più progetti e risorse condivise}
+
+In un ambiente con più progetti, Leach propone di individuare la risorsa vincolo
+dell'azienda, che fa da \enquote{tamburo} \eng{drum} per mettere in sequenza i progetti,
+e di inserire buffer di capacità \eng{capacity buffers} fra un progetto e
+l'altro~\cite[p.~13]{leach-1999-ccpm}. La CCPM non tenta di schedulare tutte le risorse
+su tutti i progetti~\cite[p.~14]{leach-1999-ccpm}.
+
+\subsection{Che cosa promette la CCPM, e chi lo dice}
+
+L'Abstract afferma che i progetti CCPM si concludono di norma in meno della metà del tempo
+dei progetti pianificati con i metodi precedenti~\cite[Abstract, p.~1]{leach-1999-ccpm}.
+La conclusione afferma che le durate si riducono di norma di almeno il 50\,\% al primo
+tentativo~\cite[p.~16]{leach-1999-ccpm}. Gli esempi riportati sono casi aziendali
+raccontati dall'autore o da lettere e comunicati~\cite[pp.~15--16]{leach-1999-ccpm}. Leach
+stesso avverte: \foreignquote{english}{We understand that anecdotal evidence does not
+prove a theory.}~\cite[p.~15]{leach-1999-ccpm}
+
+\begin{attenzione}[come leggere questi numeri]
+  Le percentuali di riduzione dei tempi sono \emph{affermazioni dell'autore}, non
+  risultati di uno studio controllato presente nella cartella. Vanno citate come tali
+  («secondo Leach…») e non usate per dimensionare un piano.
+\end{attenzione}
+
+\begin{attenzione}[NASA e Leach sulla contingenza: analisi degli autori]
+  Il NASA SEH raccomanda di includere la contingenza in ogni stima (p.~120). Leach
+  propone di toglierla dalle singole attività e di aggregarla nei buffer (pp.~7--8). Le
+  due fonti non si confrontano fra loro e non parlano dello stesso livello di stima. Il
+  progetto deve dire nel piano quale criterio adotta e perché.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Il Planning performance domain del \texorpdfstring{PMBOK~7}{PMBOK 7}}
+\label{sec:pianif-pmbok}
+
+\subsection{Natura della fonte}
+
+La guida \gls{pmbok}, settima edizione (2021), è pubblicata dal Project Management
+Institute~\cite{pmbok-7}. Non è uno standard di settore spaziale né un documento di
+un'agenzia: è una guida generale di project management. I suoi enunciati sono
+\emph{linee guida} (\foreignquote{english}{should}, \foreignquote{english}{can}), non
+requisiti contrattuali. La guida descrive otto \emph{performance domains}, cioè gruppi di
+attività correlate, critiche per consegnare in modo efficace i risultati del
+progetto~\cite[sez.~2, p.~87]{pmbok-7}. Qui interessa quello della pianificazione.
+
+\begin{attenzione}[PMBOK~7 e VUCA]
+  Il PMBOK~7 non usa mai la sigla VUCA. Ogni accostamento fra i suoi concetti e il quadro
+  VUCA del \cref{cap:complessita-incertezza} è un'analisi degli autori.
+\end{attenzione}
+
+\begin{definizione}{Planning performance domain, secondo il PMBOK~7}{PMBOK~7, §2.4,
+  p.~127~\cite{pmbok-7}}
+  \label{def:pianif-planning-domain}\index{Planning performance domain (PMBOK 7)}%
+  \testooriginale{Planning organizes, elaborates, and coordinates project work throughout
+  the project.}
+  \traduzione La pianificazione organizza, elabora e coordina il lavoro di progetto per
+  tutta la durata del progetto.
+\end{definizione}
+
+\subsection{Quanto pianificare}
+
+Secondo la guida, lo scopo della pianificazione è sviluppare in modo proattivo un
+approccio per creare i prodotti del progetto~\cite[§2.4.1, p.~129]{pmbok-7}. Il tempo da
+dedicarle, all'inizio e durante il progetto, dipende dalle circostanze: pianificare più
+del necessario è inefficiente, e le informazioni raccolte devono bastare per procedere,
+senza essere più dettagliate del necessario~\cite[§2.4.1, p.~129]{pmbok-7}.
+
+La guida elenca alcune variabili che cambiano il modo di pianificare~\cite[§2.4.2,
+pp.~129--130]{pmbok-7}: l'approccio di sviluppo, i prodotti da consegnare, i requisiti
+dell'organizzazione, le condizioni di mercato e i vincoli legali o normativi. Per
+l'approccio di sviluppo dà tre esempi~\cite[§2.4.2, pp.~129--130]{pmbok-7}:
+\begin{itemize}
+  \item una fase di pianificazione all'inizio, con piani poi elaborati in dettaglio
+    durante il progetto ma con poche modifiche all'ambito iniziale;
+  \item una pianificazione di alto livello, seguita da una fase di progetto con
+    prototipi; la pianificazione di dettaglio si completa dopo l'accordo sul progetto;
+  \item approcci adattivi a iterazioni, con piani di rilascio all'inizio e altra
+    pianificazione all'avvio di ogni iterazione.
+\end{itemize}
+Per i prodotti da consegnare la guida osserva che \foreignquote{english}{Product
+development or high-technology projects may use continuous and adaptive
+planning}~\cite[§2.4.2, p.~130]{pmbok-7}.
+
+\subsection{Affrontare prima il lavoro più incerto}
+
+Nella parte sulla consegna \eng{delivery} la guida dà un'indicazione che riguarda
+direttamente il \emph{derisking}: il lavoro \foreignquote{english}{unique, significant,
+risky, or novel} può avere la precedenza, per ridurre l'incertezza sull'ambito all'inizio
+del progetto, prima di investimenti importanti~\cite[§2.4.2.1, p.~131]{pmbok-7}. Il lavoro
+di routine si pianifica invece secondo il concetto di \emph{last responsible moment}: si
+rinvia una decisione per tenere aperte più opzioni, finché il costo dell'attesa non supera
+il beneficio~\cite[§2.4.2.1, p.~131]{pmbok-7}.
+
+\richiamo{sec:rischio-spirale}{Lo sviluppo guidato dal rischio, che mette al centro la
+riduzione precoce delle incertezze maggiori, è trattato nel
+\cref{cap:sviluppo-guidato-rischio}.}
+
+\subsection{Stime che si restringono nel tempo}
+
+La guida lega le stime alla fase del ciclo di vita~\cite[§2.4.2.2, p.~131]{pmbok-7}.
+\begin{itemize}
+  \item \textbf{Intervallo.} All'inizio le stime hanno un intervallo ampio. La Fig.~2-14
+    della guida mostra un intervallo da $-25$ a $+75\,\%$ all'avvio dell'esplorazione di
+    un progetto; un progetto avanzato nel ciclo di vita può avere un intervallo da $-5$ a
+    $+10\,\%$~\cite[§2.4.2.2, p.~131]{pmbok-7}.
+  \item \textbf{Accuratezza e precisione.} L'accuratezza è la correttezza della stima;
+    la precisione è il suo grado di esattezza. La precisione va resa compatibile con
+    l'accuratezza desiderata~\cite[§2.4.2.2, p.~131]{pmbok-7}.
+  \item \textbf{Stime probabilistiche.} Una stima probabilistica completa ha tre parti:
+    un valore con un intervallo, un livello di confidenza e una distribuzione di
+    probabilità~\cite[§2.4.2.2, p.~134]{pmbok-7}.
+  \item \textbf{Incertezza.} Le stime sono incerte per natura; date chiave e budget
+    possono essere corretti, o si può aggiungere tempo o denaro di contingenza, sulla
+    base di una simulazione~\cite[§2.4.2.2, pp.~134--135]{pmbok-7}.
+\end{itemize}
+
+\subsection{Schedula, compressione e dipendenze}
+
+Per gli approcci predittivi la guida descrive una procedura in cinque passi: scomporre
+l'ambito in attività, metterle in sequenza, stimarle, allocare persone e risorse,
+aggiustare fino a una schedula concordata~\cite[§2.4.2.3, p.~135]{pmbok-7}. Se la data
+finale non è rispettata si comprime la schedula: con il \emph{crashing}, che aggiunge
+risorse al minimo costo incrementale, o con il \emph{fast tracking}, che esegue in
+parallelo, almeno in parte, attività di norma in sequenza~\cite[§2.4.2.3,
+p.~135]{pmbok-7}. La \cref{fig:pianif-schedula-pmbok} riassume la procedura.
+
+\input{figures/08-schedula-pmbok}
+
+Prima di comprimere, la guida chiede di capire la natura delle dipendenze, perché alcune
+attività non si possono sovrapporre~\cite[§2.4.2.3, p.~136]{pmbok-7}. La
+\cref{tab:pianif-dipendenze-pmbok} riassume i quattro tipi.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tipi di dipendenza secondo il PMBOK~7, §2.4.2.3, pp.~136--137 (linea guida).
+    Per le dipendenze interne la frase sulla modificabilità è all'inizio di p.~137.}
+  \label{tab:pianif-dipendenze-pmbok}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{3.4cm} Y L{3.4cm}@{}}
+    \toprule
+    \theadrow\thd{Tipo} & \thd{Che cosa è} & \thd{Si può modificare?}\\
+    \midrule
+    \emph{Mandatory} & richiesta dal contratto o insita nella natura del lavoro & di
+      solito no\\
+    \emph{Discretionary} & basata su buone pratiche o preferenze di progetto & forse\\
+    \emph{External} & fra attività del progetto e attività esterne & di solito no\\
+    \emph{Internal} & fra attività del progetto & forse\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Riserve di contingenza e di gestione}
+
+Per il budget la guida scrive che \foreignquote{english}{The project budget should include
+contingency reserve funds to allow for uncertainty.}~\cite[§2.4.2.4, p.~138]{pmbok-7} Le
+riserve di contingenza servono a attuare una risposta a un rischio o a reagire a eventi di
+rischio; le riserve di gestione servono per attività impreviste che rientrano
+nell'ambito~\cite[§2.4.2.4, p.~138]{pmbok-7}.
+
+\begin{definizione}{Riserva di contingenza (ingl.\ \emph{contingency reserve}), secondo il
+  PMBOK~7}{PMBOK~7, glossario, p.~308~\cite{pmbok-7}}
+  \label{def:pianif-contingency-reserve}\index{Contingency reserve (PMBOK 7)}%
+  \testooriginale{Time or money allocated in the schedule or cost baseline for known risks
+  with active response strategies.}
+  \traduzione Tempo o denaro allocato nella baseline di schedula o di costo per rischi
+  noti con strategie di risposta attive.
+\end{definizione}
+
+La riserva di gestione \eng{management reserve} ha nel glossario una definizione propria.
+
+\begin{definizione}{Riserva di gestione (ingl.\ \emph{management reserve}), secondo il
+  PMBOK~7}{PMBOK~7, glossario, p.~315~\cite{pmbok-7}}
+  \label{def:pianif-management-reserve}\index{Management reserve (PMBOK 7)}%
+  \testooriginale{An amount of the project budget or project schedule held outside of the
+  performance measurement baseline for management control purposes [\dots]}
+  \traduzione Una quantità del budget o della schedula del progetto tenuta fuori dalla
+  baseline di misura delle prestazioni per scopi di controllo da parte della direzione
+  [\dots]
+
+  \smallskip\noindent La definizione prosegue (qui in parafrasi): la riserva è destinata a
+  lavoro imprevisto che rientra nell'ambito del progetto.
+\end{definizione}
+
+\begin{attenzione}[riserve PMBOK e buffer CCPM: analisi degli autori]
+  Il PMBOK~7 non usa il termine \emph{buffer} (ricerca nel testo: nessuna occorrenza). La
+  riserva di contingenza è legata a rischi noti; il buffer della CCPM nasce dalla
+  sicurezza tolta alle singole stime (\cref{sec:pianif-ccpm}). Le due fonti non si
+  citano a vicenda e i due concetti non vanno trattati come sinonimi.
+\end{attenzione}
+
+\richiamo{sec:rischio-nasa}{Le riserve come risposta al rischio nel PMBOK~7 (§2.8.5) e la
+gestione del rischio secondo NASA ed ECSS sono trattate nel
+\cref{cap:sviluppo-guidato-rischio}.}
+
+\subsection{Cambiamenti, metriche e allineamento}
+
+\begin{itemize}
+  \item \textbf{Cambiamenti.} Ci saranno cambiamenti per tutto il progetto; per questo i
+    gruppi di progetto \foreignquote{english}{should prepare a process for adapting plans
+    throughout the project}~\cite[§2.4.7, p.~141]{pmbok-7}.
+  \item \textbf{Metriche.} Fissare le metriche significa anche fissare le soglie che
+    dicono se il lavoro procede come previsto, se si allontana dal previsto o se è
+    inaccettabile~\cite[§2.4.8, p.~141]{pmbok-7}. Metriche, baseline e prove fissate
+    nella pianificazione sono la base per valutare gli scostamenti nel Measurement
+    performance domain~\cite[§2.4.8, p.~142]{pmbok-7}.
+  \item \textbf{Allineamento.} Le attività e i documenti di pianificazione devono restare
+    integrati per tutto il progetto~\cite[§2.4.9, p.~142]{pmbok-7}.
+\end{itemize}
+
+\richiamo{sec:avanz-pmbok}{Il Measurement performance domain del PMBOK~7 è trattato nel
+\cref{cap:misurare-avanzamento}.}
+
+\begin{attenzione}[che cosa manca nel testo estratto]
+  Gli esiti attesi del dominio e il modo di verificarli sono nella Fig.~2-13 e nella
+  Tab.~2-6 della guida (pp.~128, 143), che nel file della cartella sono immagini senza
+  testo estratto. Questo capitolo non li riporta.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Rolling wave planning e progressive elaboration}
+\label{sec:pianif-rolling-wave}
+
+Il PMBOK~7 nomina insieme i due concetti in un solo passo del testo, nel paragrafo sulle
+interazioni del dominio dell'approccio di sviluppo e del ciclo di vita con gli altri
+domini:
+
+\begin{quote}
+  \foreignquote{english}{Predictive life cycles undertake the bulk of the planning up front
+  and then continue to replan by using rolling wave planning and progressive
+  elaboration.}~\cite[§2.3.7, p.~126]{pmbok-7}
+\end{quote}
+
+\noindent Le definizioni sono nel glossario.
+
+\begin{definizione}{Pianificazione a onde (ingl.\ \emph{rolling wave planning}), secondo
+  il PMBOK~7}{PMBOK~7, glossario, p.~323~\cite{pmbok-7}}
+  \label{def:pianif-rolling-wave}\index{Rolling wave planning (PMBOK 7)}%
+  \testooriginale{An iterative planning method in which the work to be accomplished in the
+  near term is planned in detail [\dots]}
+  \traduzione Un metodo di pianificazione iterativo in cui il lavoro da svolgere a breve
+  termine è pianificato in dettaglio [\dots]
+
+  \smallskip\noindent La definizione prosegue (qui in parafrasi): il lavoro più lontano
+  nel tempo è pianificato a un livello più alto.
+\end{definizione}
+
+\begin{definizione}{Elaborazione progressiva (ingl.\ \emph{progressive elaboration}),
+  secondo il PMBOK~7}{PMBOK~7, glossario, p.~318~\cite{pmbok-7}}
+  \label{def:pianif-progressive-elaboration}\index{Progressive elaboration (PMBOK 7)}%
+  \testooriginale{The iterative process of increasing the level of detail in a project
+  management plan as greater amounts of information and more accurate estimates become
+  available.}
+  \traduzione Il processo iterativo con cui si aumenta il livello di dettaglio di un piano
+  di gestione del progetto man mano che diventano disponibili più informazioni e stime più
+  accurate.
+\end{definizione}
+
+La guida usa l'elaborazione progressiva anche in altri punti.
+\begin{itemize}
+  \item All'inizio del progetto il gruppo elabora progressivamente i documenti iniziali,
+    come la \emph{vision statement}, il \emph{project charter} o il \emph{business
+    case}~\cite[§2.4.1, p.~129]{pmbok-7}.
+  \item Nel dominio dell'incertezza, l'elaborazione progressiva è una delle soluzioni per
+    esplorare l'ambiguità, insieme alla sperimentazione e ai
+    prototipi~\cite[§2.8.2, p.~188]{pmbok-7}.
+\end{itemize}
+
+\richiamo{sec:compl-vuca}{Ambiguità, complessità e volatilità nel PMBOK~7 e il quadro VUCA
+sono trattati nel \cref{cap:complessita-incertezza}.}
+
+\begin{attenzione}[che cosa il PMBOK~7 non dice]
+  Il testo della guida non indica quanto deve essere lungo l'orizzonte pianificato in
+  dettaglio, né quando aprire l'onda successiva: la definizione parla solo di
+  \enquote{breve termine} e \enquote{futuro}. Il passo di p.~126 collega i due concetti
+  ai cicli di vita predittivi. Per gli approcci adattivi la guida descrive una logica
+  vicina: il lavoro dei rilasci futuri resta ad alto livello~\cite[§2.4.2.3,
+  p.~137]{pmbok-7}; ma in quel passo non usa l'espressione
+  \emph{rolling wave}. Collegare la lunghezza di un'onda alle revisioni di fase NASA o
+  ECSS sarebbe una scelta del progetto, non un'indicazione delle fonti.
+\end{attenzione}
+
+\begin{esempio}[il filo DEW: dove leggere i tempi reali]
+  Il \cref{cap:casi-di-studio} riporta le date pubbliche di alcuni dimostratori laser a
+  energia diretta (LaWS, Rheinmetall--MBDA, DragonFire). Quelle date mostrano quanto tempo
+  passa fra una prova e la successiva; non servono a ricostruire come quei programmi siano
+  stati pianificati, e questo handbook non lo fa.
+\end{esempio}
+
+% -----------------------------------------------------------------------------
+\begin{insintesi}
+  \begin{itemize}
+    \item In ECSS-M-ST-10C la clausola~4 descrive la pianificazione; i requisiti
+      (\foreignquote{english}{shall}) sono nella clausola~5 e negli allegati
+      normativi~\cite{ecss-m-st-10c}.
+    \item La WBS deriva dall'albero di prodotto, che comprende i modelli di sviluppo; ogni
+      WP ha un solo responsabile (§5.3 o). L'Annex~H avverte che più dati di gestione non
+      significano più controllo.
+    \item NASA: il cammino critico cambia nel tempo e va seguito; i problemi di costo e
+      tecnici appaiono spesso prima come problemi di schedula; la contingenza va inclusa
+      nelle stime; i prodotti abilitanti vanno chiesti presto e con slack~\cite{nasa-seh-2016}.
+    \item ECSS colloca l'avvio degli ordini a lungo termine fra i compiti della Fase~B;
+      NASA li mette fra i vincoli da pianificare presto.
+    \item La CCPM nasce nel romanzo di Goldratt: la sicurezza tolta alle singole stime va
+      in un buffer di progetto alla fine della catena; i buffer di alimentazione
+      proteggono la catena dai percorsi che la alimentano; la sindrome dello studente è
+      uno dei meccanismi che sprecano la sicurezza~\cite{goldratt-1997-cc}. I passi sono
+      dialoghi, non definizioni formali.
+    \item Leach (fonte secondaria) aggiunge stime al 50\,\% e soglie a un terzo e due
+      terzi del buffer. I risultati numerici dichiarati sono affermazioni
+      dell'autore~\cite{leach-1999-ccpm}.
+    \item ECSS-M-ST-10C non tratta margini di schedula.
+    \item PMBOK~7 (linea guida): pianificare quanto basta; dare la precedenza al lavoro
+      nuovo o rischioso; stime con intervallo che si restringe; riserve di contingenza e
+      di gestione; soglie sulle metriche fissate già nel piano~\cite{pmbok-7}.
+    \item Rolling wave planning: il lavoro vicino si pianifica in dettaglio, quello futuro
+      ad alto livello; progressive elaboration: il piano si dettaglia man mano che
+      arrivano informazioni. La guida non fissa la lunghezza delle onde.
+  \end{itemize}
+\end{insintesi}

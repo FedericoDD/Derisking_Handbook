@@ -1,0 +1,77 @@
+% =============================================================================
+%  Appendice A -- Matrice delle fonti
+%  Proprietario: orchestratore. FILE GENERATO da notes/tools/appendici.py:
+%  non modificare a mano; rigenerare e ricompilare.
+% =============================================================================
+
+\chapter{Matrice delle fonti}
+\label{app:A}
+
+La \cref{tab:app-matrice} mostra quante volte ogni fonte è citata in ciascun
+capitolo. La matrice è ricavata in modo automatico dai comandi di citazione presenti nei
+file sorgente (script \texttt{notes/tools/appendici.py}): ogni chiave di ogni comando
+\verb|\cite| conta una volta. La colonna \enquote{Tipo} riporta il tipo di enunciato
+prevalente della fonte (\cref{tab:intro-tipi-enunciato}): \textsf{N} requisito normativo;
+\textsf{L} raccomandazione o linea guida; \textsf{P} pratica osservata; \textsf{A}
+affermazione aziendale o governativa. Le note fra parentesi indicano una fonte secondaria
+(\emph{sec.}), una bozza non corretta, una scansione verificata a vista o un romanzo
+(\cref{sec:intro-fonti}). Il trattino indica che la fonte non è citata nel capitolo.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{xltabular}{\textwidth}{@{}L{0.25\textwidth}L{0.075\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.033\textwidth}C{0.045\textwidth}@{}}
+  \caption{Matrice delle fonti: numero di citazioni per capitolo (colonne 1--12) e nelle appendici B e C. Generata dai sorgenti.}
+  \label{tab:app-matrice}\\
+  \toprule
+  \theadrow \thd{Chiave} & \thd{Tipo} & \thd{1} & \thd{2} & \thd{3} & \thd{4} & \thd{5} & \thd{6} & \thd{7} & \thd{8} & \thd{9} & \thd{10} & \thd{11} & \thd{12} & \thd{B--C} & \thd{Tot.} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \theadrow \thd{Chiave} & \thd{Tipo} & \thd{1} & \thd{2} & \thd{3} & \thd{4} & \thd{5} & \thd{6} & \thd{7} & \thd{8} & \thd{9} & \thd{10} & \thd{11} & \thd{12} & \thd{B--C} & \thd{Tot.} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{16}{r}{\footnotesize\itshape continua nella pagina seguente}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \texttt{nasa-seh-2016} \cite{nasa-seh-2016} & L & 6 & 12 & 79 & 50 & 39 & 16 & 17 & 16 & 11 & 24 & -- & 37 & 15 & 322 \\
+  \texttt{ecss-m-st-10c} \cite{ecss-m-st-10c} & N, L & 2 & 1 & 31 & 6 & 4 & 8 & 7 & 33 & 10 & 9 & -- & 18 & 14 & 143 \\
+  \texttt{ecss-e-hb-10-02a} \cite{ecss-e-hb-10-02a} & L & 2 & -- & -- & -- & -- & -- & 33 & -- & -- & -- & -- & 6 & 3 & 44 \\
+  \texttt{esa-pointing-hb} \cite{esa-pointing-hb} & L & -- & -- & -- & -- & 3 & -- & -- & -- & -- & 3 & -- & -- & -- & 6 \\
+  \texttt{boehm-2000-spiral} \cite{boehm-2000-spiral} & L & 1 & -- & -- & -- & -- & 37 & -- & -- & -- & -- & 1 & 3 & 1 & 43 \\
+  \texttt{infoq-2014-icsm} \cite{infoq-2014-icsm} & L (sec.) & -- & -- & -- & -- & -- & 8 & -- & -- & -- & -- & -- & -- & -- & 8 \\
+  \texttt{gao-nsiad-99-162} \cite{gao-nsiad-99-162} & P & -- & -- & -- & 39 & -- & -- & -- & -- & -- & -- & -- & -- & 4 & 43 \\
+  \texttt{gao-26-108457} \cite{gao-26-108457} & P & 1 & -- & -- & 18 & -- & 10 & -- & -- & -- & -- & -- & 7 & 5 & 41 \\
+  \texttt{gao-23-105868} \cite{gao-23-105868} & P & 1 & -- & -- & 11 & -- & -- & -- & -- & -- & -- & 32 & 22 & 4 & 70 \\
+  \texttt{gao-23-105868-hl} \cite{gao-23-105868-hl} & P & 2 & -- & -- & 1 & -- & -- & -- & -- & -- & -- & 5 & 2 & -- & 10 \\
+  \texttt{crs-r46925} \cite{crs-r46925} & P & 2 & 12 & -- & -- & -- & 2 & -- & -- & -- & -- & 15 & 5 & 2 & 38 \\
+  \texttt{crs-r41526} \cite{crs-r41526} & P & 1 & -- & -- & -- & -- & -- & -- & -- & -- & -- & 45 & 13 & 1 & 60 \\
+  \texttt{leach-1999-ccpm} \cite{leach-1999-ccpm} & L (sec.) & -- & -- & -- & -- & -- & -- & -- & 33 & -- & 4 & -- & 2 & -- & 39 \\
+  \texttt{lm-kelly-14} \cite{lm-kelly-14} & A & -- & -- & -- & -- & -- & -- & -- & -- & 8 & 1 & -- & 3 & -- & 12 \\
+  \texttt{sobek-1999-sbce} \cite{sobek-1999-sbce} & L, P & -- & -- & -- & -- & 34 & -- & -- & -- & -- & -- & -- & 3 & -- & 37 \\
+  \texttt{siemens-wp-se} \cite{siemens-wp-se} & A & -- & 6 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 6 \\
+  \texttt{siemens-mbse-ep1} \cite{siemens-mbse-ep1} & A & -- & 2 & -- & -- & -- & -- & -- & -- & -- & 1 & -- & -- & -- & 3 \\
+  \texttt{siemens-mbse-ep4} \cite{siemens-mbse-ep4} & A & -- & 3 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 3 \\
+  \texttt{siemens-cole-2024} \cite{siemens-cole-2024} & A & -- & 7 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 7 \\
+  \texttt{navalnews-2021} \cite{navalnews-2021} & A & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 12 & 2 & -- & 14 \\
+  \texttt{rheinmetall-2022} \cite{rheinmetall-2022} & A & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 15 & 3 & -- & 18 \\
+  \texttt{rheinmetall-2023} \cite{rheinmetall-2023} & A & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 11 & 3 & -- & 14 \\
+  \texttt{govuk-2022-dragonfire} \cite{govuk-2022-dragonfire} & A & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 11 & 4 & -- & 15 \\
+  \texttt{govuk-2024-dragonfire} \cite{govuk-2024-dragonfire} & A & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 10 & 4 & -- & 14 \\
+  \texttt{govuk-2025-dragonfire} \cite{govuk-2025-dragonfire} & A & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 7 & 1 & -- & 8 \\
+  \texttt{ultralytics-home} \cite{ultralytics-home} & A & -- & -- & -- & -- & -- & -- & -- & -- & 1 & -- & -- & -- & -- & 1 \\
+  \texttt{ultralytics-okrs} \cite{ultralytics-okrs} & A & -- & -- & -- & -- & -- & -- & -- & -- & 7 & 5 & -- & -- & -- & 12 \\
+  \texttt{ultralytics-product-dev} \cite{ultralytics-product-dev} & A & -- & -- & -- & 1 & -- & -- & -- & -- & 1 & 5 & -- & -- & 1 & 8 \\
+  \texttt{ultralytics-values} \cite{ultralytics-values} & A & -- & -- & -- & -- & -- & -- & -- & -- & 1 & -- & -- & -- & -- & 1 \\
+  \texttt{ultralytics-onboarding} \cite{ultralytics-onboarding} & A & -- & -- & -- & -- & -- & -- & -- & -- & 4 & -- & -- & -- & -- & 4 \\
+  \texttt{ultralytics-docs} & A & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & 0 \\
+  \texttt{bennett-lemoine-2014} \cite{bennett-lemoine-2014} & L (bozza) & 2 & 26 & -- & -- & -- & -- & -- & -- & -- & -- & -- & 3 & -- & 31 \\
+  \texttt{pmbok-7} \cite{pmbok-7} & L & 1 & 25 & 29 & -- & -- & 20 & -- & 36 & 19 & 21 & -- & 17 & 12 & 180 \\
+  \texttt{goldratt-1997-cc} \cite{goldratt-1997-cc} & romanzo & -- & -- & -- & -- & -- & -- & -- & 18 & -- & -- & -- & -- & -- & 18 \\
+  \texttt{boehm-2014-icsm} \cite{boehm-2014-icsm} & L & 1 & -- & -- & -- & -- & 20 & -- & -- & -- & -- & 1 & 1 & -- & 23 \\
+  \texttt{boehm-1986-spiral} \cite{boehm-1986-spiral} & L (scans.) & -- & -- & -- & -- & -- & 41 & -- & -- & -- & -- & -- & -- & -- & 41 \\
+\end{xltabular}
+\endgroup
+
+Fonti presenti in bibliografia ma non citate nel testo: \texttt{ultralytics-docs}. Non compaiono nella bibliografia stampata, che elenca solo le fonti citate.
+

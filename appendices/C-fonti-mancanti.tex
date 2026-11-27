@@ -1,0 +1,126 @@
+% =============================================================================
+%  Appendice C -- Fonti mancanti e questioni aperte
+%  Proprietario: orchestratore. FILE GENERATO da notes/tools/appendici.py:
+%  non modificare a mano; rigenerare e ricompilare.
+% =============================================================================
+
+\chapter{Fonti mancanti e questioni aperte}
+\label{app:C}
+
+Questa appendice raccoglie ciò che il manuale non può dire con le fonti della
+cartella. La \cref{tab:app-fonti-mancanti} riporta le lacune note, ciascuna con un
+identificativo stabile (G-nn) richiamato nel testo; la \cref{tab:app-marcatori} elenca i
+marcatori \TBD{}, \TBC{} e \TBW{} presenti nei capitoli, con il file e la riga in cui si
+trovano. Entrambe sono generate dai file di lavoro (\texttt{notes/gaps.md} e sorgenti
+\LaTeX) con lo script \texttt{notes/tools/appendici.py}. Le assenze dichiarate sono state
+controllate con ricerche sul testo delle fonti; una lacuna si chiude solo quando la fonte
+mancante entra nella cartella.
+
+\section{Lacune note}
+\label{sec:app-lacune}
+
+\begingroup\scriptsize\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}L{0.06\textwidth}L{0.15\textwidth}YL{0.11\textwidth}L{0.2\textwidth}@{}}
+  \caption{Lacune note: fonti mancanti o incomplete (da \texttt{notes/gaps.md}).}
+  \label{tab:app-fonti-mancanti}\\
+  \toprule
+  \theadrow \thd{ID} & \thd{Argomento} & \thd{Che cosa manca} & \thd{Dove serve} & \thd{Trattamento nel testo} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \theadrow \thd{ID} & \thd{Argomento} & \thd{Che cosa manca} & \thd{Dove serve} & \thd{Trattamento nel testo} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{5}{r}{\footnotesize\itshape continua nella pagina seguente}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  G-01 & VUCA & \textbf{Risolta (Aggiornamento 2)}: fonte \texttt{bennett-\allowbreak{}lemoine-\allowbreak{}2014} (Business Horizons 2014, bozza non corretta), usata nel cap. 2 (\texttt{sec:\allowbreak{}compl-\allowbreak{}vuca}) con dichiarazione di bozza. Restano assenti l'articolo HBR 2014 degli stessi autori e il rapporto di Whiteman (1998), citato da Bennett e Lemoine (p. 1, nota 1) per l'origine militare della sigla & cap. 2; glossario \texttt{vuca} & origine riportata solo come «secondo Bennett e Lemoine» \\
+  G-02 & PMBOK: \emph{rolling wave planning}, \emph{progressive elaboration} & \textbf{Risolta (Aggiornamento 2)}: \texttt{pmbok-\allowbreak{}7}, §2.3.7, p. 126 (Development approach and life cycle domain, \textbf{non} Planning domain) e glossario pp. 318, 323. Il PMBOK 7 non indica la lunghezza dell'orizzonte pianificato in dettaglio né quando aprire l'onda successiva & cap. 8 & citazioni brevi; riquadro «che cosa il PMBOK 7 non dice» \\
+  G-03 & Goldratt, \emph{Critical Chain} (1997) & \textbf{Risolta (Aggiornamento 2)}: \texttt{goldratt-\allowbreak{}1997-\allowbreak{}cc}. È un romanzo: nessuna definizione formale di project buffer, feeding buffer, student syndrome, solo battute e narrazione (pp. 54, 65, 67); le cifre di pp. 66–67 sono una negoziazione fra personaggi & cap. 8 & riquadri «dialogo e narrazione, non definizione formale»; Leach resta come articolo secondario \\
+  G-04 & Margini e riserve di schedula in ambito ECSS & ECSS-M-ST-10C non tratta margini o \emph{contingency} di schedula; rimanda a ECSS-M-ST-60 (gestione di costi e schedula, Annex A <7>, p. 36), non presente & cap. 8, 10 & nessuna affermazione ECSS sui buffer; citare solo ciò che c'è \\
+  G-05 & NASA \emph{Expanded Guidance for Systems Engineering} & Richiamata dal SEH per i dettagli su TPM (§6.7.2.6.2, p. 62), sul rischio e sui metodi di dettaglio di decision analysis (§6.8.2: trade studies, cost-benefit, influence diagrams, decision trees, AHP, Borda, utility; SEH p. 170): non presente & cap. 5, 6, 10 & limitarsi al testo del SEH; \texttt{\textbackslash{}TBW} nel cap. 5 \\
+  G-06 & Norme, direttive e manuali richiamati ma assenti & ECSS-M-ST-10-01 (revisioni), ECSS-M-ST-40, ECSS-M-ST-80 (rischio), ECSS-E-ST-10-02C (verifica: gli «shall» citati dall'HB-10-02A a p. 27; Tab. 5-1 riprodotta a p. 25), ECSS-E-ST-10-03 (prove; richiamata nella definizione di PFM, p. 30), ECSS-E-TM-10-21A (modellazione e simulazione, pp. 31, 39), ECSS-S-ST-00-01 (glossario ECSS: definizioni dei modelli, p. 27, e \textbf{definizione ECSS di tailoring}); NASA NPR 7120.5 (anche le appendici sui gate products), NPR 7120.8 (ricerca e tecnologia), NPR 7123.1 (criteri delle revisioni, Tab. G-1…G-16; TRL software), NPR 8000.4, NPR 8705.4 (classificazione del rischio dei payload, base dei criteri di tailoring, SEH §3.11.2, p. 34); NASA/SP-2011-3422 (\emph{Risk Management Handbook}) e NASA/SP-2010-576 (\emph{RIDM Handbook}), richiamati dal SEH (§6.4, pp. 138, 142–143) & cap. 3, 6, 7 & citare solo come «richiamata da …», senza contenuto; \texttt{\textbackslash{}TBW\allowbreak{}[definizione ECSS di tailoring]} in \texttt{sec:\allowbreak{}ciclo-\allowbreak{}tailoring-\allowbreak{}ecss} \\
+  G-07 & Libro ICSM e Boehm 1988 (IEEE Computer 21(5)) & \textbf{In parte risolta (Aggiornamento 2)}: estratto di 62 pagine del libro ICSM (\texttt{boehm-\allowbreak{}2014-\allowbreak{}icsm}) e versione 1986 del modello a spirale (\texttt{boehm-\allowbreak{}1986-\allowbreak{}spiral}). Mancano: i capitoli 1, 2, 4 e 15 e le tabelle 11.3 e 12-1 del libro (l'estratto contiene solo il cap. 3, pp. 81–96, più risguardi, prefazione, prologo e indice analitico; del cap. 4 c'è solo il titolo nell'indice, p. x); l'articolo IEEE Computer 1988, che il libro (p. xxi) indica come pubblicazione formale del modello. Lo scenario RPV del cap. 3 è dichiarato ipotetico dagli autori (p. 84) & cap. 6 & InfoQ solo per ciò che l'estratto non copre (motivazioni dei principi, cinque modi di trattare il rischio, caso della pompa per infusione), dichiarato secondario \\
+  G-08 & Siemens, \emph{The application of MBSE}, ep. 10 & URL non valido; non scaricato (README-fonti) & cap. 2 & non citare \\
+  G-09 & Leach 1999: dati bibliografici & Il file è un preprint: non riporta rivista né anno di pubblicazione (\textcopyright{} Advanced Projects Institute 1997 e 2000; metadati PDF «PMJOURN\_R7»). \textbf{Numerazione risolta il 25/11/2026}: pagina stampata = PDF $-$ 1 (registro §0.2, \texttt{trova.\allowbreak{}py}) & bibliografia & \texttt{note} della voce; i capitoli citano la pagina stampata \\
+  G-10 & CRS R41526: autore & La copia HTML (everycrsreport) non riporta l'autore. CRS R46925 (p. 19, nota 99) attribuisce il rapporto R41526 a Ronald O'Rourke, senza indicarne la versione (attribuzione di seconda mano) & bibliografia & voce con autore istituzionale CRS e attribuzione nel campo \texttt{note} \\
+  G-11 & NASA SEH: data di pubblicazione & Il file riporta solo l'identificativo SP-2016-6105 Rev2 (che sostituisce la Rev 1 del dicembre 2007), senza data esplicita & bibliografia & data omessa, dichiarata nel campo \texttt{note} \\
+  G-12 & Kelly's 14 Rules: numerazione e titolo & Presenti solo come grafica; testo estratto senza numeri. Ricostruiti a vista in \texttt{lm-\allowbreak{}kelly-\allowbreak{}14.\allowbreak{}numerata.\allowbreak{}txt}. Data del poster non riportata & cap. 9 & citare la regola con il numero solo da quel file \\
+  G-13 & GAO: cambio di nome & GAO/NSIAD-99-162 è del \emph{General Accounting Office}, i rapporti 2023 e 2026 del \emph{Government Accountability Office}; la data del cambio non è nelle fonti & glossario \texttt{gao} & non datare il cambio \\
+  G-14 & Rapporto GAO del 1998 sui \emph{knowledge point} & GAO/NSIAD-98-56, citato da GAO/NSIAD-99-162 (p. 13), non presente. Nella Fig. 1.1 (p. 13) la posizione del «Product launch» rispetto ai knowledge point non è leggibile con certezza dal testo estratto & cap. 4 & dire «come riportato da GAO/NSIAD-99-162» \\
+  G-15 & Fonte della Fig. 2.5-1 del NASA SEH & Il testo (p. 12) la attribuisce alla Defense Acquisition University; la didascalia (p. 13) dice «Adapted from INCOSE-TP-2003-002-04, 2015». Nessuna delle due fonti è presente. I numeri della figura oltre a 15\% e 75\% non sono commentati nel testo e non sono usati & cap. 3 & entrambe le provenienze dichiarate nel riquadro attenzione di \texttt{sec:\allowbreak{}ciclo-\allowbreak{}costi} \\
+  G-16 & Trasferibilità delle pratiche software all'hardware & Due fonti ne parlano (Boehm 1986, §4.1, p. 22; ICSM §3.4, p. 92), ma nessuna documenta con dati un caso hardware condotto a spirale; nessuna confronta Ultralytics con lo sviluppo hardware; nessuna mette in relazione i traguardi di Boehm (LCO, LCA, IOC) con SRR, PDR, KDP, PRR & cap. 6, 9, 10, 12; app. B & riquadro \texttt{attenzione} come analisi degli autori (regola 9), con filo DEW (CRS R46925, pp. 9–10); nessuna tabella di corrispondenza Boehm–revisioni \\
+  G-17 & ESA Pointing Error Engineering Handbook: URL & URL non riportato nella cartella delle fonti & bibliografia & campo \texttt{url} omesso, dichiarato nel campo \texttt{note} \\
+  G-18 & Dettagli tecnici e dati di prova dei casi di studio & Rheinmetall, Naval News e gov.uk non riportano dati di progetto verificabili in modo indipendente (sottosistemi, budget di prova), né criteri di successo, dati quantitativi o problemi incontrati (capacità di DragonFire «classified»); CRS R41526 riporta a sua volta dichiarazioni della Navy e della stampa & cap. 11, 12 & solo fatti datati, attribuiti alla fonte (regola 4) \\
+  G-19 & Definizione di «derisking» & Nessuna fonte nella cartella usa il termine «derisking» o «de-risk» (ricerca su tutti i \texttt{notes/\allowbreak{}sources/\allowbreak{}*.\allowbreak{}txt}, ripetuta il 25/11/2026: 0 file) & cap. 1 & usato come termine del documento, spiegato con concetti che hanno fonte; nessuna definizione attribuita alle istituzioni \\
+  G-20 & MVP: due accezioni & GAO-26-108457 (MVP come insieme iniziale di capacità su cui il DOD itera) e Ultralytics («Release 80\% solution fast») usano la sigla in modi diversi; nessuna fonte li mette in relazione & cap. 4, 10, 11 & non fondere (regola 3) \\
+  G-21 & Figure ECSS-M-ST-10C 4-3 e 4-4 & Il ciclo di vita tipico (Fig. 4-3, p. 19) e il ciclo delle revisioni (Fig. 4-4, p. 21) sono immagini: il testo estratto non ne riporta il contenuto & cap. 3 & citate solo per titolo; il contenuto è preso dal testo di §4.4.1 \\
+  G-22 & Fonte primaria della frase «lab vs tactical» & Breaking Defense, 16/05/2024 (CRS R46925, nota 54) non è nella cartella & cap. 2 & frase attribuita a «funzionari citati dal CRS» \\
+  G-23 & NASA TRA Handbook, metodo AD2, TRL software & Il SEH (App. G, p. 206) dice che l'appendice sarà sostituita da un «NASA TRA Handbook (in work)»; definisce la AD2 (glossario p. 176; App. G p. 207) ma non ne descrive il metodo; le definizioni dei TRL software sono nella NPR 7123.1 (App. G, p. 211), assente & cap. 4 & \texttt{\textbackslash{}TBW\allowbreak{}[metodo AD2 e TRL software:\allowbreak{} fonti non presenti nella cartella]} \\
+  G-24 & Guide DOD e GAO su maturità e prototipazione & Note solo di seconda mano: GAO-20-48G \emph{Technology Readiness Assessment Guide} (GAO-26-108457, p. 22, nota 45); DOD \emph{Technology Readiness Assessment Guidebook} (feb. 2025; nota 47, definizione di tecnologia critica); DOD \emph{Prototyping Guidebook} v2.0 (nov. 2019) e v3.0 (2022), riportate da GAO-23-105868 (p. 7, nota 9; pp. 10, 23–24, nota 26) & cap. 4, 11, 12 & «secondo il GAO, la guida…» (fonte secondaria) \\
+  G-25 & Boehm 1986: testo non estraibile & Il PDF \texttt{boehm-\allowbreak{}spiral.\allowbreak{}pdf} è una scansione con strato di testo illeggibile e sul sistema non c'è un OCR: nessuna ricerca automatica possibile & cap. 6 & verifica a vista sulle pagine rasterizzate (\texttt{notes/\allowbreak{}sources/\allowbreak{}boehm-\allowbreak{}1986-\allowbreak{}spiral-\allowbreak{}pagine/\allowbreak{}}); 54 citazioni verificate a vista (log g3) \\
+  G-26 & Cause del riscontro negativo sul DE M-SHORAD & CRS R46925 (p. 10) riporta il giudizio iniziale dei soldati («not overwhelmingly positive») e la frase dei funzionari sul laboratorio e l'ambiente tattico, non le cause; la fonte primaria (Breaking Defense, nota 54) non è nella cartella & cap. 2 (\texttt{sec:\allowbreak{}compl-\allowbreak{}vuca-\allowbreak{}dew}), 12 & \texttt{\textbackslash{}TBC\allowbreak{}[cause del riscontro negativo…]} \\
+  G-27 & Soglia di TRL per un progetto critico di piccola dimensione & Le fonti danno soglie solo per NASA (TRL 6 per integrare una tecnologia in un processo SE), AFRL/DOD (TRL 6–7), aziende commerciali esaminate dal GAO (TRL 8), GAO 2026 (TRL 7; satelliti TRL 6). Nessuna fonte indica una soglia per un piccolo progetto industriale & cap. 4, 12 & \texttt{\textbackslash{}TBC\allowbreak{}[soglia di TRL …:\allowbreak{} nessuna fonte nella cartella]} \\
+  G-28 & SBCE con tecnologie immature; costo delle alternative hardware in parallelo & Sobek, Ward e Liker dichiarano di studiare «a mature product using proven technology» (sez. «Related Research»); nessuna fonte quantifica il costo di mantenere alternative hardware in parallelo & cap. 5 & riquadro \texttt{attenzione} come analisi degli autori; \texttt{\textbackslash{}TBC} \\
+  G-29 & Studi GAO di origine sullo sviluppo iterativo & GAO-23-106222 (\emph{Iterative Cycles Enable Rapid Delivery…}, 27/07/2023) e GAO-25-107130 (17/09/2025), richiamati da GAO-26-108457 (p. 8, nota 21; p. 9, nota 22): non presenti & cap. 6 & si cita solo il riassunto in GAO-26-108457 \\
+  G-30 & Figure 46 e 47 di GAO-26-108457 & Cicli di progetto–validazione–produzione e principi chiave (App. III, pp. 216–217) sono immagini: nessun testo estraibile & cap. 6 & dichiarate non riportate \\
+  G-31 & Corrispondenza modelli ECSS $\leftrightarrow$ tipi di hardware NASA & Nessuna fonte confronta i due vocabolari & cap. 7, app. B & \texttt{tab:\allowbreak{}modelli-\allowbreak{}ecss-\allowbreak{}nasa} marcata «corrispondenza indicativa» e «analisi degli autori» \\
+  G-32 & Filosofia dei modelli fuori dal volo spaziale & ECSS-E-HB-10-02A dichiara le linee guida «relevant mainly to flight elements» (p. 28); nessuna fonte tratta la filosofia dei modelli per sistemi terrestri o navali, compresi i dimostratori DEW & cap. 7, 11, 12 & nessuna estensione nel testo; nel cap. 12 l'uso per un dimostratore è analisi degli autori \\
+  G-33 & PMBOK 7: esiti dei domini non estratti & Fig. 2-13 (p. 128) e Tab. 2-6 (p. 143) del Planning domain, Tab. 2-3 (p. 110) del Team domain, Tab. 2-9 (p. 184) del Measurement domain sono immagini senza testo nel file della cartella & cap. 8, 9, 10 & non riportati \\
+  G-34 & PMBOK 7 senza «buffer» e «long lead» & 0 occorrenze di «buffer» e di «long lead»/«long-lead» (grep, 25/11/2026); la guida parla di riserve (§2.4.2.4) e di lead time dei materiali (§2.4.5) & cap. 8 & nessuna equivalenza con la CCPM \\
+  G-35 & Filo DEW nei capitoli 8–10 & Le fonti DEW della cartella (CRS, GAO-23-105868, Rheinmetall, gov.uk) non contengono passi su piani, buffer, squadre o metriche di progetto & cap. 8, 9, 10 & solo un rimando al cap. 11; nessun esempio DEW inventato \\
+  G-36 & LaWS dopo il 2015 & Nessuna fonte dice se il programma di record (previsto «in the FY2018 time frame») e la IOC (FY2020 o FY2021) si siano realizzati; CRS R46925 cita solo l'installazione 2014 sulla Ponce e i programmi successivi & cap. 11, 12 & «Le fonti della cartella non dicono se queste previsioni si siano realizzate» \\
+  G-37 & Rheinmetall–MBDA: date intermedie e seguito & Date del collaudo in fabbrica a Unterlüß e dell'installazione a Kiel non riportate (Rheinmetall 2022); il comunicato 2023 dà solo «June 2022» per l'integrazione a bordo. Nessuna fonte sul seguito dopo settembre 2023 & cap. 11, 12 & «data non riportata» \\
+  G-38 & DragonFire: piano originale e date delle prove & Nessuna fonte riporta la data prevista in origine (base di «five years faster than originally planned»); i comunicati non datano le prove (solo la pubblicazione); non dicono se il poligono delle Ebridi sia a terra o in mare & cap. 11, 12 & riquadro \texttt{attenzione}; «pubblicazione:» nelle tabelle \\
+  G-39 & «Minimum Deployable Capability» & Usata in govuk-2025-dragonfire (frase di un dirigente di Leonardo UK), mai definita; rischio di confusione con MVP (G-20) & cap. 11, 12 & nessuna definizione; rimando a G-20 \\
+  G-40 & Programmi esaminati da GAO-23-105868 & Il rapporto non nomina i sette programmi esaminati: i suoi esempi (per esempio «eight prototypes … starting in 2020», p. 30) non si possono collegare a LaWS, ODIN o HELIOS & cap. 11, 12 & nessun collegamento scritto \\
+  G-41 & DE M-SHORAD dopo febbraio 2024 & Esito della valutazione dei soldati e decisione successiva non riportati (CRS R46925 è aggiornato all'11/07/2024) & cap. 11, 12 & solo fatti fino a febbraio 2024 \\
+  G-42 & Fonti citate da Boehm 1986 & USAF Scientific Advisory Board, \emph{Report on the High Cost and Risk of Mission-Critical Software} (dic. 1983), citato da Boehm 1986 (p. 23): assente & cap. 6 & nessun contenuto oltre a quello riportato da Boehm \\
+  G-43 & Definizioni formali di complessità e di incertezza & Nessuna fonte della cartella dà una definizione formale di complessità di un sistema (Siemens la descrive; il NASA SEH la usa come condizione, §6.8.1.1, p. 166, e come criterio di tailoring, §3.11.2, p. 35) né di incertezza al di fuori di VUCA e PMBOK (Bennett e Lemoine, p. 3; PMBOK 7, §2.8, p. 186) & cap. 1, 2 & nessuna definizione generale; si usano le definizioni di Bennett e Lemoine e del PMBOK 7, ciascuna con la sua fonte \\
+\end{xltabular}
+\endgroup
+
+\section{Marcatori nel testo}
+\label{sec:app-marcatori}
+
+Ogni marcatore segnala un punto in cui il testo dipende da una fonte che manca o da
+un dato da confermare. Il motivo è riportato come scritto nel sorgente; per i marcatori
+con identificativo, materiale necessario e dove cercarlo sono nel registro dei punti aperti
+(\cref{app:D}). Sono esclusi gli
+esempi senza motivo della guida alla lettura e del \cref{cap:introduzione}, che illustrano
+l'uso dei marcatori.
+
+\begingroup\scriptsize\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}L{0.3\textwidth}L{0.05\textwidth}L{0.06\textwidth}Y@{}}
+  \caption{Marcatori \TBD{}, \TBC{} e \TBW{} presenti nei sorgenti, con file e riga.}
+  \label{tab:app-marcatori}\\
+  \toprule
+  \theadrow \thd{File} & \thd{Riga} & \thd{Tipo} & \thd{Motivo} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \theadrow \thd{File} & \thd{Riga} & \thd{Tipo} & \thd{Motivo} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{4}{r}{\footnotesize\itshape continua nella pagina seguente}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \texttt{chapters/\allowbreak{}02-\allowbreak{}complessita-\allowbreak{}incertezza.\allowbreak{}tex} & 744 & TBC & cause del riscontro negativo sul DE M-SHORAD: non riportate dal CRS né da altre fonti della cartella \\
+  \texttt{chapters/\allowbreak{}03-\allowbreak{}ciclo-\allowbreak{}di-\allowbreak{}vita-\allowbreak{}fasi.\allowbreak{}tex} & 860 & TBW & definizione ECSS di tailoring: ECSS-S-ST-00-01 non presente nella cartella delle fonti \\
+  \texttt{chapters/\allowbreak{}04-\allowbreak{}maturita-\allowbreak{}tecnologica.\allowbreak{}tex} & 332 & TBW & metodo AD2 e TRL software: fonti non presenti nella cartella \\
+  \texttt{chapters/\allowbreak{}04-\allowbreak{}maturita-\allowbreak{}tecnologica.\allowbreak{}tex} & 876 & TBC & soglia di TRL per l'avvio dello sviluppo in un progetto critico fuori dai contesti NASA, DOD e GAO citati: nessuna fonte nella cartella \\
+  \texttt{chapters/\allowbreak{}05-\allowbreak{}trade-\allowbreak{}off-\allowbreak{}set-\allowbreak{}based.\allowbreak{}tex} & 270 & TBW & metodi di dettaglio di decision analysis: NASA Expanded Guidance non disponibile \\
+  \texttt{chapters/\allowbreak{}05-\allowbreak{}trade-\allowbreak{}off-\allowbreak{}set-\allowbreak{}based.\allowbreak{}tex} & 592 & TBC & costo delle alternative parallele in hardware a basso TRL: nessuna fonte nella cartella \\
+  \texttt{chapters/\allowbreak{}12-\allowbreak{}checklist-\allowbreak{}pre-\allowbreak{}fase-\allowbreak{}a.\allowbreak{}tex} & 154 & TBW & \texttt{Q-12-001}: definizione ECSS di \emph{tailoring}: il glossario ECSS non è nella cartella (lacuna G-06) \\
+  \texttt{chapters/\allowbreak{}12-\allowbreak{}checklist-\allowbreak{}pre-\allowbreak{}fase-\allowbreak{}a.\allowbreak{}tex} & 201 & TBC & \texttt{Q-12-002}: soglia di TRL per l'avvio dello sviluppo fuori dai contesti NASA, DOD e GAO: nessuna fonte nella cartella (lacuna G-27) \\
+  \texttt{chapters/\allowbreak{}12-\allowbreak{}checklist-\allowbreak{}pre-\allowbreak{}fase-\allowbreak{}a.\allowbreak{}tex} & 258 & TBC & \texttt{Q-12-003}: costo delle alternative hardware in parallelo: nessuna fonte nella cartella (lacuna G-28) \\
+  \texttt{chapters/\allowbreak{}12-\allowbreak{}checklist-\allowbreak{}pre-\allowbreak{}fase-\allowbreak{}a.\allowbreak{}tex} & 569 & TBC & \texttt{Q-12-004}: cause del riscontro negativo sul DE M-SHORAD: non riportate dal CRS né da altre fonti della cartella (lacuna G-26) \\
+  \texttt{frontmatter/\allowbreak{}document-\allowbreak{}control.\allowbreak{}tex} & 21 & TBC & \texttt{Q-FR-001}: codice del documento PM-HB-0001 da confermare \\
+  \texttt{config/\allowbreak{}metadata.\allowbreak{}tex} & 11 & TBC & codice da confermare: punto aperto Q-FR-001 (frontmatter/document-control.tex) (dal commento del sorgente) \\
+\end{xltabular}
+\endgroup
+

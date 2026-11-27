@@ -1,0 +1,245 @@
+TITLE: Welcome to the Ultralytics Handbook 🚀
+
+Skip to main content
+
+Ultralytics YOLO27: Join the waitlist. Coming soon. Join the waitlist.
+
+Search...
+
+Welcome
+
+Introduction
+
+Mission & Values
+
+Finance
+
+Tools
+
+People & Benefits
+
+Workflows
+
+Community
+
+Goals & OKRs
+
+FAQ
+
+Legal
+
+Security
+
+Get Started
+
+Annotate, train and deploy YOLO models in one click.
+
+Cloud training
+
+Dataset annotation
+
+One-click inference
+
+$25 free creditswith work email
+
+Get StartedSign in
+
+LoadingPlease wait
+
+Toggle Sidebar
+
+Handbook
+
+Select languageGitHub repository
+
+Switch appsGet Started
+
+# Welcome to the Ultralytics Handbook 🚀
+
+Welcome to the Ultralytics Handbook - your comprehensive guide to our company's mission, vision, values, and operational practices. This handbook provides essential insights and resources for team members, collaborators, and our global community.
+
+Living Document
+
+This handbook evolves with our company, serving as both a practical resource and a philosophical guide to our culture and operations.
+
+## New to Ultralytics? Start Here ✨#
+
+Essential ReadingGetting Set Up
+
+Introduction
+
+Overview of this handbook and how to use it
+
+Onboarding
+
+Your first 90 days at Ultralytics
+
+Mission & Values
+
+What drives us forward
+
+Hardware Policy
+
+Equipment setup and refresh cycles
+
+Software Policy
+
+Approved tools and request process
+
+## Quick Reference 🔗#
+
+### People & Benefits 💰#
+
+Onboarding Guide
+
+First 90 days roadmap
+
+PTO Policy
+
+25 days annual leave + unlimited sick
+
+Finance Overview
+
+Reimbursements and expenses
+
+Travel Policy
+
+Per diem rates and booking
+
+Relocation Policy
+
+$10K for onsite collaboration moves
+
+Referral Bonus
+
+$5K for successful referrals
+
+### Development & Workflows ⚙️#
+
+Development Guide
+
+PR process, CLA, coding standards
+
+CI/Testing
+
+Running tests and quality checks
+
+Documentation
+
+Writing and maintaining docs
+
+Product Development
+
+Feature planning and releases
+
+### Community & Support 🌍#
+
+Community Engagement
+
+Discord, GitHub, social media
+
+How to Contribute
+
+Complete contribution guide
+
+Development Team
+
+Contact directory
+
+FAQ
+
+Common questions answered
+
+### Goals & Strategy 🎯#
+
+Company Goals
+
+Strategic priorities and KPIs
+
+OKRs
+
+Quarterly objectives framework
+
+Product Roadmap
+
+Public feature roadmap
+
+### Legal & Compliance ⚖️#
+
+Legal Team
+
+Services and contact info
+
+Code of Conduct
+
+Ethics and standards
+
+Security Team
+
+Security and compliance
+
+ISMS
+
+Information security management
+
+Security Requirements
+
+Employee obligations
+
+## Contact Information 📞#
+
+Need Help?
+
+Technical SupportFinanceLegalSecurityPeople
+
+Slack: #help-it
+
+### Important Resources#
+
+Trust Center
+
+Security documentation and certifications
+
+Ultralytics Website
+
+Company information
+
+YOLO Documentation
+
+Technical documentation
+
+GitHub Repository
+
+This handbook's source
+
+## Contributing to This Handbook 📝#
+
+This handbook is maintained as an open resource. If you find errors, have suggestions, or want to improve content:
+
+Visit our GitHub repository
+
+Submit a pull request with your improvements
+
+Follow the contribution guidelines in the repository
+
+Make an Impact
+
+Your contributions help improve the experience for everyone at Ultralytics. Whether it's fixing a typo or adding a new section, every improvement counts!
+
+Contributors
+
+glenn-jocher13laodouya2Anastasiia2pderrenger1kayselmecnun1
+
+Created Aug 27, 2025Updated 3 weeks ago
+
+Next
+
+Handbook Introduction
+
+On This Page
+
+New to Ultralytics? Start Here ✨Quick Reference 🔗People & Benefits 💰Development & Workflows ⚙️Community & Support 🌍Goals & Strategy 🎯Legal & Compliance ⚖️Contact Information 📞Important ResourcesContributing to This Handbook 📝
+
+Cookies help us see which docs, models, and features you find useful, so we can keep improving them. Choose what you share in Cookie settings, or read our Privacy Policy.
+
+RejectAccept

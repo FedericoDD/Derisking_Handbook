@@ -1,0 +1,904 @@
+% =============================================================================
+%  Maturità tecnologica
+%  Proprietario: gruppo [04+05]. Vedi notes/registro.md per concetti, fonti e label.
+%  Verifica delle affermazioni: notes/g2-verifica.md
+% =============================================================================
+\chapter{Maturità tecnologica}
+\label{cap:maturita-tecnologica}
+
+\chapterintro{Secondo il manuale della NASA, la scarsa comprensione della maturità di una
+tecnologia nuova è un fattore dominante dell'incertezza all'inizio di un progetto
+\cite[App.~G, §G.1, p.~206]{nasa-seh-2016}. Questo capitolo spiega come la misurano e come la governano tre punti di vista
+diversi: la scala \gls{trl} e la valutazione tecnologica del manuale di ingegneria dei
+sistemi della \gls{nasa}; le pratiche osservate e le raccomandazioni del \gls{gao} sui
+programmi d'arma, dal 1999 al 2026; la collocazione delle tecnologie critiche nelle fasi
+\gls{ecss}. L'ultimo paragrafo riguarda il passaggio dal prototipo al programma, dove molte
+tecnologie si fermano.}
+
+% -----------------------------------------------------------------------------
+\section{Perché la maturità tecnologica conta}
+\label{sec:maturita-perche}
+
+Il \emph{NASA Systems Engineering Handbook} (SEH) apre l'appendice dedicata alla
+valutazione tecnologica con una constatazione: l'inserimento di una tecnologia
+\eng{technology infusion} produce spesso slittamenti di schedula, superamenti di costo e,
+a volte, cancellazioni o fallimenti \cite[App.~G, §G.1, p.~206]{nasa-seh-2016}.
+Secondo il SEH molte di queste cause dipendono dal grado di incertezza all'inizio del
+progetto. Un fattore dominante di questa incertezza è la scarsa comprensione della maturità
+della tecnologia necessaria e delle riserve di costo e di tempo che servono per portarla
+fino alla qualifica \cite[App.~G, §G.1, p.~206]{nasa-seh-2016}.
+
+\begin{concettochiave}{L'incertezza tecnologica si riduce, non si elimina}
+Il SEH lo dice in modo esplicito:
+\testooriginale{Although this uncertainty cannot be eliminated, it can be substantially
+reduced through the early application of good systems engineering practices focused on
+understanding the technological requirements; the maturity of the required technology; and
+the technological advancement required to meet program/project goals, objectives, and
+requirements.}
+\traduzione Questa incertezza non si può eliminare, ma si può ridurre in modo sostanziale
+applicando presto buone pratiche di ingegneria dei sistemi, centrate sulla comprensione dei
+requisiti tecnologici, della maturità della tecnologia necessaria e del progresso tecnologico
+richiesto per raggiungere gli obiettivi e i requisiti del programma o del progetto.
+\par\smallskip\hfill{\footnotesize\color{guideframe}\textit{Fonte: NASA SEH, App.~G, §G.1,
+p.~206~\cite[p.~206]{nasa-seh-2016}}}
+\end{concettochiave}
+
+Il SEH aggiunge un'avvertenza sui sistemi già usati in passato \eng{heritage}. Anche
+adattare un sistema esistente a una nuova architettura o a un nuovo ambiente richiede spesso
+un avanzamento tecnologico. Se non se ne tiene conto, alcuni passi chiave dello sviluppo
+vengono trascurati \cite[App.~G, §G.1, p.~206]{nasa-seh-2016}.
+
+Anche la norma ECSS-M-ST-10C tratta la disponibilità delle tecnologie come un elemento della
+pianificazione. Cliente e fornitore valutano insieme se il sapere scientifico e la tecnologia
+necessari sono disponibili. Il risultato di questa valutazione \enquote{can be a significant
+cost and schedule driver}: può essere un fattore importante di costo e di schedula, ed è un
+ingresso alla valutazione dei rischi tecnici e programmatici
+\cite[§4.1.3, p.~13]{ecss-m-st-10c}. La clausola~4 della norma, in cui si trova questo
+passaggio, è descrittiva: non contiene requisiti \enquote{shall}
+(\cref{sec:maturita-ecss}).
+
+Il \gls{gao}, nel rapporto GAO/NSIAD-99-162, riporta una stima attribuita a esperti
+dell'industria: risolvere i problemi tecnologici prima dell'inizio dello sviluppo del
+prodotto porta a risparmi dieci volte maggiori rispetto a correggerli dopo
+\cite[p.~12]{gao-nsiad-99-162}. Il dato non è una misura del GAO: è una stima di terzi
+riportata dal GAO, che a p.~14 la ripete come \enquote{10-fold savings}
+\cite[p.~14]{gao-nsiad-99-162}.
+
+\richiamo{cap:ciclo-di-vita-fasi}{La relazione fra decisioni prese presto e costi del ciclo
+di vita (la figura dei costi \enquote{locked in} del SEH) è trattata nel capitolo sul ciclo
+di vita.}
+
+\begin{perchinizia}[Maturità di una tecnologia]
+Una tecnologia è \enquote{matura} quando è già stata dimostrata in condizioni vicine a
+quelle in cui la useremo. Il SEH descrive il livello di maturità come la storia delle
+prestazioni dimostrate da un sistema, un sottosistema o un componente rispetto a una scala
+di livelli \cite[App.~G, §G.4, p.~210]{nasa-seh-2016}. In pratica la domanda è: \emph{che
+cosa è stato dimostrato, e in quali condizioni?} \cite[App.~G, §G.4,
+p.~210]{nasa-seh-2016}. Un'idea su carta e un apparato che ha già funzionato sul campo hanno
+maturità molto diverse, anche se la tecnologia di base è la stessa.
+\end{perchinizia}
+
+% -----------------------------------------------------------------------------
+\section{La scala TRL secondo la NASA}
+\label{sec:maturita-trl-nasa}
+
+\begin{definizione}{Livello di maturità tecnologica (ingl.\
+  \emph{Technology Readiness Level}, TRL)}{NASA SEH, App.~B (glossario),
+  p.~195~\cite[p.~195]{nasa-seh-2016}}
+\label{def:maturita-trl}
+\testooriginale{Provides a scale against which to measure the maturity of a technology.
+TRLs range from 1, basic technology research, to 9, systems test, launch, and operations.
+Typically, a TRL of 6 (i.e., technology demonstrated in a relevant environment) is required
+for a technology to be integrated into an SE process.}
+\traduzione Fornisce una scala con cui misurare la maturità di una tecnologia. I TRL vanno da
+1, ricerca tecnologica di base, a 9, prova del sistema, lancio e operazioni. Di norma è
+richiesto un TRL~6 (cioè una tecnologia dimostrata in un ambiente rilevante) perché una
+tecnologia sia integrata in un processo di ingegneria dei sistemi.
+\end{definizione}
+
+Nell'appendice~G il SEH precisa che un \gls{trl} è, alla base, una descrizione della storia
+delle prestazioni di un sistema, sottosistema o componente rispetto a una serie di livelli
+descritti per la prima volta presso la sede centrale della NASA negli anni Ottanta
+\cite[App.~G, §G.4, p.~210]{nasa-seh-2016}. Il TRL descrive lo stato di una tecnologia e
+fornisce la base da cui si misura la maturità e si definisce l'avanzamento richiesto
+\cite[App.~G, §G.4, p.~210]{nasa-seh-2016}. I nove livelli sono riportati nella
+Fig.~G.4-1 del SEH \cite[p.~211]{nasa-seh-2016} e nella \cref{tab:maturita-trl}.
+
+Il SEH insiste sul fatto che stabilire il TRL viene prima di tutto il resto:
+\begin{quote}\foreignlanguage{english}{\enquote{It is impossible to understand the magnitude
+and scope of a development program without having a clear understanding of the baseline
+technological maturity of all elements of the system. Establishing the TRL is a vital first
+step on the way to a successful program.}}~\cite[App.~G, §G.4, p.~210]{nasa-seh-2016}
+\end{quote}
+È impossibile capire dimensione e portata di un programma di sviluppo senza conoscere la
+maturità di partenza di tutti gli elementi del sistema. Stabilire il TRL è un primo passo
+essenziale.
+
+\subsection{Assegnare un TRL: tre difficoltà}
+\label{sec:maturita-trl-assegnare}
+
+Le descrizioni dei livelli sembrano semplici. Il SEH avverte che i problemi nascono quando si
+prova ad assegnarli \cite[App.~G, §G.4, p.~210]{nasa-seh-2016}. Le difficoltà indicate sono
+tre.
+
+\begin{description}
+  \item[La terminologia.] Tutti sanno che cos'è un \emph{breadboard}, ma non tutti lo
+        definiscono allo stesso modo; e che cosa sia un \enquote{ambiente rilevante}
+        \eng{relevant environment} dipende dall'applicazione
+        \cite[App.~G, §G.4, p.~210]{nasa-seh-2016}. Il primo passo è quindi definire i
+        termini e usare definizioni coerenti per tutta la durata del programma o del
+        progetto \cite[App.~G, §G.4, p.~211]{nasa-seh-2016}.
+  \item[I giudizi.] Anche con definizioni chiare servono valutazioni di esperienza, per
+        esempio per decidere se un elemento è abbastanza vicino a un prototipo da essere
+        considerato tale. Descrivere ciò che è stato fatto in termini di forma, adattamento e
+        funzione \eng{form, fit, and function} aiuta a quantificare questi giudizi
+        \cite[App.~G, §G.4, p.~211]{nasa-seh-2016}.
+  \item[Chi valuta.] Serve un gruppo di valutazione equilibrato ed esperto. I membri non
+        devono essere per forza esperti di disciplina: la competenza principale richiesta è
+        che l'ingegnere di sistema o l'utente conosca lo stato dell'arte delle applicazioni
+        \cite[App.~G, §G.4, p.~212]{nasa-seh-2016}.
+\end{description}
+
+\richiamo{sec:modelli-nasa}{Breadboard, brassboard, prototipo e unità ingegneristica sono
+definiti nel capitolo sulla filosofia dei modelli.}
+
+\subsection{Le domande della valutazione}
+\label{sec:maturita-trl-domande}
+
+La Fig.~G.4-2 del SEH organizza la valutazione come una sequenza di domande, dalla più
+esigente alla più elementare \cite[App.~G, Fig.~G.4-2, p.~212]{nasa-seh-2016}. In sintesi:
+un'unità identica ha già operato nella stessa configurazione e nello stesso ambiente (TRL~9)?
+È stata qualificata ma non ancora operata (TRL~8)? Un prototipo ha operato nell'ambiente
+di destinazione (TRL~7)? Un prototipo è stato dimostrato in un ambiente rilevante (TRL~6)?
+Un breadboard è stato dimostrato in ambiente rilevante (TRL~5) o in laboratorio (TRL~4)? E
+così via fino ai principi di base osservati (TRL~1). Se anche l'ultima risposta è negativa,
+la figura scrive \enquote{RETHINK POSITION REGARDING THIS TECHNOLOGY!}
+\cite[p.~212]{nasa-seh-2016}. La \cref{fig:maturita-tma} ridisegna l'intera sequenza.
+
+\input{figures/04-tma}
+
+\begin{attenzione}[Il sistema \enquote{già usato} non è a TRL 9]
+Se l'architettura e l'ambiente sono cambiati, il TRL di un sistema heritage scende a~5,
+almeno all'inizio. Se l'analisi successiva mostra che il nuovo ambiente o la nuova architettura sono abbastanza
+vicini a quelli originari, può risalire a~6 o~7, ma
+\foreignlanguage{english}{\enquote{the most important thing to realize is that it is no
+longer at TRL 9}} \cite[App.~G, §G.4, p.~212]{nasa-seh-2016}. Riusare un'unità già volata o
+già in servizio non elimina la necessità di dimostrarla nel nuovo impiego.
+\end{attenzione}
+
+\subsection{Il TRL di un sistema e l'integrazione}
+\label{sec:maturita-trl-integrazione}
+
+Il SEH propone di formalizzare la valutazione con una matrice: le righe sono sistemi,
+sottosistemi e componenti; le colonne descrivono quali unità sono state costruite, in quale
+scala e in quale ambiente sono state provate (Fig.~G.4-3) \cite[App.~G, p.~213]{nasa-seh-2016}.
+Due regole hanno conseguenze dirette sulla pianificazione.
+
+\begin{itemize}
+  \item Il TRL del sistema è il TRL più basso presente nel sistema: un sistema è a TRL~2 se
+        un solo elemento è a TRL~2 \cite[App.~G, p.~213]{nasa-seh-2016}.
+  \item L'integrazione influenza il TRL di ogni sistema, sottosistema e componente. Tutti
+        gli elementi possono essere a un TRL alto, ma se non sono mai stati integrati come
+        unità il TRL dell'unità è più basso. Di quanto, dipende dalla complessità
+        dell'integrazione, giudicata dagli ingegneri \cite[App.~G, p.~213]{nasa-seh-2016}.
+\end{itemize}
+
+Il diagramma di flusso della Fig.~G.3-1 applica le stesse regole: si assegna un TRL a tutti i
+componenti, poi ai sottosistemi in base al TRL più basso dei componenti e allo stato
+dell'integrazione, poi ai sistemi con la stessa logica \cite[App.~G, Fig.~G.3-1,
+p.~209]{nasa-seh-2016}.
+
+% -----------------------------------------------------------------------------
+\section{La valutazione tecnologica nel SEH: TMA e AD2}
+\label{sec:maturita-ta-nasa}
+
+\begin{definizione}{Valutazione tecnologica (ingl.\ \emph{Technology Assessment})}{NASA SEH,
+  App.~B (glossario), p.~194~\cite[p.~194]{nasa-seh-2016}}
+\label{def:maturita-ta}
+\testooriginale{A systematic process that ascertains the need to develop or infuse
+technological advances into a system. The technology assessment process makes use of basic
+systems engineering principles and processes within the framework of the Product Breakdown
+Structure (PBS). It is a two-step process comprised of (1) the determination of the current
+technological maturity in terms of Technology Readiness Levels (TRLs) and (2) the
+determination of the difficulty associated with moving a technology from one TRL to the next
+through the use of the Advancement Degree of Difficulty Assessment (AD2).}
+\traduzione Un processo sistematico che accerta la necessità di sviluppare o di inserire
+avanzamenti tecnologici in un sistema. Il processo di valutazione tecnologica usa i principi
+e i processi di base dell'ingegneria dei sistemi nel quadro della scomposizione di prodotto
+(PBS). È un processo in due passi: (1) la determinazione della maturità tecnologica attuale
+in termini di TRL e (2) la determinazione della difficoltà di portare una tecnologia da un
+TRL al successivo, mediante la valutazione del grado di difficoltà dell'avanzamento (AD2).
+\end{definizione}
+
+Il primo passo si chiama \emph{Technology Maturity Assessment} (TMA), il secondo
+\emph{Advancement Degree of Difficulty Assessment} (AD2)
+\cite[App.~G, §G.1, p.~207]{nasa-seh-2016}. Il SEH ne descrive l'uso nel tempo.
+
+\begin{itemize}
+  \item La TMA iniziale fissa la maturità di partenza delle tecnologie richieste e permette
+        di seguirne l'avanzamento. La TMA finale si fa poco prima della \gls{pdr} ed è la
+        base del \emph{Technology Readiness Assessment Report} (TRAR)
+        \cite[App.~G, §G.1, p.~207]{nasa-seh-2016}.
+  \item La AD2 iniziale fornisce il materiale per le prime stime di costo e di schedula e
+        per le prime valutazioni di rischio. Nelle valutazioni successive serve a costruire
+        il \emph{Technology Development Plan} e a individuare percorsi alternativi,
+        posizioni di ripiego \eng{fallback positions} e opzioni di riduzione delle
+        prestazioni \eng{performance descope} \cite[App.~G, §G.1, p.~207]{nasa-seh-2016}.
+  \item Il processo di valutazione va definito all'inizio del programma o del progetto,
+        eseguito il prima possibile (sviluppo del concetto) e proseguito fino alla PDR. Anche
+        con i pochi dettagli disponibili in Pre-Phase A, la valutazione fa emergere le
+        principali tecnologie critiche \cite[App.~G, §G.2, pp.~207--208]{nasa-seh-2016}.
+\end{itemize}
+
+\begin{definizione}{Piano di sviluppo tecnologico (ingl.\ \emph{Technology Development
+  Plan})}{NASA SEH, App.~B (glossario), p.~194~\cite[p.~194]{nasa-seh-2016}}
+\testooriginale{A document required for transition from Phase A to Phase B identifying
+technologies to be developed, heritage systems to be modified, alternative paths to be
+pursued, fallback positions and corresponding performance descopes, milestones, metrics, and
+key decision points. It is incorporated in the preliminary project plan.}
+\traduzione Un documento richiesto per la transizione dalla Fase~A alla Fase~B, che
+identifica le tecnologie da sviluppare, i sistemi heritage da modificare, i percorsi
+alternativi da seguire, le posizioni di ripiego con le corrispondenti riduzioni di
+prestazioni, le milestone, le metriche e i punti di decisione chiave. È incluso nel piano di
+progetto preliminare.
+\end{definizione}
+
+\begin{attenzione}[Due collocazioni dello stesso piano]
+Il SEH colloca il Technology Development Plan in due punti diversi. Per il glossario serve
+per la transizione dalla Fase~A alla Fase~B \cite[p.~194]{nasa-seh-2016}. Per la
+Tab.~G.1-1 è già \eng{baselined} al KDP~A, cioè alla transizione da Pre-Phase~A a Phase~A,
+e viene aggiornato al KDP~B \cite[App.~G, Tab.~G.1-1, p.~207]{nasa-seh-2016}. Il SEH non
+spiega la differenza.
+\end{attenzione}
+
+\subsection{Che cosa serve a ogni punto di decisione}
+\label{sec:maturita-ta-kdp}
+
+La Tab.~G.1-1 del SEH elenca i prodotti della valutazione tecnologica richiesti a ogni
+\gls{kdp}. La tabella indica come fonte la direttiva NPR~7120.5, che non è nella cartella
+delle fonti \cite[App.~G, Tab.~G.1-1, p.~207]{nasa-seh-2016}. La \cref{tab:maturita-kdp-nasa}
+ne riassume il contenuto.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Prodotti della valutazione tecnologica ai punti di decisione NASA (sintesi della
+    Tab.~G.1-1 del SEH, che cita come fonte la NPR~7120.5)~\cite[p.~207]{nasa-seh-2016}.}
+  \label{tab:maturita-kdp-nasa}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.24\textwidth}Y@{}}
+    \toprule
+    \theadrow \thd{Punto di decisione} & \thd{Prodotto richiesto} \\
+    \midrule
+    KDP~A (da Pre-Phase A a Phase A) & Valutazione dei bisogni tecnologici rispetto ai TRL
+      attuali e pianificati, e delle opportunità di usare tecnologie di fonte commerciale,
+      accademica o di altre agenzie. Technology Development Plan approvato come
+      riferimento \eng{baselined}. Prima Technology Readiness Assessment (TRA) disponibile. \\
+    KDP~B (da Phase A a Phase B) & Technology Development Plan e TRA aggiornati e inclusi nel
+      piano di progetto preliminare. \\
+    KDP~C (da Phase B a Phase C/D) & Un TRAR che dimostri che tutti i sistemi, sottosistemi e
+      componenti hanno raggiunto un livello di maturità con evidenza dimostrata di
+      qualifica in un ambiente rilevante. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\richiamo{sec:ciclo-kdp}{Che cosa sono i KDP e come si collocano nel ciclo di vita NASA.}
+
+\subsection{Prima della Pre-Phase A}
+\label{sec:maturita-ta-pre-a}
+
+Il SEH indica che cosa dovrebbe essere pronto all'inizio della Pre-Phase A
+\cite[App.~G, §G.2, p.~208]{nasa-seh-2016}:
+\begin{itemize}
+  \item la messa a punto delle definizioni dei TRL;
+  \item la definizione della AD2;
+  \item la definizione dei termini da usare nella valutazione;
+  \item criteri e metriche di valutazione significativi, che permettano di identificare con
+        chiarezza lacune e carenze di prestazione;
+  \item la costituzione del gruppo di valutazione tecnologica;
+  \item la costituzione di un gruppo indipendente di revisione della valutazione.
+\end{itemize}
+
+\subsection{Valutazione tecnologica e studi di architettura}
+\label{sec:maturita-ta-architettura}
+
+La valutazione segue la scomposizione di prodotto (PBS). Il SEH ne indica due vantaggi:
+scompone il problema in elementi che si possono valutare con più precisione e fornisce i
+risultati in una forma utile per stimare costi e schedule del programma
+\cite[App.~G, §G.3, pp.~208--209]{nasa-seh-2016}. Anche a livello concettuale conviene usare
+la PBS, per non lasciare sfuggire tecnologie importanti \cite[App.~G, §G.3,
+p.~209]{nasa-seh-2016}.
+
+Il processo è iterativo. Parte a livello concettuale durante la formulazione, con la prima
+identificazione delle tecnologie critiche e i piani preliminari di costo, schedula e
+mitigazione del rischio. In Fase~A stabilisce la maturità di riferimento, il Technology
+Development Plan e i costi e la schedula associati \cite[App.~G, §G.3,
+p.~209]{nasa-seh-2016}.
+
+Il SEH chiede un rapporto continuo fra studi di architettura e maturazione tecnologica
+\cite[App.~G, §G.3, Fig.~G.3-2, p.~210]{nasa-seh-2016}. Gli studi di architettura dovrebbero
+incorporare i risultati della maturazione e pianificare percorsi alternativi. A sua volta la
+maturazione tecnologica deve segnalare in tempo agli studi di architettura i requisiti non
+realizzabili e le strade di sviluppo che non danno frutti \cite[App.~G, §G.3,
+p.~210]{nasa-seh-2016}.
+
+\richiamo{sec:trade-nasa}{Gli studi di trade-off, che usano questi risultati per scegliere
+fra alternative, sono trattati nel capitolo successivo.}
+
+\begin{attenzione}[Che cosa manca nella cartella delle fonti]
+Il SEH dichiara che l'appendice~G sarà sostituita da un \emph{NASA TRA Handbook}, allora in
+preparazione \cite[App.~G, §G.1, p.~206]{nasa-seh-2016}. Questo handbook non è nella
+cartella delle fonti. Il SEH, inoltre, nomina la AD2 ma non ne riporta il metodo di calcolo.
+Le definizioni dei TRL per il software sono nella NPR~7123.1
+\cite[App.~G, §G.4, p.~211]{nasa-seh-2016}, anch'essa assente.
+\TBW[metodo AD2 e TRL software: fonti non presenti nella cartella]
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{La maturità tecnologica secondo il GAO (1999)}
+\label{sec:maturita-gao}
+
+Il rapporto GAO/NSIAD-99-162 è del 1999 ed è firmato dal \emph{General Accounting Office},
+il nome che il GAO aveva allora \cite[p.~1]{gao-nsiad-99-162}. È un rapporto di un ente di
+controllo: riporta \emph{pratiche osservate} su casi reali e formula
+\emph{raccomandazioni} al Segretario della Difesa. Non è una norma.
+
+\subsection{Che cosa ha osservato il GAO}
+\label{sec:maturita-gao-osservazioni}
+
+Il GAO ha esaminato 23 tecnologie, tratte da sei aziende commerciali e da cinque programmi
+d'arma del Department of Defense (DOD). Ha chiesto ai responsabili di valutarne la maturità
+al momento dell'ingresso nello sviluppo del prodotto con lo strumento dei TRL
+\cite[p.~2]{gao-nsiad-99-162}. Il rapporto ricorda che la NASA e l'Air Force Research
+Laboratory (AFRL) usano i TRL per decidere se una tecnologia è pronta per essere inserita
+in un sistema \cite[p.~2]{gao-nsiad-99-162}.
+
+I risultati principali, nelle parole del GAO, sono questi.
+\begin{itemize}
+  \item Le 23 tecnologie sono entrate nello sviluppo con livelli fra TRL~2 e TRL~9. I
+        programmi con tecnologie chiave a TRL~6--8 al lancio hanno rispettato, o stavano
+        rispettando, i requisiti di costo, schedula e prestazioni. I programmi DOD che hanno
+        accettato tecnologie a TRL~5 o inferiore hanno avuto aumenti significativi di costo e
+        di schedula, dovuti in parte a problemi tecnologici \cite[p.~4]{gao-nsiad-99-162}.
+  \item Nel caso più critico, le tecnologie chiave della \emph{brilliant antiarmor
+        submunition} dell'Esercito erano a TRL~2 e~3 all'inizio dello sviluppo. I problemi
+        tecnologici sono stati un fattore principale di una crescita dei costi dell'88\,\% e di
+        uno slittamento di schedula del 62\,\% \cite[pp.~4--5]{gao-nsiad-99-162}.
+  \item Per le tecnologie inserite con successo, il divario fra la maturità della tecnologia
+        e i requisiti del prodotto è stato riconosciuto e chiuso prima dell'inizio dello
+        sviluppo del prodotto. Secondo il GAO \foreignlanguage{english}{\enquote{It is a rare
+        program that can proceed with a gap between product requirements and the maturity of
+        key technologies and still be delivered on time and within costs.}}
+        \cite[p.~3]{gao-nsiad-99-162}
+\end{itemize}
+
+\begin{esempio}[Il TRL di una radio, secondo il GAO]
+Il GAO illustra i livelli con un esempio ipotetico di radio per comunicazioni di bordo
+\cite[pp.~22--23]{gao-nsiad-99-162}.
+\begin{itemize}
+  \item TRL~3: studi analitici e alcune prove degli elementi della tecnologia, per esempio
+        un circuito.
+  \item TRL~5: le prime versioni costruite a mano di tutti gli elementi di base sono
+        collegate e provate insieme. È il \enquote{breadboard}: funziona come una radio, ma
+        non le somiglia, perché le parti sono fissate su compensato e cablate a mano.
+  \item TRL~6: la tecnologia è costruita in un modello generico, ben oltre il breadboard, e
+        dimostrata in laboratorio.
+  \item TRL~7: i componenti sono assemblati in un involucro simile alla radio finale e
+        dimostrati a bordo di un velivolo sostitutivo di quello previsto.
+  \item TRL~8: la radio è nella forma finale, installata nella cabina del velivolo previsto
+        e provata con gli altri apparati con cui deve interfacciarsi.
+  \item TRL~9: la radio opera con successo sul velivolo in diverse missioni di prova.
+\end{itemize}
+Il GAO aggiunge che a ogni livello possono emergere problemi inattesi, e che superarli
+richiede tempo e può ritardare il passaggio al livello successivo
+\cite[p.~23]{gao-nsiad-99-162}.
+\end{esempio}
+
+\begin{attenzione}[Due scale per lo stesso numero]
+Nell'esempio della radio il GAO associa il TRL~6 a una dimostrazione \emph{in laboratorio}
+\cite[p.~22]{gao-nsiad-99-162}. L'esempio è compatibile con la tabella dei livelli dello
+stesso rapporto: il TRL~6 è una dimostrazione \enquote{in a relevant environment}, e fra gli
+esempi la tabella cita la prova in un laboratorio ad alta fedeltà o in un ambiente operativo
+simulato \cite[App.~I, p.~68]{gao-nsiad-99-162}. Le differenze vere sono fra la scala della
+NASA e quella del GAO, soprattutto ai livelli alti (\cref{tab:maturita-trl}). Prima di
+confrontare due TRL bisogna sapere quale scala e quali definizioni di ambiente sono state
+usate: è la stessa raccomandazione del SEH sulla terminologia
+(\cref{sec:maturita-trl-assegnare}).
+\end{attenzione}
+
+\subsection{Quale TRL al momento dell'impegno}
+\label{sec:maturita-gao-soglie}
+
+Il GAO distingue con cura chi fissa le soglie.
+\begin{itemize}
+  \item \textbf{AFRL.} Secondo l'Air Force Research Laboratory un TRL~6 è un rischio
+        accettabile per un sistema d'arma che entra nella fase di definizione del programma,
+        e un TRL~7 per la fase di sviluppo ingegneristico e di produzione
+        \eng{engineering and manufacturing development} \cite[pp.~2--3, 23]{gao-nsiad-99-162}.
+  \item \textbf{Aziende commerciali.} La maggior parte delle aziende commerciali di
+        riferimento, dopo aver tradotto in TRL i propri metodi di valutazione del rischio,
+        richiedeva un TRL~8 prima di ammettere una nuova tecnologia nello sviluppo del
+        prodotto \cite[p.~23]{gao-nsiad-99-162}.
+  \item \textbf{Sistemi spaziali.} Fanno eccezione: le tecnologie spaziali entrano di solito
+        in un programma di sviluppo dopo essere state prototipate e provate a terra, cioè a
+        TRL~6, il livello più alto raggiungibile senza operare nello spazio
+        \cite[p.~23, nota~1]{gao-nsiad-99-162}.
+\end{itemize}
+
+La differenza conta perché le aziende commerciali lanciano il prodotto più tardi del DOD,
+a sviluppo tecnologico concluso. Per loro il lancio coincide con l'inizio dello sviluppo
+del prodotto, cioè con l'impegno a sviluppare e produrre
+\cite[pp.~3, 14]{gao-nsiad-99-162}.
+
+\begin{concettochiave}{Il divario fra maturità e requisiti}
+Il GAO rappresenta il problema come un divario: la distanza fra la maturità della
+tecnologia e i requisiti del prodotto rappresenta i rischi, cioè le incognite, sulla
+tecnologia. A ogni livello dimostrato le incognite sono sostituite da conoscenza e il
+divario si riduce \cite[p.~24, Fig.~2.1]{gao-nsiad-99-162}. Se il divario c'è, chi decide ha
+tre opzioni \cite[pp.~24--25]{gao-nsiad-99-162}:
+\begin{enumerate}
+  \item ritardare lo sviluppo del prodotto finché la tecnologia raggiunge un livello
+        sufficiente;
+  \item ridurre i requisiti del prodotto, così che basti una tecnologia meno avanzata ma più
+        matura;
+  \item avviare lo sviluppo con la tecnologia immatura. In questo caso il successo dipende
+        dalla capacità del responsabile di prodotto di chiudere il divario e, nello stesso
+        tempo, sviluppare il prodotto per la produzione: secondo il GAO un compito molto
+        impegnativo.
+\end{enumerate}
+\end{concettochiave}
+
+Il GAO precisa che i TRL non sono vincoli da rispettare senza eccezioni. Secondo chi li ha
+usati nel DOD, un TRL più basso del previsto si può accettare quando schedula e risorse
+lasciano alla tecnologia il tempo di maturare; un TRL più alto può servire quando la
+tecnologia è il perno dell'intero prodotto \cite[p.~25]{gao-nsiad-99-162}.
+
+\subsection{Tre punti di conoscenza}
+\label{sec:maturita-gao-knowledge-point}
+
+Il GAO/NSIAD-99-162 riprende da un proprio rapporto del 1998 (GAO/NSIAD-98-56), che non è
+nella cartella delle fonti, l'idea che la conoscenza su un nuovo prodotto si acquisisca in
+tre punti \cite[p.~13]{gao-nsiad-99-162}:
+\begin{enumerate}
+  \item quando i requisiti del cliente e la tecnologia disponibile si incontrano
+        (\emph{technology readiness});
+  \item quando si stabilisce che il progetto può soddisfare i requisiti di prestazione
+        (\emph{design maturity});
+  \item quando si stabilisce che il prodotto è producibile nei limiti di costo, schedula e
+        qualità (\emph{control of manufacturing process}).
+\end{enumerate}
+Secondo il GAO, ottenere questa conoscenza al momento giusto e nella sequenza giusta,
+tecnologia, progetto e produzione, è una pratica migliore \eng{best practice}: riduce i
+rischi dello sviluppo, i tempi e i costi \cite[p.~13]{gao-nsiad-99-162}.
+
+Il GAO osserva che nel DOD di allora lo sviluppo tecnologico e quello del prodotto si
+sovrapponevano: un programma veniva avviato all'inizio della fase di definizione e
+riduzione del rischio, spesso a sviluppo tecnologico in corso, e la conoscenza su
+tecnologia, progetto e produzione veniva acquisita in parallelo, nell'ambiente più costoso
+dello sviluppo del prodotto \cite[p.~15]{gao-nsiad-99-162}.
+
+\subsection{Chi deve maturare la tecnologia}
+\label{sec:maturita-gao-st}
+
+Una delle due condizioni che il GAO ritiene decisive è l'ambiente in cui la tecnologia
+matura. Nei casi riusciti la responsabilità era di un'organizzazione di scienza e
+tecnologia (S\&T), non del responsabile del programma o del prodotto
+\cite[p.~3]{gao-nsiad-99-162}. La Tab.~3.1 del rapporto elenca otto tecnologie gestite da
+organizzazioni S\&T e consegnate ai programmi a TRL compresi fra~6 e~9
+\cite[p.~36, Tab.~3.1]{gao-nsiad-99-162}.
+
+Il GAO spiega perché l'ambiente conta:
+\begin{quote}\foreignlanguage{english}{\enquote{S\&T provides a more forgiving environment in
+which events---such as test \enquote{failures,} new discoveries, and delays in the attainment
+of knowledge---are considered normal.}}~\cite[p.~36]{gao-nsiad-99-162}
+\end{quote}
+L'ambiente della ricerca tollera prove fallite, scoperte e ritardi. Lo sviluppo del
+prodotto, invece, deve consegnare prodotti con obiettivi stretti di costo, schedula e
+prestazioni \cite[p.~23]{gao-nsiad-99-162}, e le sue pressioni lo rendono un ambiente meno
+tollerante per le tecnologie ancora acerbe \cite[p.~6]{gao-nsiad-99-162}. Il GAO osserva anche che rinviare i ritardi di maturazione
+a prima del lancio, quando lavorano piccoli gruppi in laboratorio, fa risparmiare tempo e
+denaro; durante lo sviluppo del prodotto, con una grande forza di progettazione già
+impegnata, gli stessi ritardi costerebbero molto di più \cite[p.~14]{gao-nsiad-99-162}.
+
+La seconda condizione riguarda gli strumenti e l'autorità. Nei casi riusciti i responsabili
+di tecnologia e di prodotto disponevano di processi disciplinati, informazioni, standard di
+maturità e dell'autorità per garantire che la tecnologia fosse pronta
+\cite[p.~3]{gao-nsiad-99-162}. Il GAO riporta un esempio aziendale: il gruppo del veicolo
+Jaguar ha rifiutato una tecnologia di visione notturna a TRL~8 perché non rispettava gli
+obiettivi di costo \cite[p.~5]{gao-nsiad-99-162}.
+
+\subsection{Le raccomandazioni}
+\label{sec:maturita-gao-raccomandazioni}
+
+Il GAO raccomanda al Segretario della Difesa di \cite[p.~7; cap.~5,
+p.~64]{gao-nsiad-99-162}:
+\begin{itemize}
+  \item adottare in tutto il DOD un metodo disciplinato e basato sulla conoscenza
+        \eng{knowledge-based} per valutare la maturità tecnologica, come i TRL;
+  \item considerare il punto in cui tecnologie chiave e requisiti si incontrano come il
+        momento giusto per impegnarsi su costo, schedula e prestazioni;
+  \item richiedere che le tecnologie chiave raggiungano un livello alto,
+        \foreignlanguage{english}{\enquote{analogous to TRL 7}}, prima di quell'impegno;
+  \item dare ai responsabili di programma il potere di rifiutare tecnologie chiave poco
+        mature.
+\end{itemize}
+Nel capitolo~5 il GAO propone anche una divisione dei compiti: un'organizzazione S\&T porta
+la tecnologia almeno a TRL~6 prima di consegnarla al programma; il responsabile del
+programma la porta a TRL~7 prima dello sviluppo ingegneristico \cite[p.~64]{gao-nsiad-99-162}.
+
+% -----------------------------------------------------------------------------
+\section{Tre scale TRL a confronto}
+\label{sec:maturita-scale}
+
+Le scale TRL della NASA e del GAO hanno lo stesso numero di livelli e formulazioni simili,
+ma non identiche. La \cref{tab:maturita-trl} riporta il testo originale di ciascun livello
+nelle tre fonti, senza fonderle. Le differenze più evidenti sono ai livelli~7--9: la NASA
+parla di ambiente \enquote{target/space}, il GAO di ambiente \enquote{operational}; il GAO
+del 2026 non usa più la parola \enquote{flight} ai livelli~8 e~9, dove scrive soltanto
+\enquote{qualified} e \enquote{proven} \cite[App.~IV, Tab.~4, p.~218]{gao-26-108457}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Titoli dei livelli TRL in tre fonti, in lingua originale. Le colonne non vanno
+    fuse: ogni colonna ha la sua fonte. NASA: SEH, Fig.~G.4-1, p.~211~\cite{nasa-seh-2016};
+    GAO 1999: GAO/NSIAD-99-162, App.~I, p.~68~\cite{gao-nsiad-99-162}; GAO 2026:
+    GAO-26-108457, App.~IV, Tab.~4, p.~218~\cite{gao-26-108457}.}
+  \label{tab:maturita-trl}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}C{0.05\textwidth}YYY@{}}
+    \toprule
+    \theadrow \thd{TRL} & \thd{NASA SEH (2016)} & \thd{GAO/NSIAD-99-162 (1999)} &
+      \thd{GAO-26-108457 (2026)} \\
+    \midrule
+    9 & Actual system \enquote{flight proven} through successful mission operations &
+        Actual system \enquote{flight proven} through successful mission operations &
+        Actual system proven through successful mission operations \\
+    8 & Actual system completed and \enquote{flight qualified} through test and
+        demonstration (ground or flight) &
+        Actual system completed and \enquote{flight qualified} through test and
+        demonstration &
+        Actual system completed and qualified through test and demonstration \\
+    7 & System prototype demonstration in a target/space environment &
+        System prototype demonstration in an operational environment &
+        System prototype demonstration in an operational environment \\
+    6 & System/subsystem model or prototype demonstration in a relevant environment
+        (ground or space) &
+        System/subsystem model or prototype demonstration in a relevant environment &
+        System/subsystem model or prototype demonstration in a relevant environment \\
+    5 & Component and/or breadboard validation in relevant environment &
+        Component and/or breadboard validation in relevant environment &
+        Component and/or breadboard validation in a relevant environment \\
+    4 & Component and/or breadboard validation in laboratory environment &
+        Component and/or breadboard validation in laboratory environment &
+        Component and/or breadboard validation in a laboratory environment \\
+    3 & Analytical and experimental critical function and/or characteristic
+        proof-of-concept &
+        Analytical and experimental critical function and/or characteristic proof of
+        concept &
+        Analytical and experimental critical function and/or characteristic proof of
+        concept \\
+    2 & Technology concept and/or application formulated &
+        Technology concept and/or application formulated &
+        Technology concept and/or application formulated \\
+    1 & Basic principles observed and reported &
+        Basic principles observed and reported &
+        Basic principles observed and reported \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Le tabelle del GAO aggiungono a ogni livello una descrizione e degli esempi. Per il TRL~6,
+per esempio, il GAO/NSIAD-99-162 indica la prova di un prototipo in un ambiente di
+laboratorio ad alta fedeltà o in un ambiente operativo simulato
+\cite[App.~I, p.~68]{gao-nsiad-99-162}; per il TRL~7, la prova del prototipo su un velivolo
+banco di prova \cite[App.~I, p.~68]{gao-nsiad-99-162}. La tabella del GAO-26-108457 indica
+come fonte un'analisi del GAO su informazioni del DOD \cite[App.~IV, p.~218]{gao-26-108457}.
+
+% -----------------------------------------------------------------------------
+\section{Le pratiche guida del GAO nel 2026}
+\label{sec:maturita-gao-2026}
+
+Il rapporto GAO-26-108457 (luglio 2026) è la valutazione annuale dei sistemi d'arma del
+DOD. Il titolo stesso riassume la tesi: \foreignlanguage{english}{\emph{Requiring Mature
+Technologies Could Enable Shift to Rapid Delivery}} \cite{gao-26-108457}. Il GAO parla di
+\emph{leading practices}, pratiche guida ricavate dal proprio lavoro sulle aziende di
+riferimento; i dati sui programmi sono pratiche osservate.
+
+\begin{concettochiave}{Tecnologie mature prima dello sviluppo}
+\testooriginale{Leading practices call for programs to have mature technologies prior to
+beginning development. Leading practices also call for programs to off-ramp immature
+technologies that could delay delivery of a minimum viable product (MVP), which establishes
+an initial set of capabilities on which DOD can iterate.}
+\traduzione Le pratiche guida chiedono che i programmi abbiano tecnologie mature prima di
+iniziare lo sviluppo. Chiedono anche di far uscire dal percorso \eng{off-ramp} le tecnologie
+immature che potrebbero ritardare la consegna di un \gls{mvp}, che stabilisce un insieme
+iniziale di capacità su cui il DOD può iterare.
+\par\smallskip\hfill{\footnotesize\color{guideframe}\textit{Fonte: GAO-26-108457,
+Highlights~\cite[Highlights]{gao-26-108457}}}
+\end{concettochiave}
+
+\begin{attenzione}[Due significati di MVP]
+Il GAO usa \enquote{minimum viable product} per un insieme iniziale di capacità su cui
+iterare \cite[Highlights]{gao-26-108457}. Il manuale aziendale di Ultralytics usa la stessa
+sigla in un contesto software: è un'affermazione dell'azienda, che chiede di rilasciare in
+fretta una soluzione all'80\,\% e di iterare fino al 100\,\%
+\cite[sez.\ «Development Values»]{ultralytics-product-dev}. Le due accezioni non vanno fuse.
+\richiamo{sec:avanz-ultralytics}{L'MVP nel flusso di sviluppo di Ultralytics.}
+\end{attenzione}
+
+\subsection{Che cosa ha osservato il GAO sui programmi rapidi}
+\label{sec:maturita-gao-2026-mta}
+
+Il rapporto esamina in particolare i programmi del percorso \emph{middle tier of
+acquisition} (MTA). Secondo la politica del DOD riportata dal GAO, il percorso MTA è
+destinato a capacità abbastanza mature da essere prototipate o messe in servizio
+rapidamente entro 5 anni dall'avvio del programma, e non a programmi centrati sullo sviluppo
+tecnologico \cite[p.~24]{gao-26-108457}. I dati osservati sono questi.
+
+\begin{itemize}
+  \item Fra il 2018 e il 2025, 18 programmi su 40, cioè il 45\,\%, sono entrati nel percorso
+        MTA con tecnologie immature, cioè con TRL~6 o inferiore; alcuni con TRL~3 o~4
+        \cite[pp.~21--22]{gao-26-108457}.
+  \item Le tecnologie di sette degli otto programmi attualmente nel percorso restano immature
+        \cite[p.~22]{gao-26-108457}.
+  \item Il programma F-15EX, entrato con tecnologie critiche valutate a TRL~7 o superiore,
+        è passato alla produzione a pieno ritmo entro 5 anni \cite[p.~22]{gao-26-108457}.
+  \item Dal 2018, 11 programmi sono stati avviati senza identificare le tecnologie critiche.
+        Il programma XM30 le ha identificate solo 7 anni dopo la designazione come MTA
+        \cite[pp.~22--23]{gao-26-108457}.
+  \item 14 dei 23 programmi selezionati hanno dichiarato di non voler sviluppare un MVP
+        \cite[p.~24]{gao-26-108457}.
+\end{itemize}
+
+Il GAO usa una soglia esplicita: nella fase di sviluppo del prodotto una tecnologia è
+considerata matura a TRL~7; le tecnologie per satelliti sono considerate mature a TRL~6, per
+la difficoltà di dimostrare la maturità nello spazio. La nota cita come fonte la guida del
+GAO sulla valutazione della maturità tecnologica (GAO-20-48G), che non è nella cartella
+\cite[p.~22, nota~45]{gao-26-108457}.
+
+\begin{definizione}{Tecnologia critica (ingl.\ \emph{critical technology}), definizione del
+  DOD riportata dal GAO}{GAO-26-108457, p.~22, nota~47, che cita il \emph{Technology
+  Readiness Assessment Guidebook} del DOD (febbraio 2025)~\cite[p.~22]{gao-26-108457}}
+\label{def:maturita-tecnologia-critica}
+\testooriginale{a new or novel technology on which a program or platform depends to
+successfully develop a system or to meet an operational threshold.}
+\traduzione Una tecnologia nuova o innovativa da cui un programma o una piattaforma dipende
+per sviluppare con successo un sistema o per raggiungere una soglia operativa.
+\par\smallskip\noindent\textit{Nota:} è una fonte secondaria. La guida del DOD citata non è
+nella cartella delle fonti.
+\end{definizione}
+
+Secondo il GAO, identificare le tecnologie critiche il prima possibile aiuta i programmi a
+capire quali tecnologie devono essere sviluppate con successo per soddisfare un bisogno
+operativo, e avvia la valutazione della loro maturità \cite[p.~22]{gao-26-108457}.
+
+\subsection{Come fanno le aziende di riferimento}
+\label{sec:maturita-gao-2026-aziende}
+
+Il GAO richiama il proprio lavoro precedente sulle aziende che sviluppano prodotti
+\cite[p.~24]{gao-26-108457}:
+\begin{itemize}
+  \item includono solo le tecnologie che saranno mature, per esempio dimostrando un TRL~7,
+        quando inizia lo sviluppo del prodotto;
+  \item costruiscono prototipi completamente integrati, che comprendono tutti i componenti
+        del sistema e quindi tutte le tecnologie critiche;
+  \item prima di finalizzare il progetto provano i prototipi con gli utenti in un ambiente
+        operativo;
+  \item fanno uscire dal percorso le tecnologie immature per consegnare con rapidità quelle
+        essenziali, dentro un MVP.
+\end{itemize}
+
+Il GAO collega queste pratiche allo sviluppo iterativo, che descrive come pratica guida per
+consegnare capacità con rapidità \cite[Highlights]{gao-26-108457}.
+
+\richiamo{sec:rischio-iterativo}{Sviluppo iterativo e sviluppo lineare secondo il GAO.}
+
+% -----------------------------------------------------------------------------
+\section{Dal prototipo al programma: la transizione}
+\label{sec:maturita-transizione}
+
+Una tecnologia può essere matura e non arrivare mai in servizio. Il rapporto GAO-23-105868
+(aprile 2023), dedicato alle armi a energia diretta, descrive il problema della
+\emph{transizione}. Anche qui il GAO riporta pratiche osservate e richiama guide del DOD che
+non sono nella cartella.
+
+\subsection{Il prototipo come strumento}
+\label{sec:maturita-prototipo}
+
+Secondo il GAO i prototipi permettono di imparare in fretta e di dimostrare il valore di
+nuovi concetti, tecnologie, componenti e sistemi prima di quanto sarebbe altrimenti
+possibile \cite[p.~7]{gao-23-105868}. Il GAO riporta la definizione della guida del DOD sulla
+prototipazione (\emph{DOD Prototyping Guidebook}), che definisce la prototipazione
+\eng{prototyping}, non il prototipo, come
+\foreignlanguage{english}{\enquote{a model built to evaluate and inform feasibility or
+usefulness}}, un modello costruito per valutare e informare su fattibilità o utilità
+\cite[p.~7]{gao-23-105868}. I prototipi si distinguono in base al momento del ciclo di vita
+in cui si collocano \cite[p.~8]{gao-23-105868}:
+\begin{description}
+  \item[Concettuale] \eng{conceptual}: sostiene la prova di concetto e può essere dimostrato
+        in laboratorio.
+  \item[Di sviluppo] \eng{development}: esplora la fattibilità tecnica della capacità, e
+        può esplorarne il valore operativo; è dimostrato in un ambiente rilevante.
+  \item[Operativo] \eng{operational}: offre valore tecnico e operativo e, una volta
+        completato, può essere impiegato in un ambiente operativo.
+\end{description}
+
+Sempre secondo la guida del DOD riportata dal GAO, la prototipazione efficace comincia con
+la pianificazione. Il piano dovrebbe dire con chiarezza quale problema o bisogno si
+affronta, quale decisione futura si deve prendere, quali dati produrrà il progetto e come
+quei dati informeranno la decisione \cite[p.~8]{gao-23-105868}.
+
+\begin{perchinizia}[Un prototipo serve a una decisione]
+L'ultimo elenco si legge come una regola pratica: un prototipo non è un obiettivo in sé. Si
+costruisce per produrre i dati che servono a una decisione futura, e quella decisione va
+scritta prima di costruirlo \cite[p.~8]{gao-23-105868}.
+\end{perchinizia}
+
+\subsection{La \enquote{valle della morte}}
+\label{sec:maturita-valle}
+
+Il GAO riporta che il DOD riconosce da tempo un divario fra la comunità che sviluppa la
+tecnologia e quella che acquisisce i sistemi. All'interno del Dipartimento lo chiamano
+\enquote{valley of death} \cite[p.~10]{gao-23-105868}. Il rapporto ne dà due formulazioni
+leggermente diverse, che vanno citate ciascuna con la propria fonte:
+\begin{itemize}
+  \item corpo del rapporto: il divario esiste
+        \foreignlanguage{english}{\enquote{because the acquisition community may require a
+        higher level of technology maturity than the science and technology community is
+        able to fund and develop}} \cite[pp.~10--11]{gao-23-105868};
+  \item sintesi (Highlights): \foreignlanguage{english}{\enquote{the acquisition community
+        may require a higher level of technology maturity than the development community is
+        able to produce}} \cite[Highlights]{gao-23-105868-hl}.
+\end{itemize}
+
+Il GAO indica due motivi per cui una tecnologia può non uscire dal laboratorio: il suo
+potenziale non è stato dimostrato o riconosciuto a sufficienza; oppure le forze armate non
+sono disposte a finanziare le ultime fasi dello sviluppo \cite[p.~11]{gao-23-105868}.
+
+Il rapporto descrive anche come si attraversa il divario, secondo lavori precedenti del DOD e
+del GAO \cite[pp.~10--11]{gao-23-105868}:
+\begin{itemize}
+  \item avviare la pianificazione della transizione il prima possibile, con la
+        collaborazione di innovatore, gestione del progetto e utente finale;
+  \item fare in modo che i programmi di acquisizione e gli utenti sostengano presto il
+        progetto e comunichino metriche di prestazione misurabili;
+  \item collaborare presto e spesso fra chi sviluppa, chi acquisisce e chi usa;
+  \item stipulare accordi formali di transizione \eng{transition agreements} e usare misure
+        di valutazione del progetto, per mantenere il progetto in linea e gli impegni dei
+        portatori di interesse.
+\end{itemize}
+
+Il GAO definisce il momento della transizione in modo volutamente approssimato:
+\foreignlanguage{english}{\enquote{Although not precisely defined, technology transition to an
+acquisition program generally occurs at the point when advanced technology development ends
+and new product development begins.}} \cite[p.~9]{gao-23-105868}
+
+\richiamo{sec:casi-gao}{I prototipi di armi a energia diretta esaminati dal GAO-23-105868 e
+le loro difficoltà di transizione sono trattati fra i casi di studio.}
+
+% -----------------------------------------------------------------------------
+\section{Le tecnologie critiche nelle fasi ECSS}
+\label{sec:maturita-ecss}
+
+La norma ECSS-M-ST-10C colloca il lavoro sulle tecnologie critiche nelle prime fasi. I
+passaggi seguenti sono nella clausola~4, che descrive le fasi e non contiene requisiti
+\enquote{shall}: sono descrizioni dei compiti tipici, non obblighi.
+
+\begin{itemize}
+  \item \textbf{Fase A (fattibilità)}, compiti principali: \enquote{Identify critical
+        technologies and propose pre-development activities} e quantificare e
+        caratterizzare gli elementi critici per la fattibilità tecnica ed economica
+        \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}. Fra i compiti c'è anche proporre i concetti
+        di sistema e le soluzioni tecniche, \enquote{including model philosophy and
+        verification approach} \cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}.
+  \item \textbf{Revisione di fine Fase A} (\gls{prr}): conferma della fattibilità tecnica e
+        programmatica dei concetti di sistema \cite[§4.4.3.3.4, p.~23]{ecss-m-st-10c}.
+  \item \textbf{Fase B (definizione preliminare)}: \enquote{Initiate pre-development work on
+        critical technologies or system design areas when it is necessary to reduce the
+        development risks} \cite[§4.4.3.4.1, p.~23]{ecss-m-st-10c}.
+\end{itemize}
+
+La norma, in questi passaggi, non usa la scala TRL. La \cref{tab:maturita-punti} mette
+accanto, a titolo di corrispondenza indicativa, i punti in cui le tre fonti chiedono di
+avere informazioni sulla maturità tecnologica.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dove le fonti chiedono informazioni sulla maturità tecnologica.
+    \textbf{Corrispondenza indicativa}: le righe non indicano equivalenze fra fasi o
+    revisioni di istituzioni diverse. Ogni colonna ha la sua fonte.}
+  \label{tab:maturita-punti}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.17\textwidth}YYY@{}}
+    \toprule
+    \theadrow \thd{Momento} & \thd{NASA SEH~\cite[p.~207]{nasa-seh-2016}} &
+      \thd{ECSS-M-ST-10C~\cite[pp.~22--23]{ecss-m-st-10c}} &
+      \thd{GAO/NSIAD-99-162~\cite[pp.~7, 13]{gao-nsiad-99-162}} \\
+    \midrule
+    Ingresso nella fattibilità & KDP~A: valutazione dei bisogni tecnologici; Technology
+      Development Plan; prima TRA & Fase~A: identificare le tecnologie critiche e proporre
+      attività di pre-sviluppo & -- \\
+    Fine della fattibilità & KDP~B: Technology Development Plan e TRA aggiornati & PRR:
+      conferma della fattibilità tecnica e programmatica & -- \\
+    Definizione preliminare & TMA finale prima della PDR; TRAR richiesto a KDP~C & Fase~B:
+      avviare il pre-sviluppo delle tecnologie critiche se serve a ridurre i rischi &
+      -- \\
+    Impegno sullo sviluppo del prodotto & KDP~C: evidenza di qualifica in ambiente rilevante &
+      -- & Punto di conoscenza~1; raccomandazione: livello \enquote{analogous to TRL 7}
+      prima dell'impegno \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\richiamo{sec:ciclo-fasi-ecss}{Le fasi e le revisioni ECSS sono descritte nel capitolo sul
+ciclo di vita.}
+\richiamo{sec:modelli-filosofia}{La filosofia dei modelli, citata fra i compiti della Fase~A,
+è trattata nel capitolo dedicato.}
+
+% -----------------------------------------------------------------------------
+\section{Che cosa ne ricava chi pianifica un progetto critico}
+\label{sec:maturita-progetto-critico}
+
+Le fonti di questo capitolo riguardano agenzie spaziali e grandi programmi d'arma. Il
+paragrafo raccoglie le indicazioni che, a giudizio degli autori, servono al system engineer
+e al project engineering manager di un progetto critico, per esempio lo sviluppo di un
+dimostratore laser a energia diretta. Il giudizio di applicabilità è degli autori; il contenuto di ogni punto ha la
+fonte indicata.
+
+\begin{enumerate}
+  \item \textbf{Assegnare un TRL a ogni elemento della scomposizione di prodotto}, partendo
+        dai componenti, e prendere il minimo come TRL del sistema
+        (\cref{sec:maturita-trl-integrazione}) \cite[App.~G, pp.~209, 213]{nasa-seh-2016}.
+  \item \textbf{Scrivere le definizioni dei termini} (breadboard, ambiente rilevante, ambiente
+        operativo) prima di valutare, e dichiarare quale scala TRL si usa
+        (\cref{tab:maturita-trl}) \cite[App.~G, pp.~210--211]{nasa-seh-2016}.
+  \item \textbf{Non dare per scontato il TRL dei componenti già usati}: in una nuova
+        architettura o in un nuovo ambiente il punto di partenza è TRL~5
+        \cite[App.~G, p.~212]{nasa-seh-2016}.
+  \item \textbf{Tenere conto dell'integrazione}: elementi maturi mai integrati non fanno un
+        sistema maturo \cite[App.~G, p.~213]{nasa-seh-2016}.
+  \item \textbf{Per ogni divario fra maturità e requisiti scegliere esplicitamente}: aspettare,
+        ridurre i requisiti o accettare il rischio sapendo che è un compito molto impegnativo
+        (\cref{sec:maturita-gao-soglie}) \cite[pp.~24--25]{gao-nsiad-99-162}.
+  \item \textbf{Prevedere percorsi alternativi e posizioni di ripiego} nel piano di sviluppo
+        tecnologico \cite[p.~194]{nasa-seh-2016}.
+  \item \textbf{Scrivere, prima di costruire un prototipo, quale decisione deve informare}
+        \cite[p.~8]{gao-23-105868}.
+\end{enumerate}
+
+\begin{attenzione}[Le soglie non sono universali]
+Le soglie di TRL citate in questo capitolo hanno contesti precisi: TRL~6 per integrare una
+tecnologia in un processo di ingegneria dei sistemi (glossario NASA); TRL~6 e~7 come rischio
+accettabile per due fasi del DOD (AFRL); TRL~8 per le aziende commerciali esaminate dal GAO;
+TRL~7 come soglia di maturità del GAO nello sviluppo del prodotto, con l'eccezione dei
+satelliti a TRL~6 \cite[p.~195]{nasa-seh-2016}\cite[pp.~2, 23]{gao-nsiad-99-162}%
+\cite[p.~22]{gao-26-108457}. Nessuna fonte della cartella indica una soglia valida in generale
+per un progetto critico che non rientri in questi contesti. Il GAO stesso ricorda che i TRL non sono vincoli assoluti
+\cite[p.~25]{gao-nsiad-99-162}.
+\TBC[soglia di TRL per l'avvio dello sviluppo in un progetto critico fuori dai contesti NASA, DOD e GAO citati: nessuna fonte nella cartella]
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\begin{insintesi}
+\begin{itemize}
+  \item Per il SEH la scarsa comprensione della maturità tecnologica è un fattore dominante
+        dell'incertezza all'inizio di un progetto (App.~G, §G.1, p.~206); l'incertezza non si elimina, ma si riduce con una valutazione precoce
+        (NASA SEH, App.~G).
+  \item Il TRL misura che cosa è stato dimostrato e in quali condizioni. Il TRL del sistema è
+        il minimo dei TRL degli elementi; l'integrazione lo abbassa; un sistema heritage in un
+        nuovo impiego riparte da TRL~5.
+  \item La NASA chiede prodotti di valutazione tecnologica a ogni KDP: TRA e Technology
+        Development Plan in Fase~A, TRAR per il passaggio alla Fase~C/D.
+  \item Il GAO (1999) ha osservato che le tecnologie entrate a TRL~6--8 hanno avuto esiti
+        migliori, e raccomanda un livello \enquote{analogous to TRL 7} prima dell'impegno;
+        la maturazione è compito di un'organizzazione S\&T, in un ambiente che tollera gli
+        insuccessi.
+  \item Il GAO (2026) chiede tecnologie mature prima dello sviluppo e l'uscita dal percorso
+        delle tecnologie immature; quasi metà dei programmi MTA è partita con tecnologie
+        immature.
+  \item La transizione dal prototipo al programma va pianificata presto, con un partner e un
+        accordo di transizione (GAO, 2023).
+  \item ECSS colloca l'identificazione delle tecnologie critiche in Fase~A e il pre-sviluppo
+        in Fase~B, in modo descrittivo e senza scala TRL.
+\end{itemize}
+\end{insintesi}

@@ -1,0 +1,797 @@
+% =============================================================================
+%  Complessità e incertezza
+%  Proprietario: gruppo [02+03]. Vedi notes/registro.md per concetti, fonti e label.
+%  Fonti usate: siemens-cole-2024, siemens-wp-se, siemens-mbse-ep1,
+%  siemens-mbse-ep4, crs-r46925, nasa-seh-2016, ecss-m-st-10c,
+%  bennett-lemoine-2014 (bozza non corretta), pmbok-7 (citazioni brevi, registro A2.2).
+%  Ogni affermazione e' registrata in notes/g1-verifica.md.
+% =============================================================================
+\chapter{Complessità e incertezza}
+\label{cap:complessita-incertezza}
+
+\chapterintro{Prima di pianificare un programma critico conviene capire contro che cosa
+si pianifica. Questo capitolo raccoglie ciò che le fonti dicono su due difficoltà: la
+complessità di un sistema fatto di molte parti che interagiscono e l'incertezza su come il
+sistema si comporterà fuori dal laboratorio. Chiude con la sigla \gls{vuca}, che descrive
+il contesto in cui lavorano molti programmi dell'aerospazio e della difesa, e con il modo in
+cui il \gls{pmbok} tratta le stesse parole. Le fonti sono di natura diversa: materiale
+aziendale di Siemens, un rapporto del \gls{crs}, i manuali di \gls{nasa} ed \gls{ecss}, un
+articolo di management e la guida PMBOK. Per ogni enunciato diciamo chi parla e con quale
+autorità.}
+
+% -----------------------------------------------------------------------------
+\section{Il punto di partenza: che cos'è un sistema}
+\label{sec:compl-sistema}
+\index{Sistema}
+
+Per parlare di complessità serve prima una definizione di sistema. Il manuale di ingegneria
+dei sistemi della \gls{nasa} \eng{NASA Systems Engineering Handbook}, nel seguito
+\emph{NASA SEH}, ne dà una ampia nel glossario.
+
+\begin{definizione}{Sistema \eng{System}}{NASA SEH, App.~B, p.~192~\cite[App.~B, p.~192]{nasa-seh-2016}}
+  \label{def:compl-sistema}
+  \testooriginale{(1) The combination of elements that function together to produce the
+  capability to meet a need. The elements include all hardware, software, equipment,
+  facilities, personnel, processes, and procedures needed for this purpose. (2) The end
+  product (which performs operational functions) and enabling products (which provide life
+  cycle support services to the operational end products) that make up a system.}
+  \traduzione (1) L'insieme di elementi che funzionano insieme per produrre la capacità di
+  soddisfare un bisogno. Gli elementi comprendono tutto l'hardware, il software, le
+  attrezzature, le infrastrutture, il personale, i processi e le procedure necessari a
+  questo scopo. (2) Il prodotto finale (che svolge le funzioni operative) e i prodotti
+  abilitanti (che forniscono servizi di supporto lungo il ciclo di vita ai prodotti finali
+  operativi) che compongono un sistema.
+\end{definizione}
+
+Il §2.6 del NASA SEH riporta la stessa definizione, presa dalla direttiva NPR~7123.1, con
+una piccola variante: \enquote{the capability \emph{required} to meet a need}
+\cite[§2.6, p.~13]{nasa-seh-2016}. La direttiva non è nella cartella delle fonti
+(\cref{app:C}).
+
+\begin{perchinizia}[un sistema non è solo hardware]
+  La definizione NASA mette tra gli elementi del sistema anche il personale, i processi e
+  le procedure \cite[App.~B, p.~192]{nasa-seh-2016}. Quando in questo handbook si parla
+  di complessità, quindi, non si parla solo di quante schede o quanti componenti ci sono
+  in un prodotto. Si parla anche delle persone, dei processi e delle procedure che servono
+  per farlo funzionare.
+\end{perchinizia}
+
+% -----------------------------------------------------------------------------
+\section{La complessità secondo Siemens}
+\label{sec:compl-siemens}
+\index{Complessità}\index{Siemens}
+
+Siemens PLM Software si presenta come \enquote{a leading global provider of product
+lifecycle management (PLM) and manufacturing operations management (MOM) software}
+\cite[p.~13]{siemens-wp-se}. Le fonti Siemens nella cartella sono tre tipi di materiale aziendale: un \emph{white paper}, un
+articolo di blog e le trascrizioni di un podcast. Sono \emph{affermazioni aziendali}: chi
+scrive presenta un problema che i propri prodotti promettono di risolvere. Le riportiamo
+per quello che dicono, senza attribuire loro il peso di una norma o di una pratica
+osservata.
+\richiamo{sec:intro-fonti}{I tipi di enunciato (requisito, raccomandazione, pratica
+osservata, affermazione aziendale) sono descritti nell'introduzione.}
+
+\subsection{Numerosità delle parti e interazioni funzionali}
+\label{sec:compl-numerosita}
+
+Un articolo del blog Siemens per il settore aerospazio e difesa, firmato da Claire Cole,
+apre con una constatazione: \enquote{Product complexity in aerospace and defense has
+exploded} \cite[testo d'apertura]{siemens-cole-2024}. Poi dice dove si vede questa
+complessità:
+
+\begin{quote}
+  \enquote{This complexity manifests not only in the numbers of systems, subsystems and
+  parts, but also in the millions -- or even billions -- of functional interactions between
+  these areas.} \cite[testo d'apertura]{siemens-cole-2024}
+\end{quote}
+
+La complessità ha quindi due facce. La prima è la \emph{numerosità}: quanti sistemi,
+sottosistemi e parti. La seconda sono le \emph{interazioni funzionali} fra queste parti,
+che secondo l'articolo possono essere milioni o miliardi. Nella stessa apertura l'articolo
+aggiunge una pressione esterna: \enquote{companies are expected to deliver products faster
+and at lower costs} \cite[testo d'apertura]{siemens-cole-2024}.
+
+Nel paragrafo successivo l'articolo collega le interfacce al rischio. Oltre al numero
+crescente di sistemi e sottosistemi \enquote{there are also multiple interfaces and
+intersections between systems and components. It's here where the risk of errors grows
+exponentially, putting entire projects and programs at risk}
+\cite[sez.~\enquote{Ensure program success with mission-driven aerospace
+MBSE}]{siemens-cole-2024}. Per l'autrice l'ingegneria dei sistemi in questo settore è
+\enquote{increasingly perilous} \cite[sez.~\enquote{Ensure program success with mission-driven aerospace MBSE}]{siemens-cole-2024}.
+
+L'articolo dà anche un numero sull'integrazione: \enquote{Integration issues can consume
+large parts of a program schedule and budget -- anywhere between 30-70\%}, e attribuisce
+il fenomeno all'approccio tradizionale \enquote{spec-design-integrate}
+\cite[sez.~\enquote{Integrate early to keep aerospace programs on track}]{siemens-cole-2024}.
+L'articolo non dice da dove venga l'intervallo 30--70\%: va letto come affermazione
+aziendale, non come dato misurato.
+
+\subsection{Il legame fra complessità e rischio}
+\label{sec:compl-rischio}
+
+Il \emph{white paper} di Siemens PLM Software \emph{Getting started with systems
+engineering} formula il legame in modo esplicito:
+
+\begin{quote}
+  \enquote{It is safe to say that the more complex a product, the higher the risk
+  associated with planning, developing, manufacturing, marketing, selling and sustaining
+  that product in a highly competitive global marketplace.}
+  \cite[sez.~\enquote{Business challenges}, p.~4]{siemens-wp-se}
+\end{quote}
+
+La frase riguarda tutto il ciclo di vita del prodotto, dalla pianificazione al
+mantenimento in servizio. Il documento elenca anche le cause della complessità crescente:
+ogni nuova generazione di prodotti è \enquote{more sophisticated and complex than the
+previous}; i centri di progettazione e produzione sono sparsi nel mondo, con una
+\enquote{exponential growth in the number and location of external suppliers}; la
+crescita dell'elettronica guidata dal software richiede un'integrazione più efficace fra i
+sottosistemi \cite[p.~4]{siemens-wp-se}. Nella sintesi iniziale il documento parla di
+dipendenze fra domini diversi: \enquote{cross-domain dependencies (mechanical, electronic,
+software and wire harness)} \cite[\emph{Executive summary}, p.~3]{siemens-wp-se}.
+
+Lo stesso \emph{white paper} descrive che cosa succede quando la complessità non è
+governata. Ne riportiamo due casi, utili per chi pianifica
+\cite[p.~4]{siemens-wp-se}:
+\begin{itemize}
+  \item se la progettazione concettuale non è coordinata con la realizzazione a valle,
+        \enquote{start-overs, redesign and rework can result in a runaway project};
+  \item se le interfacce fra sistema e sottosistemi non sono documentate e gestite, il
+        riuso del progetto è molto limitato e \enquote{the discovery of late stage
+        integration errors will occur}.
+\end{itemize}
+
+\subsection{Più domini insieme: le voci del podcast}
+\label{sec:compl-multidominio}
+
+Le trascrizioni del podcast Siemens \emph{The application of Model-Based Systems
+Engineering} riportano opinioni di persone intervistate. Non sono posizioni ufficiali
+dell'azienda né risultati di studi: vanno citate a nome di chi parla.
+
+Nell'episodio~4 Matt Bromley, \emph{Vice President, Product Strategy and Technology} in
+Siemens EDA,
+distingue fra complessità di un singolo dominio e complessità di più domini insieme.
+Secondo Bromley, nel singolo dominio (per esempio il circuito stampato) la complessità
+cresce \enquote{somewhat linear}; invece \enquote{when bringing this multi-domain problem
+together, the complexity increase is no longer linear; it becomes exponential}
+\cite[trascrizione, intervento di M.~Bromley]{siemens-mbse-ep4}. Bromley porta l'esempio
+di un telefono che deve riprodurre video in 4K per tre ore con una carica: un requisito in
+apparenza semplice che coinvolge processore grafico, batteria e comportamento termico.
+Se ogni dominio lavora da solo, osserva, \enquote{those pieces only come together when
+you've got a prototype. If it doesn't fit together at that point, it is already a
+considerable expense} \cite[trascrizione, intervento di M.~Bromley]{siemens-mbse-ep4}.
+
+Nell'episodio~1 Tim Kinman, \emph{Vice President of Trending Solutions} in Siemens
+Digital Industries Software, descrive
+una catena tipica: un sensore riceve un segnale, il segnale passa sulla rete del veicolo,
+una centralina lo interpreta e il software comanda l'attuatore dei freni. In questo modo
+si legano \enquote{mechanical, electrical, electronic, and software}
+\cite[trascrizione, intervento di T.~Kinman]{siemens-mbse-ep1}. Kinman parla anche di
+\enquote{an information explosion} nella gestione delle informazioni e introduce il
+sistema di sistemi \eng{system of systems}: sistemi indipendenti che, messi insieme,
+producono un \emph{comportamento emergente} \eng{emergent behavior}, cioè un comportamento
+che esiste solo dalla loro combinazione \cite[trascrizione, intervento di T.~Kinman]{siemens-mbse-ep1}.
+
+\begin{attenzione}[che cosa Siemens non dice]
+  Le fonti Siemens della cartella descrivono la complessità con quattro elementi: numero di
+  sistemi, sottosistemi e parti; interazioni funzionali; interazione fra più domini;
+  legame con il rischio \cite{siemens-cole-2024,siemens-wp-se,siemens-mbse-ep4}. Non danno
+  una definizione formale di complessità. In particolare \emph{non} definiscono la
+  complessità in funzione della criticità del sistema: chi lo attribuisce a Siemens
+  attribuisce una cosa che nelle fonti non c'è. Inoltre la crescita
+  \enquote{exponential} è un giudizio qualitativo di un intervistato, non una misura.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\section{Complessità e incertezza nei manuali NASA ed ECSS}
+\label{sec:compl-nasa-ecss}
+
+I manuali istituzionali non trattano la complessità in un capitolo dedicato. La nominano
+però nei punti in cui serve una decisione. Tre passaggi sono utili.
+
+\paragraph{Quando serve un'analisi formale delle decisioni.} Il NASA SEH osserva che
+molte decisioni non richiedono analisi estese. Un'analisi decisionale formale consuma
+risorse e tempo, e di solito è giustificata solo quando si verificano alcune condizioni
+\cite[§6.8.1.1, p.~166]{nasa-seh-2016}. Fra queste:
+\begin{itemize}
+  \item \emph{complessità}: \enquote{The actual ramifications of alternatives are
+        difficult to understand without detailed analysis};
+  \item \emph{incertezza}: \enquote{Uncertainty in key inputs creates substantial
+        uncertainty in the ranking of alternatives and points to risks that may need to be
+        managed}.
+\end{itemize}
+Le altre due condizioni elencate sono il numero di attributi e la varietà degli
+\emph{stakeholder} \cite[§6.8.1.1, p.~166]{nasa-seh-2016}.
+\richiamo{sec:trade-nasa}{Il processo di analisi delle decisioni e gli studi di
+\emph{trade-off} sono trattati nel capitolo sui trade-off.}
+
+\paragraph{Il rigore cresce con la complessità.} Fra i criteri per adattare i requisiti di
+ingegneria dei sistemi a un progetto, il NASA SEH mette la complessità: \enquote{Highly
+complex missions may require more NPR requirements in order to keep systems compatible,
+whereas simpler ones may not require the same level of rigor}
+\cite[§3.11.2, p.~35]{nasa-seh-2016}. È una raccomandazione di un manuale, non un
+requisito.
+\richiamo{sec:ciclo-tailoring}{L'adattamento (\emph{tailoring}) per i progetti piccoli è
+trattato nel capitolo sul ciclo di vita.}
+
+\paragraph{L'incertezza va misurata fin dalla Fase~A.} La norma ECSS-M-ST-10C mette fra i
+compiti principali della Fase~A quello di elaborare concetti e architetture possibili e di
+confrontarli con i bisogni \enquote{to determine levels of uncertainty and risks}
+\cite[§4.4.3.3.2, p.~22]{ecss-m-st-10c}. La frase è nella parte descrittiva della norma
+(clausola~4), non nei requisiti.
+\richiamo{sec:ciclo-fasi-ecss}{Le fasi ECSS e i loro compiti sono descritti nel capitolo
+sul ciclo di vita.}
+
+\begin{concettochiave}{Ridurre l'incertezza solo quando cambia la decisione}
+  Il NASA SEH dà un criterio semplice per decidere quando vale la pena ridurre
+  un'incertezza: \enquote{Uncertainty matters in a particular analysis only if there is a
+  non-zero probability that uncertainty reduction could alter the ranking of alternatives.
+  If this condition is obtained, then it is necessary to consider the value of reducing
+  that uncertainty, and act accordingly} \cite[§6.8.1.2.4, p.~168]{nasa-seh-2016}.
+
+  In altre parole: una prova, un'analisi o un prototipo che riducono un'incertezza hanno
+  valore se il risultato può cambiare la scelta fra le alternative. Se la scelta non
+  cambierebbe in nessun caso, quell'incertezza non pesa sulla decisione.
+\end{concettochiave}
+
+Il NASA SEH lega l'incertezza anche ai margini. Il margine è la risorsa che il progetto
+tiene da parte proprio per l'incertezza.
+
+\begin{definizione}{Margine \eng{Margin}}{NASA SEH, App.~B, p.~185~\cite[App.~B, p.~185]{nasa-seh-2016}}
+  \label{def:compl-margine}
+  \testooriginale{The allowances carried in budget, projected schedules, and technical
+  performance parameters (e.g., weight, power, or memory) to account for uncertainties and
+  risks. Margins are allocated in the formulation process based on assessments of risks
+  and are typically consumed as the program/project proceeds through the life cycle.}
+  \traduzione Le riserve mantenute nel budget, nelle schedule previste e nei parametri di
+  prestazione tecnica (per esempio massa, potenza o memoria) per tener conto di incertezze
+  e rischi. I margini sono assegnati durante la formulazione, sulla base delle valutazioni
+  dei rischi, e di solito vengono consumati man mano che il programma o progetto avanza
+  nel ciclo di vita.
+\end{definizione}
+
+% -----------------------------------------------------------------------------
+\section{Laboratorio e ambiente tattico}
+\label{sec:compl-lab-tattico}
+\index{Ambiente operativo}\index{Validazione}
+
+Un sistema può funzionare bene in laboratorio e sui poligoni di prova e deludere
+nell'ambiente in cui deve operare. Il rapporto CRS R46925 sulle armi a energia diretta
+del Dipartimento della Difesa statunitense (DOD) ne riporta un esempio. Il rapporto del
+\gls{crs} ha per sottotitolo \enquote{Background and Issues for Congress}
+\cite{crs-r46925}: quello che scrive è \emph{pratica osservata e riportata}, spesso con
+citazioni da stampa e da funzionari.
+
+\subsection{Il caso DE M-SHORAD secondo il CRS}
+\label{sec:compl-mshorad}
+
+Il programma DE M-SHORAD (\emph{Directed Energy Maneuver-Short Range Air Defense}) è uno
+dei tre principali programmi dell'esercito statunitense sulle armi a energia diretta
+gestiti dal Rapid Capabilities and Critical Technologies Office (RCCTO)
+\cite[p.~9]{crs-r46925}. Il CRS ne riassume così la storia
+\cite[p.~10]{crs-r46925}; i fatti sono riportati con fonti di stampa e spesso con la
+formula \enquote{reportedly}:
+\begin{itemize}
+  \item luglio 2021: prova comparativa (\enquote{shoot-off}) a Ft.~Sill, Oklahoma, fra
+        due prototipi, uno di Raytheon/Kord e uno di Northrop Grumman. Secondo il direttore
+        del RCCTO il sistema ha neutralizzato i velivoli senza pilota (UAS) ma non i colpi
+        di mortaio; Northrop Grumman si è poi ritirata dal programma;
+  \item 2022: nuova prova del prototipo Raytheon/Kord durante un'esercitazione di quattro
+        settimane a White Sands Missile Range, New Mexico; 2023: prova a fuoco a Yuma
+        Proving Ground;
+  \item febbraio 2024: secondo il CRS (\enquote{reportedly}), l'esercito ha schierato in
+        Medio Oriente quattro prototipi DE M-SHORAD montati su Stryker, perché i soldati
+        ne provassero le prestazioni contro minacce aeree.
+\end{itemize}
+
+Il risultato è riportato così:
+
+\begin{quote}
+  \enquote{Initial soldier feedback was characterized as \enquote{not overwhelmingly
+  positive,} with officials suggesting that \enquote{results from the lab environment and
+  test ranges are very different from the tactical environment.}}
+  \cite[p.~10, nota~54]{crs-r46925}
+\end{quote}
+
+\begin{attenzione}[chi parla]
+  La frase sul laboratorio e l'ambiente tattico non è un giudizio del CRS. Il CRS riporta
+  ciò che hanno suggerito alcuni funzionari (\enquote{officials}), citando un articolo di
+  \emph{Breaking Defense} del 16 maggio 2024 \cite[p.~10, nota~54]{crs-r46925}. Va
+  quindi scritta così: \emph{secondo funzionari citati dal CRS}.
+\end{attenzione}
+
+\subsection{Le cause ambientali secondo il CRS}
+\label{sec:compl-ambiente}
+
+L'Appendice~A dello stesso rapporto, scritta da Ronald O'Rourke per la parte sui laser ad
+alta energia, elenca limiti che dipendono dall'ambiente \cite[App.~A,
+pp.~20--21]{crs-r46925}. Alcuni spiegano perché una prova in condizioni controllate può
+non rappresentare l'impiego reale:
+\begin{itemize}
+  \item \emph{assorbimento, diffusione e turbolenza atmosferica}: vapore acqueo, sabbia,
+        polvere, particelle di sale, fumo e inquinamento assorbono e diffondono la luce;
+        la turbolenza può sfocare il fascio. L'assorbimento da vapore acqueo pesa in
+        particolare sui laser imbarcati, perché l'ambiente marino ha molto vapore
+        acqueo nell'aria. Anche con le ottiche adattive, \enquote{lasers might not work
+        well, or at all, in rain or fog, preventing lasers from being an all-weather
+        solution};
+  \item \emph{thermal blooming}: un laser che spara a lungo nella stessa direzione scalda
+        l'aria e il fascio si sfoca; l'effetto riduce l'efficacia contro bersagli che
+        arrivano frontalmente. Il CRS nota: \enquote{Most tests of laser systems have been
+        against crossing targets rather than \enquote{down-the-throat} shots};
+  \item \emph{attacchi di saturazione}: un laser colpisce un bersaglio alla volta e
+        impiega alcuni secondi per neutralizzarlo e altri per puntare il successivo.
+\end{itemize}
+
+La seconda voce è la più istruttiva per chi pianifica le prove. Il CRS non trae
+conclusioni sulle prove; la lettura che segue è degli autori di questo handbook. Se la
+maggior parte delle prove usa bersagli che attraversano la linea di tiro, la condizione
+frontale, in cui il \emph{thermal blooming} è più sfavorevole, è stata provata meno spesso
+\cite[App.~A, p.~21]{crs-r46925}. Il riassunto del rapporto riprende lo stesso tema: le condizioni
+atmosferiche (\enquote{rain, fog, obscurants}) \enquote{could potentially limit the range
+and beam quality of DE weapons} \cite[\emph{Summary}]{crs-r46925}.
+
+Il riassunto ricorda anche il contesto storico. Secondo alcuni esperti citati dal CRS il
+DOD \enquote{has invested billions of dollars in DE programs that failed to reach maturity
+and were ultimately cancelled} \cite[\emph{Summary}]{crs-r46925}.
+\richiamo{sec:maturita-transizione}{La maturità tecnologica e il passaggio dal prototipo
+al programma sono trattati nel capitolo sulla maturità tecnologica.}
+
+\subsection{Validare nell'ambiente previsto}
+\label{sec:compl-validazione}
+
+Il NASA SEH dà un nome preciso a ciò che mancava nel caso DE M-SHORAD: la
+\emph{validazione} \eng{validation}, distinta dalla verifica \eng{verification}.
+
+\begin{definizione}{Validazione di un prodotto \eng{Validation of a product}}{NASA SEH, §2.4, p.~11~\cite[§2.4, p.~11]{nasa-seh-2016}}
+  \label{def:compl-validazione}
+  \testooriginale{Validation of a product shows that the product accomplishes the
+  intended purpose in the intended environment---that it meets the expectations of the
+  customer and other stakeholders as shown through performance of a test, analysis,
+  inspection, or demonstration.}
+  \traduzione La validazione di un prodotto mostra che il prodotto raggiunge lo scopo
+  previsto nell'ambiente previsto, cioè che soddisfa le aspettative del cliente e degli
+  altri \emph{stakeholder}, come dimostrato da una prova, un'analisi, un'ispezione o una
+  dimostrazione.
+\end{definizione}
+
+La verifica invece \enquote{shows proof of compliance with requirements}
+\cite[§2.4, p.~11]{nasa-seh-2016}. Lo stesso paragrafo aggiunge due indicazioni utili per
+le fasi iniziali \cite[§2.4, p.~11]{nasa-seh-2016}:
+\begin{itemize}
+  \item \enquote{Validation testing is conducted under realistic conditions (or simulated
+        conditions)};
+  \item la validazione si può fare in ogni fase con prodotti intermedi, per esempio
+        modelli, e non solo alla consegna; il successo del progetto può dipendere dalla
+        frequenza e dalla cura della validazione, \enquote{especially in Pre-Phase A and
+        Phase A during which corrections in the direction of product design might still be
+        made cost-effectively}.
+\end{itemize}
+
+\begin{perchinizia}[verifica e validazione in una frase]
+  La verifica risponde alla domanda: \emph{abbiamo costruito il prodotto come dicono i
+  requisiti?} La validazione risponde a un'altra domanda, che il NASA SEH formula così:
+  \enquote{Are we building the right product for our users and other stakeholders?}
+  \cite[§2.4, p.~11]{nasa-seh-2016}. Un sistema può superare tutte le prove di verifica in
+  laboratorio e non essere ancora validato nell'ambiente in cui verrà usato.
+\end{perchinizia}
+
+% -----------------------------------------------------------------------------
+\section{VUCA: quattro situazioni da non confondere}
+\label{sec:compl-vuca}
+\index{VUCA}
+
+Chi lavora a programmi critici dell'aerospazio e della difesa sente spesso dire che il
+contesto è \gls{vuca}. La sigla da sola non spiega molto: dice che il contesto è difficile,
+non \emph{in che modo} è difficile. In questo paragrafo usiamo l'unica fonte della cartella
+che la definisce: l'articolo di Nathan Bennett e G.~James Lemoine pubblicato nella rubrica
+\emph{Organizational Performance} della rivista \emph{Business Horizons}
+\cite{bennett-lemoine-2014}.
+
+\begin{attenzione}[che tipo di fonte è]
+  La copia nella cartella è una \emph{bozza non corretta} dell'editore (\emph{uncorrected
+  proof}): le pagine citate sono quelle della bozza e la formulazione può differire dalla
+  versione pubblicata \cite{bennett-lemoine-2014}. È un articolo di management rivolto ai
+  dirigenti d'azienda: gli esempi parlano di mercati, fornitori ed editoria. Le distinzioni
+  e i rimedi sono \emph{proposte degli autori} (\enquote{We contend}, \enquote{we
+  believe}), non norme né pratiche osservate \cite[pp.~2, 6]{bennett-lemoine-2014}.
+  L'applicazione ai programmi di sviluppo è un'analisi degli autori di questo handbook
+  (\cref{sec:compl-vuca-dew}).
+\end{attenzione}
+
+\subsection{Forma estesa e origine del termine}
+\label{sec:compl-vuca-origine}
+
+VUCA è la sigla di \emph{volatility, uncertainty, complexity, and ambiguity}: volatilità,
+incertezza, complessità e ambiguità \cite[p.~1]{bennett-lemoine-2014}. Sull'origine
+l'articolo dice due cose. In una nota afferma che la sigla \enquote{originated in the U.S.
+military}, e cita un rapporto di Whiteman del 1998 che non è nella cartella
+\cite[p.~1, nota~1]{bennett-lemoine-2014}. Nel testo aggiunge che le differenze fra le
+quattro parole sono quelle che \enquote{the military has taken to teaching at the Army War
+College} \cite[p.~2]{bennett-lemoine-2014}. L'articolo non dà date né altri dettagli, e
+qui non ne aggiungiamo.
+
+Il problema che l'articolo solleva è l'uso disinvolto della sigla. Secondo gli autori VUCA
+è diventato un modo \enquote{cute, trendy} per dire \enquote{unpredictable change}, e le
+quattro parole sono trattate come sinonimi \cite[p.~2]{bennett-lemoine-2014}. La
+conseguenza è pratica: \enquote{Failure to use the right label will lead to a
+misallocation of what could be considerable corporate resources}
+\cite[p.~2]{bennett-lemoine-2014}.
+
+\subsection{Le quattro componenti}
+\label{sec:compl-vuca-componenti}
+
+La Tabella~1 dell'articolo, \emph{Distinctions within the VUCA framework}, descrive ogni
+componente con tre voci: che cos'è, un esempio, come affrontarla
+\cite[Tab.~1, p.~3]{bennett-lemoine-2014}. Le definizioni che seguono riportano la prima
+voce. Per incertezza e ambiguità citiamo solo la prima parte della frase e riassumiamo il
+resto.
+
+\begin{definizione}{Volatilità \eng{Volatility}}{Bennett e Lemoine, Tab.~1, p.~3~\cite[Tab.~1, p.~3]{bennett-lemoine-2014}}
+  \label{def:compl-volatilita}
+  \testooriginale{Relatively unstable change; information is available and the situation
+  is understandable, but change is frequent and sometimes unpredictable.}
+  \traduzione Cambiamento relativamente instabile: l'informazione è disponibile e la
+  situazione è comprensibile, ma il cambiamento è frequente e a volte imprevedibile.
+\end{definizione}
+
+\begin{definizione}{Incertezza \eng{Uncertainty}}{Bennett e Lemoine, Tab.~1, p.~3~\cite[Tab.~1, p.~3]{bennett-lemoine-2014}}
+  \label{def:compl-incertezza}
+  \testooriginale{A lack of knowledge as to whether an event will have meaningful
+  ramifications; cause and effect are understood [\dots]}
+  \traduzione Una mancanza di conoscenza sul fatto che un evento avrà conseguenze
+  rilevanti; cause ed effetti sono compresi [\dots]
+\end{definizione}
+
+La frase prosegue: non si sa se l'evento produrrà un cambiamento significativo
+\cite[Tab.~1, p.~3]{bennett-lemoine-2014}.
+
+\begin{definizione}{Complessità \eng{Complexity}}{Bennett e Lemoine, Tab.~1, p.~3~\cite[Tab.~1, p.~3]{bennett-lemoine-2014}}
+  \label{def:compl-complessita-vuca}
+  \testooriginale{Many interconnected parts forming an elaborate network of information
+  and procedures; often multiform and convoluted, but not necessarily involving change.}
+  \traduzione Molte parti interconnesse che formano una rete elaborata di informazioni e
+  procedure; spesso multiforme e intricata, ma non necessariamente legata al cambiamento.
+\end{definizione}
+
+\begin{definizione}{Ambiguità \eng{Ambiguity}}{Bennett e Lemoine, Tab.~1, p.~3~\cite[Tab.~1, p.~3]{bennett-lemoine-2014}}
+  \label{def:compl-ambiguita}
+  \testooriginale{A lack of knowledge as to `the basic rules of the game'; cause and
+  effect are not understood [\dots]}
+  \traduzione Una mancanza di conoscenza sulle \enquote{regole di base del gioco}; cause
+  ed effetti non sono compresi [\dots]
+\end{definizione}
+
+La frase prosegue: non c'è un precedente su cui basare previsioni
+\cite[Tab.~1, p.~3]{bennett-lemoine-2014}.
+
+Gli esempi della tabella vengono dal mondo delle imprese: il prezzo del carburante per
+aerei (volatilità), le iniziative contro il terrorismo (incertezza), l'ingresso in mercati
+esteri (complessità), il passaggio dalla stampa ai media digitali (ambiguità)
+\cite[Tab.~1, p.~3]{bennett-lemoine-2014}. Il testo insiste sul fatto che le componenti
+sono distinte. Per esempio, una situazione complessa \enquote{is distinct from a volatile
+or an uncertain situation} \cite[p.~5]{bennett-lemoine-2014}.
+
+\begin{perchinizia}[come riconoscerle]
+  Le quattro definizioni si distinguono per ciò che si sa e ciò che manca
+  \cite[Tab.~1, p.~3]{bennett-lemoine-2014}:
+  \begin{itemize}
+    \item \emph{volatilità}: la situazione è compresa, ma il cambiamento è frequente e a
+          volte imprevedibile;
+    \item \emph{incertezza}: si conoscono cause ed effetti, ma non si sa se un certo
+          evento cambierà davvero le cose;
+    \item \emph{complessità}: ci sono molte parti collegate fra loro, anche senza
+          cambiamento;
+    \item \emph{ambiguità}: non si conoscono nemmeno cause ed effetti, e non c'è un
+          precedente.
+  \end{itemize}
+  La domanda utile, quindi, non è \enquote{il contesto è VUCA?}, ma \enquote{quale delle
+  quattro situazioni ho davanti?}.
+\end{perchinizia}
+
+\subsection{Un rimedio diverso per ogni componente}
+\label{sec:compl-vuca-rimedi}
+
+La terza colonna della Tabella~1 e i paragrafi 2.1--2.4 dell'articolo indicano per ogni
+componente un rimedio diverso. La \cref{tab:compl-vuca-rimedi} li riassume con parole
+nostre.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Le quattro componenti di VUCA e i rimedi proposti da Bennett e Lemoine,
+           riassunti dagli autori di questo handbook. Fonte: \cite[Tab.~1, p.~3;
+           §2.1--2.4, pp.~3--6]{bennett-lemoine-2014}.}
+  \label{tab:compl-vuca-rimedi}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.15\textwidth}YYL{0.11\textwidth}@{}}
+    \toprule
+    \theadrow \thd{Componente} & \thd{Che cosa si sa, che cosa manca} &
+      \thd{Rimedio proposto} & \thd{Pagine} \\
+    \midrule
+    Volatilità & Situazione compresa, informazione disponibile; il cambiamento è
+      frequente e a volte imprevedibile & Agilità \eng{agility}: destinare risorse a
+      scorte e riserve \eng{slack} e alla flessibilità futura & p.~3; pp.~3--4 \\
+    Incertezza & Cause ed effetti noti; non si sa se un evento produrrà un cambiamento
+      significativo & Informazione: raccogliere dati nuovi, anche fuori dalle fonti
+      abituali, interpretarli e condividerli & p.~3; pp.~4--5 \\
+    Complessità & Molte parti interconnesse; non necessariamente cambiamento &
+      Ristrutturare le parti interessate dell'organizzazione perché rispecchino la
+      complessità esterna & p.~3; p.~5 \\
+    Ambiguità & Cause ed effetti non compresi; nessun precedente & Sperimentazione:
+      provare per capire che cosa funziona dove le regole precedenti non valgono più &
+      p.~3; p.~6 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+L'articolo avverte che un rimedio ha un costo e che, applicato alla situazione sbagliata,
+è uno spreco. Le scorte contro la volatilità sono, nel breve periodo, \enquote{often
+expensive and seemingly unneeded} \cite[p.~4]{bennett-lemoine-2014}. In una situazione
+ambigua, accumulare risorse, raccogliere informazioni o ristrutturare aiutano poco: per
+esempio non si sa nemmeno quali informazioni raccogliere
+\cite[p.~6]{bennett-lemoine-2014}.
+
+Le componenti, infine, si presentano spesso insieme: \enquote{the components of VUCA are
+often present in some combination} \cite[p.~7]{bennett-lemoine-2014}. Gli autori
+ritengono che i rimedi valgano sia da soli sia combinati, e chiudono con un'immagine:
+risorse limitate spese contro \enquote{a phantom threat}, una minaccia fantasma
+\cite[p.~7]{bennett-lemoine-2014}.
+
+\begin{concettochiave}{Prima la diagnosi, poi il rimedio}
+  Bennett e Lemoine non propongono una ricetta unica per il contesto VUCA. Propongono di
+  chiamare ogni situazione con il suo nome e di scegliere il rimedio di conseguenza:
+  riserve per la volatilità, informazione per l'incertezza, ristrutturazione per la
+  complessità, sperimentazione per l'ambiguità
+  \cite[Tab.~1, p.~3; p.~7]{bennett-lemoine-2014}.
+\end{concettochiave}
+
+\subsection{L'incertezza nel PMBOK 7}
+\label{sec:compl-pmbok-incertezza}
+\index{PMBOK}
+
+La settima edizione del \gls{pmbok}, pubblicata dal Project Management Institute nel
+2021, non usa la sigla VUCA: la parola non compare nel testo \cite{pmbok-7}. Usa però le
+stesse quattro parole. L'incertezza dà il nome a uno dei suoi otto \emph{performance
+domain} \cite[p.~85]{pmbok-7}, il dominio dell'incertezza \eng{Uncertainty Performance
+Domain}; ambiguità, complessità e volatilità ne sono tre sottoparagrafi
+\cite[§2.8, pp.~185--190]{pmbok-7}. Nel glossario il dominio è quello che riguarda
+\enquote{activities and functions associated with risk and uncertainty}
+\cite[Glossario, p.~327]{pmbok-7}. Il PMBOK è una guida: secondo la classificazione di
+questo handbook i suoi enunciati sono raccomandazioni e linee guida, non requisiti.
+\richiamo{sec:intro-fonti}{I tipi di enunciato sono descritti nell'introduzione.}
+
+Il §2.8 dà quattro definizioni, che riportiamo senza fonderle con quelle di Bennett e
+Lemoine.
+
+\begin{definizione}{Uncertainty (PMBOK 7)}{PMBOK 7, §2.8, p.~186~\cite[§2.8, p.~186]{pmbok-7}}
+  \label{def:compl-pmbok-uncertainty}
+  \testooriginale{A lack of understanding and awareness of issues, events, paths to
+  follow, or solutions to pursue.}
+  \traduzione Una mancanza di comprensione e di consapevolezza di problemi, eventi, strade
+  da seguire o soluzioni da perseguire.
+\end{definizione}
+
+\begin{definizione}{Ambiguity (PMBOK 7)}{PMBOK 7, §2.8, p.~186~\cite[§2.8, p.~186]{pmbok-7}}
+  \label{def:compl-pmbok-ambiguity}
+  \testooriginale{A state of being unclear, having difficulty in identifying the cause of
+  events, or having multiple options from which to choose.}
+  \traduzione Uno stato di poca chiarezza, in cui è difficile individuare la causa degli
+  eventi, oppure in cui ci sono più opzioni fra cui scegliere.
+\end{definizione}
+
+\begin{definizione}{Complexity (PMBOK 7)}{PMBOK 7, §2.8, p.~186~\cite[§2.8, p.~186]{pmbok-7}}
+  \label{def:compl-pmbok-complexity}
+  \testooriginale{A characteristic of a program or project or its environment that is
+  difficult to manage due to human behavior, system behavior, and ambiguity.}
+  \traduzione Una caratteristica di un programma, di un progetto o del suo ambiente che lo
+  rende difficile da gestire a causa del comportamento umano, del comportamento del sistema
+  e dell'ambiguità.
+\end{definizione}
+
+\begin{definizione}{Volatility (PMBOK 7)}{PMBOK 7, §2.8, p.~186~\cite[§2.8, p.~186]{pmbok-7}}
+  \label{def:compl-pmbok-volatility}
+  \testooriginale{The possibility for rapid and unpredictable change.}
+  \traduzione La possibilità di un cambiamento rapido e imprevedibile.
+\end{definizione}
+
+Il resto del dominio descrive come lavorare con ciascuna forma di incertezza. Lo
+riassumiamo.
+
+\paragraph{Incertezza in generale (§2.8.1).} Per il PMBOK \enquote{Uncertainty is inherent
+in all projects}; gli esiti favorevoli sono opportunità, quelli sfavorevoli minacce, e
+insieme formano i rischi del progetto \cite[§2.8.1, p.~187]{pmbok-7}. Le risposte elencate
+sono quattro \cite[§2.8.1, pp.~187--188]{pmbok-7}: raccogliere informazioni, sapendo
+riconoscere quando il costo dell'analisi supera il beneficio; prepararsi a più esiti
+possibili; esplorare presto più progetti o alternative (\emph{set-based design});
+costruire resilienza, cioè la capacità di adattarsi e reagire in fretta ai cambiamenti
+inattesi.
+\richiamo{sec:trade-sbce}{La progettazione set-based è trattata, con un'altra fonte, nel
+capitolo sui trade-off.}
+
+\paragraph{Ambiguità (§2.8.2).} Il PMBOK distingue un'ambiguità \emph{concettuale}, quando
+le persone usano gli stessi termini in modi diversi, e un'ambiguità \emph{situazionale},
+quando sono possibili più esiti \cite[§2.8.2, p.~188]{pmbok-7}. La prima si riduce
+fissando regole e definizioni comuni. Per esplorare l'ambiguità il PMBOK indica
+l'elaborazione progressiva \eng{progressive elaboration}, gli esperimenti e i prototipi:
+\enquote{A well-designed series of experiments can help identify cause-and-effect
+relationships} \cite[§2.8.2, p.~188]{pmbok-7}.
+\richiamo{sec:pianif-rolling-wave}{L'elaborazione progressiva e il \emph{rolling wave
+planning} sono trattati nel capitolo sulla pianificazione.}
+
+\paragraph{Complessità (§2.8.3).} Per il PMBOK la complessità c'è \enquote{when there are
+many interconnected influences that behave and interact in diverse ways}
+\cite[§2.8.3, p.~188]{pmbok-7}. I modi di lavorarci sono di tre famiglie
+\cite[§2.8.3, pp.~189--190]{pmbok-7}:
+\begin{itemize}
+  \item \emph{basati sul sistema}: disaccoppiare \eng{decoupling} le parti per ridurre le
+        connessioni; simulare \eng{simulation} usando scenari simili;
+  \item \emph{di riformulazione} \eng{reframing}: guardare il sistema da prospettive
+        diverse \eng{diversity}; bilanciare i tipi di dati usati \eng{balance};
+  \item \emph{basati sul processo}: iterare \eng{iterate}, aggiungendo funzioni una alla
+        volta; coinvolgere gli \emph{stakeholder} \eng{engage}; per gli elementi critici
+        prevedere ridondanza o un degrado graduale delle funzioni \eng{fail safe}.
+\end{itemize}
+
+\paragraph{Volatilità (§2.8.4).} La volatilità si manifesta, per esempio, con oscillazioni
+continue nella disponibilità di competenze o di materiali, e \enquote{usually impacts cost
+and schedule}. Le risposte indicate sono l'analisi delle alternative e le riserve di costo
+o di schedula \cite[§2.8.4, p.~190]{pmbok-7}.
+
+Il §2.8.5 tratta il rischio \cite[§2.8.5, p.~190]{pmbok-7}.
+\richiamo{cap:sviluppo-guidato-rischio}{Il rischio secondo il PMBOK è trattato nel capitolo
+sullo sviluppo guidato dal rischio.}
+
+\subsection{Due principi del PMBOK 7}
+\label{sec:compl-pmbok-principi}
+
+Fra i dodici principi dello \emph{Standard for Project Management}, contenuto nello
+stesso volume, due riguardano questo capitolo \cite[p.~50]{pmbok-7}.
+
+\paragraph{Navigate complexity (§3.9).} Il principio parte da un'affermazione: \enquote{A
+project is a system of elements that interact with each other} \cite[§3.9,
+p.~73]{pmbok-7}. Le fonti di complessità elencate sono il comportamento umano, il
+comportamento del sistema, l'incertezza e l'ambiguità, l'innovazione tecnologica
+\cite[§3.9, pp.~73--74]{pmbok-7}. Per il comportamento del sistema il PMBOK porta
+l'esempio dell'integrazione di sistemi tecnologici diversi, che può generare minacce per
+il progetto \cite[§3.9, p.~74]{pmbok-7}. La complessità \enquote{may emerge and impact
+the project in any area and at any point in the project life cycle}: per questo va
+cercata di continuo \cite[§3.9, p.~74]{pmbok-7}.
+
+\paragraph{Embrace adaptability and resiliency (§3.11).} L'adattabilità è la capacità di
+rispondere a condizioni che cambiano; la resilienza unisce la capacità di assorbire gli
+impatti e quella di riprendersi in fretta da un insuccesso \cite[§3.11, p.~77]{pmbok-7}.
+Il PMBOK pone un limite: l'adattamento va fatto con una visione d'insieme, per esempio con
+un processo di controllo delle modifiche, \enquote{to avoid problems such as scope creep}
+\cite[§3.11, p.~77]{pmbok-7}. Fra le capacità che sostengono adattabilità e resilienza
+elenca, tra le altre, cicli di riscontro brevi, prototipi ed esperimenti in piccola scala
+e il rinvio delle decisioni \enquote{to the last responsible moment}
+\cite[§3.11, p.~78]{pmbok-7}.
+
+\subsection{VUCA e PMBOK: una corrispondenza indicativa}
+\label{sec:compl-vuca-pmbok}
+
+Le due fonti usano le stesse parole, ma non con lo stesso significato. La
+\cref{tab:compl-vuca-pmbok} le mette una accanto all'altra. È una \emph{corrispondenza
+indicativa} costruita dagli autori di questo handbook: il PMBOK non cita Bennett e
+Lemoine e non usa la sigla VUCA. Ogni colonna ha la sua fonte.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bennett e Lemoine e PMBOK 7: \emph{corrispondenza indicativa}, analisi degli
+           autori. Colonna Bennett e Lemoine: \cite[Tab.~1, p.~3]{bennett-lemoine-2014}.
+           Colonna PMBOK 7: \cite[§2.8, pp.~186--190]{pmbok-7}.}
+  \label{tab:compl-vuca-pmbok}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.13\textwidth}YYY@{}}
+    \toprule
+    \theadrow \thd{Parola} & \thd{Bennett e Lemoine} & \thd{PMBOK 7} &
+      \thd{Differenza (analisi degli autori)} \\
+    \midrule
+    Volatilità & Cambiamento frequente, a volte imprevedibile; rimedio: agilità e
+      riserve (\emph{slack}) & Possibilità di cambiamento rapido e imprevedibile; risposte:
+      analisi delle alternative, riserve di costo o di schedula & Significato vicino; in
+      entrambe le fonti compare l'idea di riserva \\
+    Incertezza & Una delle quattro componenti: cause ed effetti noti, rilevanza di un
+      evento ignota; rimedio: informazione & Nome dell'intero dominio: comprende ambiguità,
+      complessità, volatilità e rischio & Ampiezza diversa: nel PMBOK è il termine
+      generale \\
+    Complessità & Molte parti interconnesse, non necessariamente cambiamento; rimedio:
+      ristrutturare l'organizzazione & Difficoltà di gestione dovuta a comportamento umano,
+      del sistema e ad ambiguità; risposte di sistema, di riformulazione, di processo & Il
+      PMBOK include l'ambiguità fra le cause; i rimedi sono diversi \\
+    Ambiguità & Cause ed effetti non compresi, nessun precedente; rimedio:
+      sperimentazione & Poca chiarezza sulle cause \emph{oppure} più opzioni fra cui
+      scegliere; risposte: elaborazione progressiva, esperimenti, prototipi & Il PMBOK è più
+      ampio (ambiguità situazionale); entrambi indicano la sperimentazione \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Nota degli autori: chi usa le due fonti insieme deve dire a quale definizione si riferisce.
+Una frase come \enquote{il progetto ha un'alta incertezza} indica una sola componente per
+Bennett e Lemoine e l'intero dominio per il PMBOK.
+
+\subsection{Leggere un programma DEW con le quattro domande}
+\label{sec:compl-vuca-dew}
+
+Questo paragrafo è un'analisi degli autori. Né il CRS né Siemens usano la sigla VUCA, e
+Bennett e Lemoine non parlano di armi né di programmi di sviluppo. Proviamo comunque a
+usare le loro distinzioni sui fatti già riportati in questo capitolo.
+
+\begin{itemize}
+  \item \textbf{Complessità.} Le fonti Siemens descrivono la complessità con il numero di
+        sistemi e di parti e con le interazioni fra di essi
+        (\cref{sec:compl-numerosita}). È vicina alla complessità di Bennett e Lemoine,
+        \enquote{Many interconnected parts} \cite[Tab.~1, p.~3]{bennett-lemoine-2014}, e
+        alla complessità di sistema del PMBOK (\cref{sec:compl-pmbok-principi}). Il
+        rimedio proposto dall'articolo è organizzativo; quelli del PMBOK sono anche
+        tecnici, come il disaccoppiamento.
+  \item \textbf{Incertezza.} Il CRS descrive i meccanismi con cui l'ambiente degrada un
+        laser: assorbimento, diffusione, turbolenza, \emph{thermal blooming}
+        (\cref{sec:compl-ambiente}). Il meccanismo è descritto; resta da sapere quanto
+        pesi nell'ambiente d'impiego. Il CRS nota che la maggior parte delle prove ha usato
+        bersagli in attraversamento \cite[App.~A, p.~21]{crs-r46925}. Nel linguaggio di
+        Bennett e Lemoine questo somiglia più a un'incertezza che a un'ambiguità, e il
+        rimedio indicato è l'informazione: nel nostro caso, prove in condizioni realistiche,
+        cioè la validazione nell'ambiente previsto del NASA SEH
+        (\cref{sec:compl-validazione}).
+  \item \textbf{Incertezza o ambiguità?} Il riscontro dei soldati sul DE M-SHORAD,
+        \enquote{not overwhelmingly positive}, e la frase dei funzionari sul divario fra
+        poligono e ambiente tattico non dicono quali cause abbiano prodotto il divario
+        \cite[p.~10]{crs-r46925}; \cref{sec:compl-mshorad}. Se le cause fossero note e
+        mancasse solo la misura del loro effetto, la situazione sarebbe un'incertezza, da
+        trattare con l'informazione. Se le cause non fossero comprese, sarebbe più vicina
+        all'ambiguità, da trattare con la sperimentazione. Le fonti della cartella non
+        permettono di scegliere \TBC[cause del riscontro negativo sul DE M-SHORAD: non
+        riportate dal CRS né da altre fonti della cartella].
+\end{itemize}
+
+\begin{attenzione}[una lettura, non una classificazione delle fonti]
+  L'assegnazione dei fatti a una componente è degli autori di questo handbook e dipende
+  da ciò che si sa in un dato momento. Il CRS non classifica il caso DE M-SHORAD e non
+  attribuisce il divario a una causa precisa \cite[p.~10]{crs-r46925}. Lo scopo
+  dell'esercizio è mostrare la domanda da porsi, non dare la risposta per un programma
+  reale.
+\end{attenzione}
+
+% -----------------------------------------------------------------------------
+\begin{insintesi}
+  \begin{itemize}
+    \item Per il NASA SEH un sistema comprende hardware, software, attrezzature,
+          infrastrutture, personale, processi e procedure (\cref{sec:compl-sistema}).
+    \item Secondo materiale aziendale Siemens la complessità si manifesta nel numero di
+          sistemi, sottosistemi e parti e nelle interazioni funzionali fra di essi; più un
+          prodotto è complesso, più alto è il rischio lungo tutto il ciclo di vita
+          (\cref{sec:compl-siemens}).
+    \item Secondo un intervistato del podcast Siemens, quando si uniscono più domini la
+          complessità cresce in modo non lineare. Siemens non definisce la complessità in
+          funzione della criticità.
+    \item Il NASA SEH chiede un'analisi decisionale formale quando complessità e
+          incertezza rendono incerta la scelta, e dà valore alla riduzione
+          dell'incertezza solo se può cambiare la classifica delle alternative
+          (\cref{sec:compl-nasa-ecss}).
+    \item La norma ECSS-M-ST-10C mette fra i compiti della Fase~A la determinazione dei
+          livelli di incertezza e di rischio.
+    \item Secondo funzionari citati dal CRS, i risultati del laboratorio e dei poligoni
+          sono molto diversi da quelli dell'ambiente tattico; il CRS elenca le cause
+          ambientali per i laser (\cref{sec:compl-lab-tattico}).
+    \item La validazione del NASA SEH dimostra che il prodotto funziona nell'ambiente
+          previsto ed è utile soprattutto nella Pre-Fase~A e nella Fase~A.
+    \item VUCA sta per \emph{volatility, uncertainty, complexity, and ambiguity}.
+          Secondo Bennett e Lemoine (bozza non corretta) la sigla nasce in ambito militare
+          statunitense e le quattro componenti sono situazioni diverse, ognuna con il suo
+          rimedio: riserve, informazione, ristrutturazione, sperimentazione
+          (\cref{sec:compl-vuca}).
+    \item Il PMBOK 7 non usa la sigla VUCA. Nel dominio dell'incertezza tratta ambiguità,
+          complessità e volatilità con risposte proprie; i principi \emph{Navigate
+          complexity} ed \emph{Embrace adaptability and resiliency} chiedono di cercare la
+          complessità lungo tutto il ciclo di vita e di adattarsi con un controllo delle
+          modifiche (\cref{sec:compl-pmbok-incertezza,sec:compl-pmbok-principi}).
+    \item Le stesse parole hanno significati diversi nelle due fonti: per esempio
+          \enquote{uncertainty} è una componente per Bennett e Lemoine e il nome
+          dell'intero dominio per il PMBOK. Il confronto è una corrispondenza indicativa
+          (\cref{tab:compl-vuca-pmbok}).
+    \item Applicate a un programma laser DEW, le distinzioni aiutano a scegliere il
+          rimedio: prove in condizioni realistiche dove manca informazione, esperimenti dove
+          mancano le cause. È una lettura degli autori (\cref{sec:compl-vuca-dew}).
+  \end{itemize}
+\end{insintesi}

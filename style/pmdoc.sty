@@ -1,0 +1,452 @@
+% =============================================================================
+%  pmdoc.sty -- Stile del Derisking Handbook (derivato da dymdoc.sty, Dymension)
+%  Classe di riferimento: KOMA-Script scrreprt, motore pdfLaTeX.
+%  Pensato per lettori anche non esperti di ingegneria dei sistemi:
+%  riquadri didattici, esempi, richiami tra capitoli, glossario.
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pmdoc}[2026/11/24 v1.0 Derisking Handbook style (from dymdoc v1.0)]
+
+% -----------------------------------------------------------------------------
+% 1. Lingua, codifica, font
+% -----------------------------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[english,main=italian]{babel}
+\RequirePackage[autostyle]{csquotes}
+\RequirePackage{newtxtext}
+\RequirePackage{newtxmath}
+\RequirePackage[scaled=0.88]{beramono}         % monospaziato leggibile per il codice
+\RequirePackage{microtype}
+\RequirePackage{fontawesome5}
+\RequirePackage{etoolbox}
+\RequirePackage{xparse}
+
+% -----------------------------------------------------------------------------
+% 2. Metadati (valori di default, sovrascritti in config/metadata.tex)
+% -----------------------------------------------------------------------------
+\newcommand{\SystemName}{Sistema}
+\newcommand{\DocTitle}{Titolo}
+\newcommand{\DocSubtitle}{}
+\newcommand{\DocType}{}
+\newcommand{\DocID}{XXX-0000}
+\newcommand{\DocIssue}{0}
+\newcommand{\DocRevision}{0}
+\newcommand{\DocDate}{\today}
+\newcommand{\DocStatus}{Bozza}
+\newcommand{\DocClassification}{}
+\newcommand{\DocOrganization}{}
+\newcommand{\DocAuthor}{}
+\newcommand{\DocKeywords}{}
+\newif\ifShowGuidance   \ShowGuidancetrue
+\newif\ifDraftWatermark \DraftWatermarkfalse
+
+% -----------------------------------------------------------------------------
+% 3. Colori
+% -----------------------------------------------------------------------------
+\RequirePackage[table]{xcolor}
+\definecolor{dymblue}{HTML}{14325C}      % primario: titoli, intestazioni
+\definecolor{dymaccent}{HTML}{1C7C8C}    % accento: link, filetti
+\definecolor{tablehead}{HTML}{DDEBEE}
+\definecolor{defbg}{HTML}{EAF4F6}
+\definecolor{juniorbg}{HTML}{EDF7EE}
+\definecolor{juniorframe}{HTML}{2E7D32}
+\definecolor{examplebg}{HTML}{FFF6E8}
+\definecolor{exampleframe}{HTML}{C26A00}
+\definecolor{warnbg}{HTML}{FDECEC}
+\definecolor{warnframe}{HTML}{B3261E}
+\definecolor{mbsebg}{HTML}{F1EEF8}
+\definecolor{mbseframe}{HTML}{5B3F9E}
+\definecolor{guidebg}{HTML}{F4F4F4}
+\definecolor{guideframe}{HTML}{7A7A7A}
+\definecolor{tbdred}{HTML}{C62828}
+\definecolor{repeatbg}{HTML}{FFE9B3}     % celle ripetute nelle tabelle piatte
+\definecolor{errorbg}{HTML}{F9C9C5}      % celle incoerenti
+\definecolor{codebg}{HTML}{F7F8FA}
+
+% -----------------------------------------------------------------------------
+% 4. Pagina, intestazioni e piè di pagina
+% -----------------------------------------------------------------------------
+\RequirePackage[a4paper,top=30mm,bottom=27mm,left=25mm,right=25mm,
+                headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\RequirePackage{lastpage}
+\RequirePackage[headsepline,footsepline,plainheadsepline,plainfootsepline]{scrlayer-scrpage}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont\sffamily\footnotesize\color{dymblue}}
+\setkomafont{pagenumber}{}
+\ihead*{\DocOrganization{} -- \DocTitle}
+\ohead*{\DocID}
+\ifoot*{Ed.~\DocIssue{} Rev.~\DocRevision{} -- \DocDate}
+\cfoot*{\DocClassification}
+\ofoot*{Pagina \thepage{} di \pageref*{LastPage}}
+
+% Titoli
+\setkomafont{disposition}{\normalfont\sffamily\bfseries\color{dymblue}}
+\setkomafont{chapter}{\Huge}
+\setkomafont{descriptionlabel}{\sffamily\bfseries\color{dymblue}}
+\RedeclareSectionCommand[beforeskip=0pt,afterskip=1.5\baselineskip]{chapter}
+\renewcommand*{\chapterformat}{\thechapter\autodot\hspace{0.6em}}
+\setcounter{secnumdepth}{\subsubsectionnumdepth}
+\setcounter{tocdepth}{\subsectiontocdepth}
+\makeatletter\renewcommand*{\@pnumwidth}{2.2em}\makeatother  % numeri di pagina a tre cifre nell'indice
+
+% Elenchi
+\RequirePackage{enumitem}
+\RequirePackage{needspace}
+\setlist{itemsep=0.15\baselineskip,topsep=0.2\baselineskip,parsep=0pt}
+
+% Abstract di capitolo: \chapterintro{Testo}
+\newcommand{\chapterintro}[1]{%
+  \begin{tcolorbox}[enhanced,frame hidden,colback=white,borderline west={2pt}{0pt}{dymaccent},
+    left=4mm,right=0mm,top=0mm,bottom=0mm,before skip=0pt,after skip=1.2\baselineskip]
+    \itshape\color{dymblue!85!black}#1
+  \end{tcolorbox}}
+
+% -----------------------------------------------------------------------------
+% 5. Tabelle, figure, didascalie, unità, grafici
+% -----------------------------------------------------------------------------
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{xltabular}
+\RequirePackage{multirow}
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}
+\RequirePackage[font=small,labelfont={bf,sf},labelsep=period]{caption}
+\RequirePackage[locale=UK]{siunitx}
+\sisetup{output-decimal-marker={,},group-separator={.},group-minimum-digits=4}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit,calc,
+                backgrounds,decorations.pathreplacing,babel,shapes.symbols}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.2}
+% Riga di intestazione tabella
+\newcommand{\theadrow}{\rowcolor{tablehead}}
+\newcommand{\thd}[1]{\sffamily\bfseries\small #1}
+% Celle evidenziate nelle tabelle "piatte"
+\newcommand{\rep}[1]{\cellcolor{repeatbg}#1}   % valore ripetuto
+\newcommand{\err}[1]{\cellcolor{errorbg}#1}    % valore incoerente
+
+% Stili TikZ comuni
+\tikzset{
+  dym/entity/.style={draw=dymblue,fill=defbg,rounded corners=3mm,thick,align=center,
+                     font=\sffamily\small,minimum height=10mm,inner sep=2mm},
+  dym/value/.style={dym/entity,dashed,fill=white},
+  dym/class/.style={draw=dymblue,fill=defbg,rounded corners=1.5mm,thick,align=center,
+                    font=\sffamily\small,inner sep=1.6mm},
+  dym/indiv/.style={draw=exampleframe,fill=examplebg,rounded corners=1.5mm,thick,
+                    align=center,font=\sffamily\small,inner sep=1.6mm},
+  dym/literal/.style={draw=guideframe,fill=white,align=center,font=\sffamily\small,
+                      inner sep=1.6mm},
+  dym/role/.style={draw=dymblue,thick,fill=white,minimum width=6mm,minimum height=4mm,
+                   inner sep=0pt},
+  dym/edge/.style={-{Stealth[length=2.6mm]},thick,draw=dymblue},
+  dym/isa/.style={-{Triangle[open,length=2.8mm,width=2.6mm]},thick,draw=dymblue},
+  dym/inferred/.style={-{Stealth[length=2.6mm]},thick,dashed,draw=warnframe},
+  dym/elabel/.style={font=\sffamily\scriptsize,fill=white,inner sep=1pt,text=dymblue},
+}
+
+% Stili TikZ comuni per i diagrammi di processo (lancio B). Convenzioni standard dei
+% diagrammi di flusso; legenda in figures/FR-legenda.tex (fig:legenda-diagrammi); regole
+% d'uso in notes/registro.md, «Aggiornamento B», §B.6. Font mai sotto \footnotesize.
+%   pm base              stile di base dei nodi (\small, centrato), ereditato dagli altri
+%   pm inizio, pm fine   terminatori arrotondati
+%   pm attivita          attivita' o passo di processo (rettangolo)
+%   pm decisione         decisione (rombo); uscite con pm etichetta
+%   pm prodotto          documento o prodotto in uscita (bordo inferiore ondulato)
+%   pm gate              revisione, KDP, punto di decisione formale (angoli smussati)
+%   pm ipotesi           nodo NON tratto dalle fonti: analisi o ipotesi degli autori
+%   pm corsia=<titolo>   corsia (swimlane) con intestazione verticale a sinistra; da
+%                        usare con fit=(...) sullo strato di sfondo
+%   pm freccia           flusso; pm freccia ritorno: iterazione o ritorno
+%   pm connettore        cerchio numerato per i rimandi fra sotto-diagrammi
+\tikzset{
+  pm base/.style={align=center,font=\sffamily\small,inner sep=1.6mm,thick,
+                  text=dymblue!90!black},
+  pm inizio/.style={pm base,rounded rectangle,draw=dymblue,fill=tablehead,
+                    minimum height=8mm,minimum width=20mm,font=\sffamily\small\bfseries},
+  pm fine/.style={pm inizio},
+  pm attivita/.style={pm base,rectangle,rounded corners=0.8mm,draw=dymblue,fill=defbg,
+                      minimum height=10mm,text width=30mm},
+  pm decisione/.style={pm base,diamond,aspect=1.8,draw=keyframe,fill=keybg,
+                       inner sep=0.6mm,text width=22mm},
+  pm etichetta/.style={font=\sffamily\footnotesize,fill=white,inner sep=1pt,
+                       text=dymblue},
+  pm prodotto/.style={pm base,tape,tape bend top=none,tape bend height=1.6mm,
+                      draw=juniorframe,fill=juniorbg,minimum height=10mm,text width=26mm},
+  pm gate/.style={pm base,chamfered rectangle,chamfered rectangle xsep=2.4mm,
+                  draw=mbseframe,fill=mbsebg,very thick,minimum height=9mm,
+                  font=\sffamily\small\bfseries,text=mbseframe!80!black},
+  pm ipotesi/.style={pm base,rectangle,rounded corners=0.8mm,draw=warnframe,fill=warnbg,
+                     dashed,text width=30mm,minimum height=10mm,font=\sffamily\small\itshape,
+                     text=warnframe!80!black},
+  pm corsia/.style={draw=guideframe,fill=guidebg,thin,inner sep=3mm,rounded corners=0.5mm,
+                    label={[pm corsia titolo]west:#1}},
+  pm corsia/.default={},
+  pm corsia titolo/.style={rotate=90,anchor=south,fill=dymblue,text=white,
+                           font=\sffamily\footnotesize\bfseries,inner sep=1.2mm,
+                           minimum width=16mm,outer sep=0pt},
+  pm freccia/.style={-{Stealth[length=2.6mm]},thick,draw=dymblue},
+  pm freccia ritorno/.style={-{Stealth[length=2.6mm]},thick,draw=dymaccent,
+                             dash pattern=on 4pt off 2pt,rounded corners=2mm},
+  pm connettore/.style={circle,draw=dymblue,fill=white,thick,minimum size=6.5mm,
+                        inner sep=0.4mm,font=\sffamily\footnotesize\bfseries,text=dymblue},
+}
+
+% -----------------------------------------------------------------------------
+% 6. Codice (listings): SQL, Turtle
+% -----------------------------------------------------------------------------
+\RequirePackage{listings}
+\lstdefinelanguage{Turtle}{
+  morekeywords={a,@prefix,@base,PREFIX,BASE},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+  alsoletter={@:},
+}
+\lstdefinelanguage{SysML}{
+  morekeywords={package,part,def,port,attribute,interface,end,connect,to,requirement,
+    subject,doc,satisfy,by,import,private,public,item,out,in,inout,action,perform,
+    allocate,abstract,specializes,redefines,connection,state,then,first,constraint,
+    require,assume,verify,individual,use,case},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+}
+\lstdefinelanguage{SPARQL}{
+  morekeywords={SELECT,WHERE,PREFIX,FILTER,NOT,EXISTS,SUM,AS,DISTINCT,OPTIONAL,GROUP,BY,ORDER,a},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{dymblue}\bfseries,
+  commentstyle=\color{guideframe}\itshape,
+  stringstyle=\color{exampleframe},
+  backgroundcolor=\color{codebg},
+  frame=leftline,framerule=2pt,rulecolor=\color{dymaccent},
+  xleftmargin=4mm,framexleftmargin=3mm,aboveskip=0.8\baselineskip,belowskip=0.6\baselineskip,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,
+  breaklines=true,breakatwhitespace=true,tabsize=2,upquote=true,
+  literate={à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+           {È}{{\`E}}1 {°}{{\textdegree}}1,
+}
+\renewcommand{\lstlistingname}{Listato}
+\renewcommand{\lstlistlistingname}{Elenco dei listati}
+
+% -----------------------------------------------------------------------------
+% 7. Riquadri didattici (tcolorbox)
+% -----------------------------------------------------------------------------
+\RequirePackage[skins,breakable]{tcolorbox}
+\RequirePackage{environ}
+\tcbset{dymbase/.style={enhanced,breakable,arc=1pt,boxrule=0pt,
+        left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,
+        fonttitle=\sffamily\bfseries\small,before skip=0.8\baselineskip,
+        after skip=0.8\baselineskip}}
+
+% Titolo opzionale "Etichetta -- #1"
+\newcommand{\dymopttitle}[2]{#1\if\relax\detokenize{#2}\relax\else{} -- #2\fi}
+
+% Definizione formale di un concetto.
+%   \begin{definizione}{Termine (ingl. Term)}{Fonte} ... \end{definizione}
+\newtcolorbox{definizione}[2]{dymbase,colback=defbg,colframe=dymaccent,
+  leftrule=3pt,coltitle=dymblue,colbacktitle=defbg,
+  title={\faBook\enspace Definizione -- #1},
+  after upper={\par\smallskip\hfill{\footnotesize\color{guideframe}\textit{Fonte: #2}}}}
+
+% Spiegazione intuitiva per chi non ha formazione di ingegneria dei sistemi.
+\newtcolorbox{perchinizia}[1][]{dymbase,colback=juniorbg,colframe=juniorframe,
+  leftrule=3pt,coltitle=juniorframe,colbacktitle=juniorbg,
+  title={\faGraduationCap\enspace\dymopttitle{Per chi inizia}{#1}}}
+
+% Esempio pratico, di norma sul caso di studio DymSat-1.
+\newtcolorbox{esempio}[1][]{dymbase,colback=examplebg,colframe=exampleframe,
+  leftrule=3pt,coltitle=exampleframe,colbacktitle=examplebg,
+  title={\faLightbulb[regular]\enspace\dymopttitle{Esempio}{#1}}}
+
+% Errore tipico o insidia da evitare.
+\newtcolorbox{attenzione}[1][]{dymbase,colback=warnbg,colframe=warnframe,
+  leftrule=3pt,coltitle=warnframe,colbacktitle=warnbg,
+  title={\faExclamationTriangle\enspace\dymopttitle{Attenzione}{#1}}}
+
+% Collegamento con la pratica MBSE.
+\newtcolorbox{mbse}[1][]{dymbase,colback=mbsebg,colframe=mbseframe,
+  leftrule=3pt,coltitle=mbseframe,colbacktitle=mbsebg,
+  title={\faProjectDiagram\enspace\dymopttitle{Nel contesto MBSE}{#1}}}
+
+% Concetto chiave: idea trasversale spiegata una volta, con un esempio motivante.
+%   \begin{concettochiave}{Nome del concetto} ... \end{concettochiave}
+\definecolor{keybg}{HTML}{FFF8DC}
+\definecolor{keyframe}{HTML}{9A7B00}
+\newtcolorbox{concettochiave}[1]{dymbase,colback=keybg,colframe=keyframe,
+  boxrule=0.6pt,leftrule=3pt,coltitle=keyframe,colbacktitle=keybg,
+  title={\faKey\enspace Concetto chiave -- #1}}
+
+% Punti chiave a fine capitolo.
+\newtcolorbox{insintesi}{dymbase,colback=white,colframe=dymblue,boxrule=0.8pt,
+  colbacktitle=dymblue,coltitle=white,
+  title={\faListUl\enspace In sintesi}}
+
+% Richiamo a un capitolo/paragrafo precedente: \richiamo{label}{testo}
+\newcommand{\richiamo}[2]{%
+  \par\smallskip\noindent
+  {\sffamily\small\color{dymaccent}\faUndo*\enspace\textbf{Richiamo (\Cref{#1}).}}\enspace
+  {\small #2}\par\smallskip}
+
+% Guida alla compilazione: istruzioni per l'autore, nascoste con \ShowGuidancefalse.
+\newtcolorbox{guidabox}{dymbase,colback=guidebg,colframe=guideframe,boxrule=0.4pt,
+  colbacktitle=guidebg,coltitle=guideframe,fontupper=\small\itshape,
+  title={\faEdit\enspace Guida alla compilazione}}
+\NewEnviron{guida}{\ifShowGuidance\begin{guidabox}\BODY\end{guidabox}\fi}
+
+% Segnaposto per figure da produrre.
+\newcommand{\figplaceholder}[2][5cm]{%
+  \begin{tcolorbox}[enhanced,height=#1,valign=center,halign=center,colback=white,
+    frame hidden,borderline={0.6pt}{0pt}{guideframe,dashed},arc=0pt]
+    {\sffamily\small\color{guideframe}\faImage\enspace #2}
+  \end{tcolorbox}}
+
+% -----------------------------------------------------------------------------
+% 8. Marcatori di completamento (convenzione ECSS / NASA)
+% -----------------------------------------------------------------------------
+% Tre forme (regole d'uso: notes/registro.md, «Aggiornamento B»):
+%   \TBC                      -> [TBC]               menzione nel testo della guida
+%   \TBC[motivo]              -> [TBC: motivo]        formato semplice (da migrare)
+%   \TBC[ID | descrizione | materiale necessario | dove cercarlo]
+%                             -> [TBC Q-05-101: descrizione]   formato nuovo
+% Il formato nuovo si riconosce dalla presenza di «|» nell'argomento; stampa tipo, ID e
+% descrizione (materiale e «dove cercarlo» vanno solo nell'appendice D, generata da
+% notes/tools/registro_aperti.py) e crea \label{aperto:ID} con un'ancora nel punto del
+% marcatore (l'ancora e' locale: non cambia la destinazione delle \label successive,
+% per esempio quella della figura). Se lo stesso ID compare piu' volte, vale solo la PRIMA occorrenza (la
+% protezione agisce alla lettura del file .aux, quindi non produce etichette duplicate
+% nemmeno quando una didascalia viene composta due volte).
+% Marcatore in una didascalia: SEMPRE \caption[titolo breve SENZA marcatore]{titolo
+% lungo con il marcatore}, altrimenti il marcatore (e la label) finisce nell'elenco
+% delle figure o delle tabelle. Mai marcatori nei titoli di capitolo o paragrafo.
+% \dymmark[ID]{tipo}{testo}: resa grafica comune ai tre comandi.
+\NewDocumentCommand{\dymmark}{o m m}{\textcolor{tbdred}{\sffamily\bfseries\small[#2%
+  \IfNoValueF{#1}{\nobreak\ #1}%
+  \if\relax\detokenize{#3}\relax\else: \mdseries #3\fi]}}
+\makeatletter
+% Protezione dai duplicati, eseguita alla lettura del file .aux: se l'etichetta
+% aperto:ID e' gia' definita, i \newlabel scritti fino a \pmdoc@apertofine si ignorano.
+\def\pmdoc@apertoinizio#1{%
+  \let\pmdoc@savednewlabel\newlabel
+  \@ifundefined{r@aperto:#1}{}{\def\newlabel##1##2{}}}
+\def\pmdoc@apertofine{\@ifundefined{pmdoc@savednewlabel}{}%
+  {\let\newlabel\pmdoc@savednewlabel}}
+\newcommand{\pmdoc@apertolabel}[1]{%
+  \@bsphack
+  \protected@write\@auxout{}{\string\pmdoc@apertoinizio{#1}}%
+  \let\pmdoc@savedHref\@currentHref
+  \begingroup\phantomsection\label{aperto:#1}\endgroup
+  \global\let\@currentHref\pmdoc@savedHref % hyperref assegna \@currentHref in modo globale
+  \protected@write\@auxout{}{\string\pmdoc@apertofine}%
+  \@esphack}
+\makeatother
+\ExplSyntaxOn
+\seq_new:N \l__pmdoc_aperto_seq
+\tl_new:N \l__pmdoc_aperto_id_tl
+\tl_new:N \l__pmdoc_aperto_desc_tl
+\cs_new_protected:Npn \__pmdoc_stampa:nnn #1#2#3 { \dymmark [#1] {#2} {#3} }
+\cs_generate_variant:Nn \__pmdoc_stampa:nnn { VnV }
+\cs_new_protected:Npn \__pmdoc_marcatore:nn #1#2
+  {
+    \tl_if_novalue:nTF {#2}
+      { \dymmark {#1} { } }
+      {
+        \tl_if_in:nnTF {#2} { | }
+          {
+            \seq_set_split:Nnn \l__pmdoc_aperto_seq { | } {#2}
+            \tl_set:Nx \l__pmdoc_aperto_id_tl
+              { \seq_item:Nn \l__pmdoc_aperto_seq { 1 } }
+            \tl_set:Nx \l__pmdoc_aperto_desc_tl
+              { \seq_item:Nn \l__pmdoc_aperto_seq { 2 } }
+            \use:c { pmdoc@apertolabel } { \l__pmdoc_aperto_id_tl }
+            \__pmdoc_stampa:VnV \l__pmdoc_aperto_id_tl {#1} \l__pmdoc_aperto_desc_tl
+          }
+          { \dymmark {#1} {#2} }
+      }
+  }
+\NewDocumentCommand{\TBD}{o}{ \__pmdoc_marcatore:nn {TBD} {#1} }
+\NewDocumentCommand{\TBC}{o}{ \__pmdoc_marcatore:nn {TBC} {#1} }
+\NewDocumentCommand{\TBW}{o}{ \__pmdoc_marcatore:nn {TBW} {#1} }
+\ExplSyntaxOff
+
+% Esito della validazione di una definizione (cap. Dymension in action)
+\newcommand{\valok}{{\textcolor{juniorframe}{\faCheckCircle}~\textsf{\small Coerente}}}
+\newcommand{\valprec}{{\textcolor{exampleframe}{\faInfoCircle}~\textsf{\small Coerente, con precisazioni}}}
+\newcommand{\valnoeq}{{\textcolor{mbseframe}{\faQuestionCircle}~\textsf{\small Nessun equivalente diretto}}}
+\newcommand{\valnv}{{\textcolor{guideframe}{\faMinusCircle}~\textsf{\small Non verificabile esternamente}}}
+% Tipi base di Dymension (PART, PORT, SIMPLE, ...)
+\newcommand{\dk}[1]{\textsf{\bfseries\small\color{mbseframe}#1}}
+
+% Termini e identificatori
+\newcommand{\oid}[1]{\texttt{#1}}                       % identificativo (es. BAT-01)
+\newcommand{\cls}[1]{\textsf{\textbf{\color{dymblue}#1}}} % classe / tipo
+\newcommand{\prop}[1]{\textsf{\itshape\color{dymaccent}#1}} % proprietà / relazione
+\newcommand{\ind}[1]{\textsf{\color{exampleframe}#1}}   % istanza / individuo
+\newcommand{\eng}[1]{(\textit{ingl.}~\textit{\foreignlanguage{english}{#1}})}
+
+% -----------------------------------------------------------------------------
+% 9. Bibliografia, collegamenti, riferimenti incrociati, glossario
+% -----------------------------------------------------------------------------
+% Indice analitico (makeindex eseguito da latexmk)
+\RequirePackage[noautomatic]{imakeidx}
+\makeindex[intoc,title={Indice analitico},columns=2]
+\RequirePackage[backend=biber,style=numeric,sorting=none,maxbibnames=4]{biblatex}
+\setcounter{biburlnumpenalty}{9000}\setcounter{biburllcpenalty}{7000}\setcounter{biburlucpenalty}{8000}
+\RequirePackage[colorlinks=true,linkcolor=dymblue,citecolor=dymaccent,
+                urlcolor=dymaccent,bookmarksnumbered=true,pdfusetitle=false]{hyperref}
+\RequirePackage{bookmark}
+\RequirePackage[italian,noabbrev]{cleveref}
+\crefname{lstlisting}{listato}{listati}
+\Crefname{lstlisting}{Listato}{Listati}
+\crefname{listing}{listato}{listati}
+\Crefname{listing}{Listato}{Listati}
+\RequirePackage[abbreviations,nonumberlist,section=section,
+                nogroupskip,stylemods,translate=babel,postdot]{glossaries-extra}
+\setabbreviationstyle{long-short}
+
+% Stile glossario "sedef": Termine (ingl. Term) Definizione. [Fonte: ...]
+%   user1 = termine inglese, user2 = fonte della definizione
+\newglossarystyle{sedef}{%
+  \setglossarystyle{list}%
+  \renewcommand*{\glossentry}[2]{%
+    \item[\glsentryitem{##1}\glstarget{##1}{\glossentryname{##1}}]%
+    \ifglshasfield{user1}{##1}{(\textit{ingl.}~\textit{\glscurrentfieldvalue})\space}{}%
+    \glossentrydesc{##1}\glspostdescription
+    \ifglshasfield{user2}{##1}{\space{\footnotesize\color{guideframe}[Fonte: \glscurrentfieldvalue]}}{}}%
+}
+
+% Metadati PDF e filigrana (risolti dopo la lettura di config/metadata.tex)
+\AtEndPreamble{%
+  \hypersetup{pdftitle={\DocOrganization{} -- \DocTitle},pdfauthor={\DocAuthor},
+    pdfsubject={\DocSubtitle},pdfkeywords={\DocKeywords},pdflang={it-IT}}%
+  \ifDraftWatermark
+    \RequirePackage[angle=45,scale=1,fontsize=3cm,color=tbdred!12,text={BOZZA}]{draftwatermark}%
+  \fi}
+
+% -----------------------------------------------------------------------------
+% 10. Aggiunte per il Derisking Handbook (regole di fedelta' alle fonti)
+% -----------------------------------------------------------------------------
+% Testo originale verbatim nel riquadro definizione, seguito dalla traduzione:
+%   \begin{definizione}{Termine (ingl. Term)}{NASA SEH, §3.4, p.~25~\cite{nasa-seh-2016}}
+%     \testooriginale{verbatim text}
+%     \traduzione Traduzione italiana.
+%   \end{definizione}
+% L'argomento opzionale e' la lingua babel del testo originale (default: english).
+\NewDocumentCommand{\testooriginale}{O{english} m}{%
+  \par\noindent{\small\textit{Testo originale:}\enspace
+  \foreignlanguage{#1}{\enquote{#2}}}\par\smallskip}
+\newcommand{\traduzione}{\noindent\textit{Traduzione:}\enspace}
+
+\endinput

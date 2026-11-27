@@ -1,0 +1,110 @@
+% =============================================================================
+%  FIG-06-02 -- Boehm 1986: modello a spirale
+%  Proprietario: g3 (lancio B). Fonte: boehm-1986-spiral (ACM SIGSOFT SEN 11(4), 1986;
+%  scansione: VERIFICATO A VISTA su build-tmp/g3/b86-0N-*.png, rasterizzate a 200 dpi dal
+%  PDF originale): §2, p. 15; §2.1, pp. 15-16; §2.2, p. 17; Fig. 1, p. 16.
+%  Opera protetta: la Fig. 1 NON e' copiata; (a) e' ridisegnata dal testo di §2.1-2.2,
+%  (b) elenca in sequenza le etichette dei quattro giri lette nella Fig. 1.
+%  Non e' il diagramma del 1988 (assente dalla cartella).
+%  Log nodo per nodo: notes/g3-diagrammi.md. Nessun nodo «ipotesi».
+% =============================================================================
+\begin{figure}[tbp]
+  \centering
+  {\sffamily\small\textbf{(a)} Un ciclo della spirale (testo, §2.1--2.2)\par}\smallskip
+  \begin{tikzpicture}[
+      att/.style={pm attivita,text width=74mm,minimum height=9mm},
+      lat/.style={pm attivita,text width=40mm,minimum height=9mm},
+      dec/.style={pm decisione,text width=26mm,font=\sffamily\footnotesize},
+      every node/.append style={execute at begin node={\hyphenpenalty=10000}}]
+    \node[pm inizio,text width=74mm,font=\sffamily\small] (s) at (0,0) {\textbf{Inizio}:
+      ipotesi che una missione operativa possa essere migliorata da uno sforzo software};
+    \node[att] (q1) at (0,-1.65) {\textbf{1.} Identificare gli obiettivi della porzione di
+      prodotto in elaborazione, i modi alternativi di realizzarla e i vincoli};
+    \node[att] (q2) at (0,-3.3) {\textbf{2.} Valutare le alternative rispetto a obiettivi e
+      vincoli; individuare le aree di incertezza};
+    \node[att] (q2b) at (0,-5.05) {Se sono fonti significative di rischio: formulare una
+      strategia economicamente conveniente per risolverle (prototipi, simulazione,
+      questionari agli utenti, modelli analitici)};
+    \node[dec] (d1) at (0,-7.35) {Quali rischi restano dominanti?};
+    \node[lat] (ev) at (-4.9,-7.35) {Passo evolutivo: specifica minima della natura del
+      prodotto, piano del livello successivo di prototipazione, prototipo più dettagliato};
+    \node[lat] (wf) at (4.9,-7.35) {Approccio a cascata di base, modificato per includere
+      lo sviluppo incrementale};
+    \node[att] (q3) at (0,-9.75) {\textbf{3.} Sviluppare e verificare il prodotto del livello
+      successivo; il rischio decide quanto tempo e sforzo dare a pianificazione, gestione
+      della configurazione, assicurazione qualità, verifica formale, prove};
+    \node[att] (q4) at (0,-11.6) {\textbf{4.} Pianificare le fasi successive (anche
+      incrementi del prodotto o componenti affidati a singole organizzazioni o persone)};
+    \node[pm gate,text width=74mm] (rv) at (0,-13.35) {Revisione di fine ciclo: prodotti
+      del ciclo, piani e risorse del ciclo successivo; impegno reciproco delle parti};
+    \node[dec] (d2) at (0,-15.45) {L'ipotesi regge? (verifica in qualunque momento)};
+    \node[pm fine,text width=34mm,font=\sffamily\small] (fn) at (-4.9,-15.45) {Spirale
+      terminata};
+    \node[pm fine,text width=38mm,font=\sffamily\small] (fs) at (4.9,-15.45) {Software
+      installato; ipotesi verificata osservando l'effetto sulla missione};
+    \draw[pm freccia] (s) -- (q1);
+    \draw[pm freccia] (q1) -- (q2);
+    \draw[pm freccia] (q2) -- (q2b);
+    \draw[pm freccia] (q2b) -- (d1);
+    \draw[pm freccia] (d1) -- node[pm etichetta,above,text width=21mm,align=center]
+      {prestazioni o interfaccia utente} (ev);
+    \draw[pm freccia] (d1) -- node[pm etichetta,above,text width=21mm,align=center]
+      {sviluppo del programma o interfacce} (wf);
+    \draw[pm freccia] (ev.south) |- ([yshift=2mm]q3.west);
+    \draw[pm freccia] (wf.south) |- ([yshift=2mm]q3.east);
+    \draw[pm freccia] (q3) -- (q4);
+    \draw[pm freccia] (q4) -- (rv);
+    \draw[pm freccia] (rv) -- (d2);
+    \draw[pm freccia] (d2) -- node[pm etichetta,above] {no} (fn);
+    \draw[pm freccia] (d2) -- node[pm etichetta,above,text width=17mm,align=center]
+      {sì, software installato} (fs);
+    \draw[pm freccia ritorno] (d2.south) -- ++(0,-0.45) -- ++(-7.55,0)
+      node[pm etichetta,above right,pos=0.62,text width=60mm,align=left] {sì: giro
+      successivo (il costo cumulato cresce lungo il raggio)} |- (q1.west);
+  \end{tikzpicture}
+  \caption[Boehm 1986: modello a spirale]{Boehm 1986: modello a spirale.
+    (a) Un ciclo, elaborazione degli autori dal testo
+    \cite[§2.1, pp.~15--16; §2.2, p.~17]{boehm-1986-spiral}; i numeri 1--4 sono i quattro
+    quadranti della Fig.~1 \cite[Fig.~1, p.~16]{boehm-1986-spiral}. La parte (b), nella
+    pagina seguente, riporta in sequenza i quattro giri della stessa figura. Articolo
+    letto a vista su una scansione; non è il diagramma del 1988, assente dalla cartella.}
+  \label{fig:rischio-spirale-1986}
+\end{figure}
+\begin{figure}[tbp]
+  \ContinuedFloat
+  \centering
+  {\sffamily\small\textbf{(b)} I quattro giri della Fig.~1 (dall'interno verso
+    l'esterno)\par}\smallskip
+  \begin{tikzpicture}[
+      giro/.style={pm attivita,text width=52mm,minimum height=16mm},
+      every node/.append style={execute at begin node={\hyphenpenalty=10000}}]
+    \node[giro] (g1) at (-4.3,0) {\textbf{Giro 1}: analisi del rischio; prototipo~1;
+      concetto operativo; piano dei requisiti e piano del ciclo di vita};
+    \node[giro] (g2) at (4.3,0) {\textbf{Giro 2}: analisi del rischio; prototipo~2;
+      requisiti software; validazione dei requisiti; piano di sviluppo};
+    \node[giro] (g3) at (4.3,-3.9) {\textbf{Giro 3}: analisi del rischio; prototipo~3;
+      progetto del prodotto software; validazione e verifica del progetto; integrazione e
+      prova (nel quadrante di pianificazione)};
+    \node[giro] (g4) at (-4.3,-3.9) {\textbf{Giro 4}: analisi del rischio; prototipo
+      operativo; progetto di dettaglio; codice; prova di unità; integrazione e prova; prova
+      di accettazione; messa in opera};
+    \node[pm gate,text width=20mm,font=\sffamily\footnotesize\bfseries] (r12) at (0,0)
+      {Revisione e impegno};
+    \node[pm gate,text width=20mm,font=\sffamily\footnotesize\bfseries] (r23) at (4.3,-1.95)
+      {Revisione e impegno};
+    \node[pm gate,text width=20mm,font=\sffamily\footnotesize\bfseries] (r34) at (0,-3.9)
+      {Revisione e impegno};
+    \draw[pm freccia] (g1) -- (r12);
+    \draw[pm freccia] (r12) -- (g2);
+    \draw[pm freccia] (g2) -- (r23);
+    \draw[pm freccia] (r23) -- (g3);
+    \draw[pm freccia] (g3) -- (r34);
+    \draw[pm freccia] (r34) -- (g4);
+  \end{tikzpicture}
+  \caption[]{Boehm 1986: modello a spirale (continua). (b) Le etichette dei quattro giri
+    della Fig.~1, lette a vista e tradotte, nell'ordine dei quadranti 2, 3 e 4; le
+    revisioni fra un giro e l'altro vengono dal testo, che chiude ogni ciclo con una
+    revisione e un passo di impegno, e corrispondono all'asse \enquote{commitment
+    partition} della figura \cite[§2.1, p.~16; Fig.~1, p.~16]{boehm-1986-spiral}.
+    Elaborazione degli autori; la figura originale non è riprodotta.}
+\end{figure}

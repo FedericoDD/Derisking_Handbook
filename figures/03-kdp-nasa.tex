@@ -1,0 +1,136 @@
+% =============================================================================
+%  FIG-03-01 -- NASA: ciclo di vita, KDP e decisione go/no-go
+%  Proprietario: g1 (cap. 03). Inserita in sec:ciclo-kdp. Label: fig:ciclo-kdp-nasa.
+%  Fonte: nasa-seh-2016, §3.0, p. 17 (testo) e Fig. 3.0-1, p. 18 (letta a vista,
+%  build-tmp/g1/src/nasa*-028.png); collocazione di PLAR e DR nella Fase E dal riquadro
+%  della Fase E, §3.8, p. 32. Log nodo per nodo: notes/g1-diagrammi.md (FIG-03-01).
+%  Sotto-diagrammi: (a) Formulation; (b) Implementation con i ri-voli; (c) decisione a
+%  ogni KDP. Connettori: 1 = da (a) a (b); 2 = rientro dai ri-voli alla fase appropriata.
+%  Nessun nodo «ipotesi».
+% =============================================================================
+\begin{figure}[p]
+  \centering
+  \begin{tikzpicture}[x=1mm,y=1mm,
+      nohyph/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+      fase/.style={pm attivita,nohyph,font=\sffamily\footnotesize,text width=18mm,
+                   minimum height=15mm,inner sep=1.1mm},
+      kdp/.style={pm gate,font=\sffamily\footnotesize\bfseries,minimum height=9mm,
+                  inner xsep=0.4mm,chamfered rectangle xsep=1.2mm},
+      rev/.style={pm gate,nohyph,font=\sffamily\footnotesize,text width=26mm,
+                  minimum height=6.5mm,inner sep=0.9mm},
+      doc/.style={pm prodotto,nohyph,font=\sffamily\footnotesize,text width=27mm,
+                  minimum height=6.5mm,inner sep=0.9mm},
+      evt/.style={pm attivita,nohyph,font=\sffamily\footnotesize,text width=27mm,
+                  minimum height=6.5mm,inner sep=0.9mm},
+      conf/.style={draw=guideframe,thick},
+      titolo/.style={font=\sffamily\small\bfseries,text=dymblue,anchor=west}]
+    % ---------------------------------------------------------------- (a) Formulation
+    \node[titolo] at (0,7) {(a) \emph{Formulation}};
+    \node[pm inizio,nohyph,font=\sffamily\footnotesize\bfseries,text width=62mm]
+      (ini) at (84,0) {Riconoscimento di un bisogno o scoperta di un'opportunità};
+    \node[fase] (pa) at (20,-21) {\textbf{Pre-Phase A}\\\emph{Concept Studies}};
+    \node[kdp]  (ka) at (40,-21) {KDP\\A};
+    \node[fase] (fa) at (60,-21) {\textbf{Phase A}\\\emph{Concept and Technology Development}};
+    \node[kdp]  (kb) at (80,-21) {KDP\\B};
+    \node[fase] (fb) at (100,-21) {\textbf{Phase B}\\\emph{Preliminary Design and Technology Completion}};
+    \node[kdp]  (kc) at (120,-21) {KDP\\C};
+    \node[pm connettore] (c1a) at (140,-21) {1};
+    \node[pm etichetta,above=0.8mm of ka,align=center] {\emph{Approval for}\\\emph{Formulation}};
+    \node[pm etichetta,above=0.8mm of kc,align=center] {\emph{Approval for}\\\emph{Implementation}};
+    \node[pm connettore] (c2a) at (106,-7) {2};
+    \draw[pm freccia ritorno] (c2a.west) -| (fb.north);
+    \draw[pm freccia] (ini.west) -| (pa.north);
+    \draw[pm freccia] (pa) -- (ka);
+    \draw[pm freccia] (ka) -- (fa);
+    \draw[pm freccia] (fa) -- (kb);
+    \draw[pm freccia] (kb) -- (fb);
+    \draw[pm freccia] (fb) -- (kc);
+    \draw[pm freccia] (kc) -- (c1a);
+    % confini di fase (colonne della Fig. 3.0-1)
+    \foreach \x in {40,80,120} \draw[conf] (\x,-26) -- (\x,-63);
+    % documenti
+    \node[doc] (da1) at (20,-38) {FAD, FA;\\\emph{Preliminary Project Requirements}};
+    \node[doc] (da2) at (60,-38) {\emph{Preliminary Project Plan}};
+    \node[doc] (da3) at (100,-38) {\emph{Baseline Project Plan}};
+    % revisioni
+    \node[rev] (ra1) at (20,-54) {MCR};
+    \node[rev] (ra2) at (60,-54) {SRR*;\\SDR* (umano);\\MDR* (robotico);\\ASM (agenzia)};
+    \node[rev] (ra3) at (100,-54) {PDR*};
+    \node[rev,text width=140mm] (rs) at (75,-68)
+      {Supporto (fasi A--D): \emph{Peer Reviews, Subsystem PDFs} (sic), \emph{Subsystem
+       CDRs, System Reviews}};
+    % ---------------------------------------------------------------- (b) Implementation
+    \node[titolo] at (27,-77) {(b) \emph{Implementation}};
+    \node[pm connettore] (c1b) at (20,-77) {1};
+    \node[fase] (fc) at (20,-94) {\textbf{Phase C}\\\emph{Final Design and Fabrication}};
+    \node[kdp]  (kd) at (40,-94) {KDP\\D};
+    \node[fase] (fd) at (60,-94) {\textbf{Phase D}\\\emph{System Assembly, Integration \& Test, Launch \& Checkout}};
+    \node[kdp]  (ke) at (80,-94) {KDP\\E};
+    \node[fase] (fe) at (100,-94) {\textbf{Phase E}\\\emph{Operations and Sustainment}};
+    \node[kdp]  (kf) at (120,-94) {KDP\\F};
+    \node[fase] (ff) at (140,-94) {\textbf{Phase F}\\\emph{Closeout}};
+    \draw[pm freccia] (c1b) -- (fc);
+    \draw[pm freccia] (fc) -- (kd);
+    \draw[pm freccia] (kd) -- (fd);
+    \draw[pm freccia] (fd) -- (ke);
+    \draw[pm freccia] (ke) -- (fe);
+    \draw[pm freccia] (fe) -- (kf);
+    \draw[pm freccia] (kf) -- (ff);
+    % KDP E cade nella Fase D (Fig. 3.0-1, a vista): confine D/E a destra di KDP E
+    \foreach \x in {40,87.5,120} \draw[conf] (\x,-99) -- (\x,-160);
+    % eventi
+    \node[evt] (eb2) at (60,-113) {\emph{Launch}};
+    \node[evt] (eb3) at (103.5,-113) {\emph{End of Mission}};
+    \node[evt] (eb4) at (140,-113) {\emph{Final Archival of Data}};
+    % revisioni
+    \node[rev,text width=22mm] (rb1) at (21,-128) {CDR*/PRR;\\SIR*};
+    \node[rev,text width=31mm] (rb2) at (60,-129) {ORR*; FRR (umano);\\MRR (robotico);\\altre: SAR, SMSR,\\LRR (LV), FRR (LV)};
+    \node[rev] (rb3) at (103.5,-128) {PLAR; CERR; DR};
+    \node[rev] (rb4) at (140,-128) {DRR};
+    \node[pm fine,font=\sffamily\footnotesize\bfseries] (fine) at (140,-143) {Fine del progetto};
+    \draw[pm freccia] (rb4) -- (fine);
+    % ri-voli (volo umano)
+    \node[evt] (eof) at (103.5,-143) {\emph{End of Flight}};
+    \node[rev,text width=12mm] (pfar) at (103.5,-155) {PFAR};
+    \node[font=\sffamily\footnotesize\itshape,text=dymblue,anchor=west]
+      at (pfar.east) {\,ri-voli (volo umano)};
+    \node[evt] (insp) at (60,-146) {\emph{Inspections and Refurbishment}};
+    \node[evt,text width=30mm] (rient) at (24,-158)
+      {Rientro nella fase appropriata se servono modifiche fra i voli};
+    \node[pm connettore] (c2b) at (24,-143) {2};
+    \draw[pm freccia] (eof) -- (pfar);
+    \draw[pm freccia] (pfar.west) -| (insp.south);
+    \draw[pm freccia] (insp) -- (rb2);
+    \fill[dymaccent] (72,-155) circle (0.7mm);
+    \draw[pm freccia ritorno] (72,-155) -- (72,-158) -- (rient.east);
+    \draw[pm freccia ritorno] (rient) -- (c2b);
+    \draw[pm freccia ritorno] (rient.west) -- ++(-5.5,0) |- (fc.west);
+    % ---------------------------------------------------------------- (c) decisione a ogni KDP
+    \node[titolo] at (0,-171) {(c) Decisione a ogni KDP};
+    \node[kdp,font=\sffamily\footnotesize\bfseries] (kx) at (14,-181) {KDP};
+    \node[pm decisione,aspect=2.8,font=\sffamily\footnotesize,text width=25mm] (dx) at (56,-181)
+      {Progetto pronto per la fase successiva?};
+    \node[pm etichetta,anchor=south west] at (dx.north) {\emph{decision authority}};
+    \node[pm attivita,font=\sffamily\footnotesize,text width=54mm] (go) at (128,-181)
+      {Passare alla fase successiva (o al KDP successivo); eventuali \emph{liens} da
+       rimuovere entro un periodo concordato};
+    \node[pm decisione,aspect=2.8,font=\sffamily\footnotesize,text width=25mm] (dy) at (56,-203)
+      {Nuovo tentativo consentito?};
+    \node[pm attivita,font=\sffamily\footnotesize,text width=24mm] (fix) at (14,-203)
+      {Rimuovere le carenze che hanno impedito il passaggio};
+    \node[pm fine,font=\sffamily\footnotesize\bfseries] (term) at (110,-203) {Progetto terminato};
+    \draw[pm freccia] (kx) -- (dx);
+    \draw[pm freccia] (dx) -- node[pm etichetta,above] {go} (go);
+    \draw[pm freccia] (dx) -- node[pm etichetta,right=1mm] {no-go} (dy);
+    \draw[pm freccia] (dy) -- node[pm etichetta,above] {no} (term);
+    \draw[pm freccia] (dy) -- node[pm etichetta,above] {sì} (fix);
+    \draw[pm freccia ritorno] (fix) -- node[pm etichetta,right=1mm] {ritentare più tardi} (kx);
+  \end{tikzpicture}
+  \caption[NASA: ciclo di vita, KDP e decisione go/no-go]{NASA: ciclo di vita di un
+    progetto di volo spaziale, KDP e decisione go/no-go. (a)--(b) Ridisegnati dalla
+    Fig.~3.0-1 di \cite[p.~18]{nasa-seh-2016}; * = revisione che richiede uno
+    \emph{Standing Review Board}; linee verticali: confini fra le fasi, come
+    nell'originale; PLAR e DR nella Fase~E come in \cite[§3.8, p.~32]{nasa-seh-2016}; inizio e fine da \cite[§3.0, p.~17]{nasa-seh-2016}. (c)
+    Elaborazione degli autori da \cite[§3.0, p.~17]{nasa-seh-2016}.}
+  \label{fig:ciclo-kdp-nasa}
+\end{figure}

@@ -1,0 +1,185 @@
+% =============================================================================
+%  Termini e definizioni (glossaries-extra)
+%  user1 = termine inglese, user2 = fonte della definizione (sigla, § e pagina)
+%  Proprietario: orchestratore.
+%
+%  REGOLA: nessuna voce senza fonte. Una voce entra qui solo quando il capitolo
+%  proprietario ha pubblicato il riquadro definizione corrispondente, con il
+%  testo originale verificato su notes/sources/*.txt. Gli scrittori propongono
+%  le voci all'orchestratore nel formato seguente (non le inseriscono da se'):
+%
+%  \newglossaryentry{gl-<termine>}{name={Termine italiano},user1={English term},
+%    description={Traduzione italiana fedele della definizione},
+%    user2={NASA SEH, App.~B, p.~194}}
+% =============================================================================
+
+% --- Cap. 2 (richieste g1; riquadri def:compl-*) --------------------------------
+% nasa-seh-2016, App. B, p. 192 (PDF 202, voce su due colonne); App. B, p. 185; §2.4, p. 11
+\newglossaryentry{gl-sistema}{name={Sistema},user1={System},
+  description={(1) L'insieme di elementi che funzionano insieme per produrre la capacità di
+  soddisfare un bisogno; gli elementi comprendono hardware, software, attrezzature,
+  infrastrutture, personale, processi e procedure. (2) Il prodotto finale e i prodotti
+  abilitanti che compongono un sistema},
+  user2={NASA SEH, App.~B, p.~192}}
+\newglossaryentry{gl-margine}{name={Margine},user1={Margin},
+  description={Le riserve mantenute nel budget, nelle schedule previste e nei parametri di
+  prestazione tecnica per tener conto di incertezze e rischi; assegnate durante la
+  formulazione e consumate man mano che il progetto avanza},
+  user2={NASA SEH, App.~B, p.~185}}
+\newglossaryentry{gl-validazione}{name={Validazione di un prodotto},user1={Validation of a product},
+  description={Dimostrazione che il prodotto raggiunge lo scopo previsto nell'ambiente
+  previsto, cioè che soddisfa le aspettative del cliente e degli altri stakeholder, tramite
+  prova, analisi, ispezione o dimostrazione},
+  user2={NASA SEH, §2.4, p.~11}}
+
+% --- Cap. 3 (richieste g1; riquadri def:ciclo-*) --------------------------------
+% nasa-seh-2016, App. B, pp. 182, 183, 184, 193; §3.11.1, p. 34
+\newglossaryentry{gl-kdp}{name={Key Decision Point},user1={Key Decision Point},
+  description={L'evento in cui l'autorità decisionale stabilisce se un programma o progetto è
+  pronto a passare alla fase successiva del ciclo di vita (o al KDP successivo)},
+  user2={NASA SEH, App.~B, p.~184}}
+\newglossaryentry{gl-formulation}{name={Fase di formulazione},user1={Formulation Phase},
+  description={La prima parte del ciclo di vita gestionale NASA (NPR 7120.5) in cui si fissano
+  i requisiti di sistema, si determinano i concetti fattibili, si fissa una definizione del
+  sistema per il concetto scelto e ci si prepara alla realizzazione},
+  user2={NASA SEH, App.~B, p.~182}}
+\newglossaryentry{gl-implementation}{name={Fase di realizzazione},user1={Implementation Phase},
+  description={La parte del ciclo di vita gestionale NASA (NPR 7120.5) in cui si completa il
+  progetto di dettaglio e i prodotti vengono fabbricati, assemblati, integrati, provati e
+  consegnati agli utenti},
+  user2={NASA SEH, App.~B, p.~183}}
+\newglossaryentry{gl-tailoring}{name={Tailoring (NASA)},user1={Tailoring},
+  description={Processo usato per adattare un requisito prescritto, o ottenerne l'esenzione,
+  secondo le esigenze di un'attività specifica; produce deviazioni e deroghe secondo il
+  momento della richiesta. Definizione NASA: la definizione ECSS non è nella cartella; il
+  PMBOK~7 ha una definizione propria (Guida, sez.~3, p.~197)},
+  user2={NASA SEH, App.~B, p.~193}}
+\newglossaryentry{gl-customization}{name={Customization},user1={Customization},
+  description={La modifica delle pratiche raccomandate di ingegneria dei sistemi usate per
+  soddisfare i requisiti di ingegneria dei sistemi; non richiede deroghe},
+  user2={NASA SEH, §3.11.1, p.~34 (da NPR 7123.1)}}
+
+% --- Cap. 4 e 5 (richieste g2) ----------------------------------------------------
+% nasa-seh-2016, App. B, pp. 194-195; §6.8, p. 160; gao-26-108457, p. 22, nota 47; sobek-1999-sbce
+\newglossaryentry{gl-trl}{name={Livello di maturità tecnologica},user1={Technology Readiness Level},
+  description={Scala con cui misurare la maturità di una tecnologia, da 1 (ricerca tecnologica di
+  base) a 9 (prova del sistema, lancio e operazioni). Di norma è richiesto un TRL~6 (tecnologia
+  dimostrata in un ambiente rilevante) perché una tecnologia sia integrata in un processo di
+  ingegneria dei sistemi},
+  user2={NASA SEH, App.~B, p.~195}}
+\newglossaryentry{gl-technology-assessment}{name={Valutazione tecnologica},user1={Technology Assessment},
+  description={Processo sistematico che accerta la necessità di sviluppare o inserire avanzamenti
+  tecnologici in un sistema, nel quadro della scomposizione di prodotto (PBS); si articola nella
+  determinazione della maturità attuale in TRL e nella valutazione della difficoltà di passare da un
+  TRL al successivo (AD2)},
+  user2={NASA SEH, App.~B, p.~194}}
+\newglossaryentry{gl-technology-development-plan}{name={Piano di sviluppo tecnologico},user1={Technology Development Plan},
+  description={Documento richiesto per la transizione dalla Fase~A alla Fase~B che identifica
+  tecnologie da sviluppare, sistemi heritage da modificare, percorsi alternativi, posizioni di
+  ripiego con le corrispondenti riduzioni di prestazioni, milestone, metriche e punti di decisione
+  chiave; è incluso nel piano di progetto preliminare},
+  user2={NASA SEH, App.~B, p.~194}}
+\newglossaryentry{gl-tecnologia-critica}{name={Tecnologia critica},user1={critical technology},
+  description={Tecnologia nuova o innovativa da cui un programma o una piattaforma dipende per
+  sviluppare con successo un sistema o per raggiungere una soglia operativa (definizione del DOD
+  riportata dal GAO)},
+  user2={GAO-26-108457, p.~22, nota~47 (fonte secondaria)}}
+\newglossaryentry{gl-trade-study}{name={Studio di trade-off},user1={Trade Study},
+  description={Mezzo per valutare progetti di sistema ideando modi alternativi di soddisfare i
+  requisiti funzionali, valutandoli in termini di misure di efficacia e di costo del sistema,
+  ordinandoli secondo criteri di selezione appropriati, scartando i meno promettenti e passando, se
+  serve, al livello di dettaglio successivo},
+  user2={NASA SEH, App.~B, p.~195}}
+\newglossaryentry{gl-decision-analysis}{name={Analisi delle decisioni},user1={Decision Analysis},
+  description={Quadro entro cui analisi di diverso tipo si applicano alla formulazione e alla
+  caratterizzazione delle alternative di decisione che meglio attuano le priorità di chi decide,
+  dato lo stato delle sue conoscenze},
+  user2={NASA SEH, §6.8, p.~160}}
+\newglossaryentry{gl-sbce}{name={Progettazione concorrente basata su insiemi},user1={set-based concurrent engineering},
+  description={Approccio che comincia considerando in modo ampio insiemi di soluzioni possibili e
+  restringe gradualmente l'insieme delle possibilità fino a convergere su una soluzione finale},
+  user2={Sobek, Ward e Liker (1999), introduzione}}
+
+% --- Cap. 6 e 7 (richieste g3) ----------------------------------------------------
+% nasa-seh-2016, §6.4, p. 138; App. B, p. 176; p. 124; App. B, pp. 177, 181;
+% boehm-2000-spiral, §1.2, p. 3; ecss-e-hb-10-02a, §3.2.6, p. 9
+\newglossaryentry{gl-rischio-nasa}{name={Rischio (NASA)},user1={Risk},
+  description={Possibilità di carenze di prestazione, che possono concretizzarsi in futuro,
+  rispetto al raggiungimento di requisiti di prestazione stabiliti ed enunciati in modo
+  esplicito. Il PMBOK~7 ha una definizione propria (§2.8.5)},
+  user2={NASA SEH, §6.4, p.~138}}
+\newglossaryentry{gl-rischio-accettabile}{name={Rischio accettabile},user1={Acceptable Risk},
+  description={Rischio compreso e accettato dal programma o progetto, dall'autorità di
+  governo, dalla direzione di missione e dagli altri clienti, tale che non sia richiesta
+  alcuna ulteriore azione specifica di mitigazione},
+  user2={NASA SEH, App.~B, p.~176}}
+\newglossaryentry{gl-spirale}{name={Modello di sviluppo a spirale},user1={Spiral development model},
+  description={Generatore di modelli di processo guidato dal rischio, usato per guidare
+  l'ingegneria concorrente, con più parti interessate, di sistemi a forte contenuto
+  software; cresce per cicli il grado di definizione riducendo il rischio e usa traguardi
+  di ancoraggio per l'impegno delle parti interessate},
+  user2={Boehm, CMU/SEI-2000-SR-008, §1.2, p.~3}}
+\newglossaryentry{gl-filosofia-modelli}{name={Filosofia dei modelli},user1={Model philosophy},
+  description={Definizione del numero ottimale e delle caratteristiche dei modelli fisici
+  necessari per raggiungere la fiducia nella verifica del prodotto, con la pianificazione
+  più breve e un adeguato bilanciamento di costi e rischi},
+  user2={ECSS-E-HB-10-02A, §3.2.6, p.~9}}
+\newglossaryentry{gl-breadboard}{name={Breadboard},user1={Breadboard},
+  description={Unità a bassa fedeltà che dimostra solo la funzione, senza considerare forma
+  o ingombro (hardware) o piattaforma (software); usa spesso componenti commerciali o ad hoc
+  e non fornisce informazioni definitive sulle prestazioni operative},
+  user2={NASA SEH, p.~124; App.~B, p.~177}}
+\newglossaryentry{gl-unita-ingegneristica}{name={Unità ingegneristica},user1={Engineering Unit},
+  description={Unità ad alta fedeltà che dimostra aspetti critici dei processi di ingegneria
+  dello sviluppo dell'unità operativa; somiglia il più possibile al prodotto finale ed è
+  provata per stabilire la fiducia che il progetto funzionerà negli ambienti previsti},
+  user2={NASA SEH, p.~124; App.~B, p.~181}}
+
+% --- Cap. 8, 9, 10 (richieste g4) ---------------------------------------------------
+% pmbok-7, glossario pp. 323, 318, 308; §2.4, p. 127; §2.2, p. 96; §2.7, p. 164
+% goldratt-1997-cc, pp. 54, 67 (ROMANZO: narrazione, non definizioni formali)
+\newglossaryentry{gl-rolling-wave}{name={Pianificazione a onde},user1={rolling wave planning},
+  description={Metodo di pianificazione iterativo in cui il lavoro a breve termine è
+  pianificato in dettaglio e il lavoro futuro a un livello più alto},
+  user2={PMBOK~7, glossario, p.~323}}
+\newglossaryentry{gl-progressive-elaboration}{name={Elaborazione progressiva},user1={progressive elaboration},
+  description={Processo iterativo con cui si aumenta il dettaglio di un piano di gestione
+  del progetto man mano che diventano disponibili più informazioni e stime più accurate},
+  user2={PMBOK~7, glossario, p.~318}}
+\newglossaryentry{gl-contingency-reserve}{name={Riserva di contingenza},user1={contingency reserve},
+  description={Tempo o denaro allocato nella baseline di schedula o di costo per rischi
+  noti con strategie di risposta attive},
+  user2={PMBOK~7, glossario, p.~308}}
+\newglossaryentry{gl-planning-domain}{name={Planning performance domain},user1={Planning performance domain},
+  description={Dominio del PMBOK~7 in cui la pianificazione organizza, elabora e coordina
+  il lavoro di progetto per tutta la durata del progetto},
+  user2={PMBOK~7, §2.4, p.~127}}
+\newglossaryentry{gl-feeding-buffer}{name={Buffer di alimentazione},user1={feeding buffer},
+  description={Nel romanzo di Goldratt: protegge il cammino (poi catena) critico dai ritardi
+  dei percorsi non critici che lo alimentano (narrazione, non definizione formale)},
+  user2={Goldratt, Critical Chain, p.~67}}
+\newglossaryentry{gl-student-syndrome}{name={Sindrome dello studente},user1={student syndrome},
+  description={Nel romanzo di Goldratt: non c'è fretta, quindi si comincia all'ultimo
+  minuto; uno dei tre meccanismi che sprecano la sicurezza delle stime (battuta del narratore)},
+  user2={Goldratt, Critical Chain, p.~54}}
+\newglossaryentry{gl-project-team-pmbok}{name={Gruppo di progetto (PMBOK~7)},user1={project team},
+  description={Insieme di persone che svolgono il lavoro del progetto per raggiungerne gli
+  obiettivi. Da non confondere con il Technical Team del NASA SEH},
+  user2={PMBOK~7, §2.2, p.~96}}
+\newglossaryentry{gl-measurement-domain}{name={Measurement performance domain},user1={Measurement performance domain},
+  description={Dominio del PMBOK~7: valutare le prestazioni del progetto e attuare le
+  risposte adeguate per mantenere prestazioni ottimali},
+  user2={PMBOK~7, §2.7, p.~164}}
+
+% --- Cap. 11 (richieste g5) -----------------------------------------------------------
+% crs-r41526, sez. "Footnotes", nota 1 e nota 20
+\newglossaryentry{gl-programma-di-record}{name={Programma di record},user1={program of record},
+  description={Termine usato talvolta dai funzionari del DOD per indicare, in generale, un
+  programma inserito nel piano pluriennale della difesa (FYDP) destinato a fornire una
+  capacità nuova, migliorata o continuativa (materiale, arma, sistema informativo o
+  servizio) in risposta a un bisogno approvato},
+  user2={CRS R41526, sez.~«Footnotes», nota~1}}
+\newglossaryentry{gl-rappresentativo-minaccia}{name={Rappresentativo della minaccia},user1={threat-representative},
+  description={Detto di un UAV in generale simile, per progetto e capacità, agli UAV
+  impiegati da potenziali avversari},
+  user2={CRS R41526, sez.~«Footnotes», nota~20}}

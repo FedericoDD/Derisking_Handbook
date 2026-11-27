@@ -1,0 +1,111 @@
+% =============================================================================
+%  Come leggere questo documento
+% =============================================================================
+\addchap{Come leggere questo documento}
+\label{ch:guida-lettura}
+
+\addsec{A chi è rivolto}
+Questo handbook è scritto per i system engineer e i Project Engineering Manager che
+affrontano la curva di apprendimento del derisking del ciclo di vita e della gestione di
+progetti critici, in particolare nell'aerospazio e nella difesa, in un contesto VUCA
+(volatile, incerto, complesso e ambiguo; \cref{cap:complessita-incertezza}). Tratta un
+problema preciso: come pianificare e condurre lo sviluppo di un sistema complesso quando i
+tempi sono stretti e l'incertezza iniziale è alta. Il filo applicativo è lo sviluppo di armi
+laser a energia diretta, documentato con fonti pubbliche (\cref{cap:casi-di-studio}). Non
+servono conoscenze pregresse di project management: ogni concetto è introdotto in modo
+intuitivo e poi definito con le parole della sua fonte.
+
+\addsec{Percorso}
+\begin{enumerate}
+  \item \Cref{cap:introduzione}: scopo, lettori e natura delle fonti.
+  \item \Cref{cap:complessita-incertezza}: che cosa rende un sistema complesso e
+        perché la complessità porta rischio.
+  \item \Cref{cap:ciclo-di-vita-fasi}: le fasi di progetto secondo NASA e secondo
+        ECSS, messe a confronto.
+  \item \Cref{cap:maturita-tecnologica}: la maturità tecnologica e i suoi livelli.
+  \item \Cref{cap:trade-off-set-based}: studi di trade-off e progettazione
+        \emph{set-based}.
+  \item \Cref{cap:sviluppo-guidato-rischio}: lo sviluppo guidato dal rischio.
+  \item \Cref{cap:filosofia-modelli}: la filosofia dei modelli.
+  \item \Cref{cap:pianificazione-buffer}: la pianificazione e i buffer.
+  \item \Cref{cap:organizzazione-squadre}: l'organizzazione delle squadre.
+  \item \Cref{cap:misurare-avanzamento}: come misurare l'avanzamento.
+  \item \Cref{cap:casi-di-studio}: casi di studio documentati.
+  \item \Cref{cap:checklist-pre-fase-a}: una checklist prima della Fase~A, con ogni
+        voce tracciata alla sua fonte.
+\end{enumerate}
+Le appendici raccolgono la matrice delle fonti (\cref{app:A}), le corrispondenze
+terminologiche fra istituzioni (\cref{app:B}), le fonti mancanti (\cref{app:C}) e il
+registro dei punti aperti (\cref{app:D}).
+
+\addsec{Convenzioni grafiche}
+Il testo è accompagnato da riquadri con funzioni diverse.
+
+\begin{definizione}{Termine (ingl.\ \emph{Term})}{fonte, paragrafo o pagina}
+  \testooriginale{Testo della definizione nella lingua della fonte, riportato alla lettera.}
+  \traduzione Traduzione italiana della definizione.
+\end{definizione}
+
+\begin{perchinizia}
+  Spiegazione intuitiva di un concetto di base. Può essere saltata da chi lo conosce
+  già.
+\end{perchinizia}
+
+\begin{esempio}
+  Applicazione concreta, riportata solo se documentata nelle fonti.
+\end{esempio}
+
+\begin{attenzione}
+  Errore tipico, insidia da evitare o limite di trasferibilità di una pratica.
+\end{attenzione}
+
+\begin{concettochiave}{nome del concetto}
+  Un'idea trasversale, spiegata una volta sola e richiamata negli altri capitoli.
+\end{concettochiave}
+
+\richiamo{cap:introduzione}{Rimando esplicito a un concetto spiegato in un altro
+capitolo: il riferimento è cliccabile.}
+
+\addsec{Diagrammi di processo}
+I diagrammi di processo usano le forme comuni dei diagrammi di flusso, riassunte nella
+\cref{fig:legenda-diagrammi}: terminatori arrotondati per l'inizio e la fine, rettangoli
+per le attività, rombi con uscite etichettate per le decisioni, un bordo ondulato per i
+documenti prodotti, una forma ad angoli smussati per le revisioni e i punti di decisione
+formali, corsie separate per istituzioni o ruoli diversi, frecce tratteggiate per i ritorni
+e le iterazioni, cerchi numerati per i rimandi fra sotto-diagrammi. Ogni diagramma
+rappresenta una sola istituzione, con la fonte nella didascalia; un diagramma che ne
+affianca più di una è dichiarato \enquote{corrispondenza indicativa} e ha una corsia e una
+fonte per istituzione. I nodi \enquote{ipotesi}, tratteggiati in rosso, non vengono dalle
+fonti: sono analisi degli autori.
+
+\input{figures/FR-legenda}
+
+\addsec{Tipi di enunciato}
+Ogni affermazione dichiara di che tipo è, perché le fonti non hanno tutte lo stesso
+peso:
+\begin{itemize}
+  \item \textbf{requisito normativo}: un obbligo espresso da una norma (in ECSS, con
+        il verbo \emph{shall}~\cite[Foreword, p.~2]{ecss-m-st-10c});
+  \item \textbf{raccomandazione o linea guida}: un consiglio di un handbook (un handbook
+        ECSS, per esempio, contiene \enquote{description and recommendation}~\cite[Foreword,
+        p.~2]{ecss-e-hb-10-02a});
+  \item \textbf{pratica osservata}: ciò che un ente di controllo (GAO) o di ricerca
+        (CRS) ha rilevato nei programmi esaminati;
+  \item \textbf{affermazione aziendale}: ciò che un'azienda o un governo dichiara di sé
+        in un comunicato o in un manuale interno, riportato come tale
+        (\enquote{secondo \ldots}).
+\end{itemize}
+Le fonti secondarie sono dichiarate: quando un autore riporta il pensiero di un altro,
+il testo lo dice.
+
+\addsec{Marcatori}
+Gli aspetti aperti sono segnalati con tre marcatori: \TBD{} (\emph{to be defined},
+da definire), \TBC{} (\emph{to be confirmed}, da confermare) e \TBW{} (\emph{to be
+written}, da scrivere quando sarà disponibile una fonte). Ogni marcatore porta un
+identificativo nella forma \texttt{Q-<capitolo>-<numero>} (per esempio
+\texttt{Q-12-001}) e una breve descrizione. Il registro dei punti aperti (\cref{app:D})
+riporta per ogni identificativo la pagina, il materiale che servirebbe per chiudere il
+punto, dove cercarlo (\enquote{da individuare} se nessuna fonte della cartella lo indica),
+la lacuna collegata dell'\cref{app:C} e lo stato. Alcuni marcatori dei capitoli sono ancora
+nel formato semplice, senza identificativo: il registro li elenca come \enquote{da
+migrare}.
